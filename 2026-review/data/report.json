@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T21:19:38+00:00",
+  "generated_at": "2026-12-18T21:28:22+00:00",
   "hero": {
     "title": "Vermont GIS Year in Review 2026",
     "subtitle": "Celebrating a year of geospatial work across Vermont state agencies and partners",
@@ -49,11 +49,15 @@
           "agency": "VCGI",
           "slug": "current-use-program-data",
           "title": "Current Use Program Data Now Available",
-          "body_markdown": "*[PLACEHOLDER — full write-up needed. See data release post.]*",
+          "body_markdown": "VCGI and partners at the Tax Department are pleased to announce the availability of Current Use Program data statewide. These data reflect an annual snapshot of current use (CU) enrolled parcels whether they are enrolled for agriculture or forestry use. The most recent annual snapshot of CU data (2025) are now available as a table at the Vermont Open Geodata Portal and as an annual static join with parcel data in the Vermont Parcel Viewer.",
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
-          "partners": [],
+          "partners": [
+            "VCGI",
+            "Tax Department",
+            "VT Municipalities"
+          ],
           "missing_url_placeholder": false,
           "images": [],
           "unused_images": []
