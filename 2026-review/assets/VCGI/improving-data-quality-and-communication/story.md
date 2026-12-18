@@ -1,5 +1,9 @@
 ---
 title: Improving Data Quality and Communication
+partners:
+  - VCGI
+  - Tax Department
+  - VT Municipalities
 images:
 - file: images/VCGI-03-Improving-Data-Quality-and-Communication-img-01.png
   show: true
