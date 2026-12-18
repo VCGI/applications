@@ -1,12 +1,12 @@
 ---
 title: Current Use Program Data Now Available
 partners:
-- VCGI
-- Tax Department
-- VT Municipalities
+  - VCGI
+  - Tax Department
+  - VT Municipalities
 buttons:
-- label: Current Use Data Overview
-- url: https://vcgi.vermont.gov/news/current-use-data-now-available-parcel-viewer-updated
+  - label: Current Use Data Overview
+    url: https://vcgi.vermont.gov/news/current-use-data-now-available-parcel-viewer-updated
 images: []
 ---
 
