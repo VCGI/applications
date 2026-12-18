@@ -130,7 +130,7 @@ themes:
 
 ---
 
-### Add a Brand-New Story
+### Add a New Story
 1. Inside `assets/<AGENCY>/`, create a new folder using lowercase letters and hyphens (no spaces, no leading numbers)—for example:
    `assets/AOT/bridge-inspection-lidar/`
 2. Inside that folder, create:
