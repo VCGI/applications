@@ -30,7 +30,12 @@
   --band-tint: #f8f8f8;
 
   --editorial-max-width: 1200px;
+  --gallery-max-width: 1280px;
   --radius: 10px;
+
+  /* Editorial plate presentation for media frames */
+  --plate-bg: #f6f5f3;
+  --gallery-row-h: clamp(160px, 20vw, 260px);
 
   --focus-ring: 3px solid var(--color-deep-blue);
   --focus-ring-offset: 2px;
@@ -108,6 +113,13 @@ html {
   max-width: var(--editorial-max-width);
   margin: 0 auto;
   padding: 0 1.5rem;
+}
+
+/* State of Vermont styling: square-ish corners on all button variants,
+   overriding the vendored stylesheet's default .btn border-radius. */
+.btn,
+.btn.btn-green {
+  border-radius: 0.25rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -298,7 +310,7 @@ html {
    -------------------------------------------------------------------------- */
 
 .theme-section {
-  padding: 3.5rem 0;
+  padding: 0 0 3.5rem;
   background: var(--band-white);
   scroll-margin-top: 3.5rem;
 }
@@ -307,16 +319,61 @@ html {
   background: var(--band-tint);
 }
 
+/* --------------------------------------------------------------------------
+   Full-bleed theme chapter breaks
+   -------------------------------------------------------------------------- */
+
+.theme-chapter-break {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--section-accent, var(--color-vt-dark-green));
+  padding: 3rem 1.5rem 2.5rem;
+  margin-bottom: 2.5rem;
+  scroll-margin-top: 3.5rem;
+}
+
+.theme-chapter-break__pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.theme-chapter-break__pattern svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.theme-chapter-break__inner {
+  position: relative;
+  max-width: var(--editorial-max-width);
+  margin: 0 auto;
+}
+
 .theme-section__heading {
-  margin: 0 0 0.25rem;
-  color: var(--section-accent, var(--color-vt-dark-green));
-  border-bottom-color: var(--section-accent, var(--color-vt-green));
+  margin: 0 0 0.35rem;
+  color: #fff;
+  border-bottom: none;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .theme-section__description {
-  margin: 0 0 2rem;
-  color: var(--color-charcoal);
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
   max-width: 70ch;
+}
+
+.theme-chapter-break .heading-permalink {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.theme-chapter-break .heading-permalink:hover,
+.theme-chapter-break .heading-permalink:focus-visible {
+  color: #fff;
 }
 
 .theme-badge {
@@ -416,15 +473,57 @@ html {
   }
 }
 
-/* --- 3-4 images: text + responsive grid gallery --- */
+/* --- 2+ images: full-width justified gallery (zero cropping) ---
+   Each .media-frame-wrap's flex-basis is computed from its own natural
+   aspect ratio (--ar) at the shared row height, so the browser wraps rows
+   the same way a true justified layout would; flex-grow (also weighted by
+   --ar) then distributes any leftover row width proportionally. */
 .story--gallery .story__media {
   margin-top: 1.25rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   gap: 0.9rem;
+  max-width: var(--gallery-max-width);
 }
 
-/* --- 5+ images: featured image + filmstrip --- */
+.story--gallery .media-frame-wrap {
+  display: flex;
+  flex-direction: column;
+  flex-grow: var(--ar, 1.33);
+  flex-shrink: 1;
+  flex-basis: calc(var(--ar, 1.33) * var(--gallery-row-h));
+  min-width: 140px;
+}
+
+.story--gallery .media-frame {
+  width: 100%;
+  height: var(--gallery-row-h);
+}
+
+.story--gallery .media-frame img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+@media (max-width: 700px) {
+  .story--gallery .story__media {
+    flex-direction: column;
+  }
+  .story--gallery .media-frame-wrap {
+    flex-basis: auto;
+    width: 100%;
+  }
+  .story--gallery .media-frame {
+    height: auto;
+  }
+  .story--gallery .media-frame img {
+    height: auto;
+  }
+}
+
+/* --- manual `layout: filmstrip` override: featured image + thumbnail strip --- */
 .story--filmstrip .story__featured {
   margin-top: 1.25rem;
   margin-bottom: 0.9rem;
@@ -444,33 +543,99 @@ html {
   scroll-snap-align: start;
 }
 
-/* --- shared media frame --- */
+.story--filmstrip .story__filmstrip .media-frame {
+  height: 140px;
+}
+
+/* --- shared media frame: crisp "editorial plate" presentation ---
+   Frames never crop and never upscale beyond an image's natural size
+   (app.js caps low-res images via inline max-width/max-height); the plate
+   background shows through as a clean mat around smaller images. */
 .media-frame {
-  border: 0;
-  background: none;
+  position: relative;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: var(--plate-bg);
   padding: 0;
   cursor: pointer;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 .media-frame img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  aspect-ratio: 4 / 3;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .media-frame-caption {
   font-style: italic;
   font-size: 0.85em;
   color: #555555;
-  padding: 0.4rem 0.1rem 0;
+  padding: 0.5rem 0.1rem 0;
   margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Theme-tinted gallery effect (feature_flags.gallery_tint)
+   -------------------------------------------------------------------------- */
+
+.gallery-tint .media-frame img {
+  filter: grayscale(55%) saturate(65%);
+  transition: filter 0.35s ease;
+}
+
+.gallery-tint .media-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--story-accent, var(--color-vt-dark-green));
+  mix-blend-mode: color;
+  opacity: 0.3;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.gallery-tint .media-frame:hover img,
+.gallery-tint .media-frame:focus-visible img {
+  filter: none;
+}
+
+.gallery-tint .media-frame:hover::after,
+.gallery-tint .media-frame:focus-visible::after {
+  opacity: 0;
+}
+
+@media (hover: none) {
+  .gallery-tint .media-frame img {
+    filter: none;
+  }
+  .gallery-tint .media-frame::after {
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Draft Mode: low-resolution image badge
+   -------------------------------------------------------------------------- */
+
+.low-res-badge {
+  position: absolute;
+  left: 0.4rem;
+  bottom: 0.4rem;
+  z-index: 1;
+  background: rgba(48, 48, 48, 0.85);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.25rem;
+  pointer-events: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -527,12 +692,16 @@ html {
   padding: 0;
   max-width: min(92vw, 1100px);
   max-height: 90vh;
-  background: #111;
-  color: #fff;
+  background: #fff;
+  color: var(--color-charcoal);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
 }
 
+/* Light frosted "stage" backdrop */
 .lightbox::backdrop {
-  background: rgba(0, 0, 0, 0.75);
+  background: rgba(248, 248, 248, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .lightbox__inner {
@@ -550,17 +719,24 @@ html {
 
 .lightbox__counter {
   font-size: 0.85rem;
-  opacity: 0.85;
+  color: #555;
 }
 
 .lightbox__close {
-  background: none;
-  border: 0;
-  color: #fff;
+  background: rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  color: var(--color-charcoal);
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
-  padding: 0.25rem 0.5rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.25rem;
+}
+
+.lightbox__close:hover,
+.lightbox__close:focus-visible {
+  background: var(--color-charcoal);
+  color: #fff;
 }
 
 .lightbox__body {
@@ -571,26 +747,35 @@ html {
   overflow: hidden;
   flex: 1;
   min-height: 0;
+  background: #fff;
 }
 
 .lightbox__body img {
   max-width: 100%;
   max-height: 70vh;
   object-fit: contain;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
 }
 
 .lightbox__nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.12);
-  border: 0;
-  color: #fff;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  color: var(--color-charcoal);
   font-size: 1.5rem;
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 999px;
   cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.lightbox__nav:hover,
+.lightbox__nav:focus-visible {
+  background: var(--color-charcoal);
+  color: #fff;
 }
 
 .lightbox__nav--prev {
@@ -604,12 +789,13 @@ html {
 .lightbox__caption {
   padding: 0.75rem 1rem 1rem;
   font-size: 0.95rem;
+  color: var(--color-charcoal);
 }
 
 .lightbox__credit {
   display: block;
   font-size: 0.8rem;
-  opacity: 0.7;
+  color: #555;
   margin-top: 0.25rem;
 }
 
@@ -741,6 +927,36 @@ html {
   .vcgi-footer .desktop\:grid-col-3 {
     width: 25%;
   }
+}
+
+/* --------------------------------------------------------------------------
+   Heading permalinks (.heading-permalink is defined in
+   vcgi-sov-stylesheet-v.1.1.css; this adds only the transient "Link
+   copied" indicator shown after a click)
+   -------------------------------------------------------------------------- */
+
+.heading-copied-indicator {
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-vt-green);
+  background: #fff;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.25rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  vertical-align: middle;
+  animation: heading-copied-fade 1.6s ease forwards;
+}
+
+.theme-chapter-break .heading-copied-indicator {
+  color: var(--color-vt-dark-green);
+}
+
+@keyframes heading-copied-fade {
+  0% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 /* --------------------------------------------------------------------------

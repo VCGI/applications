@@ -8,6 +8,7 @@
   var FALLBACK_ACCENTS = ['#174a7c', '#8b2929', '#8b5f3a', '#b85423', '#510c76', '#007834'];
 
   var REPORT = null;
+  var FEATURE_FLAGS = {};
   var activeThemeFilters = new Set();
   var keyword = '';
   var currentLightboxImages = [];
@@ -32,6 +33,7 @@
     }
 
     var flags = REPORT.feature_flags || {};
+    FEATURE_FLAGS = flags;
 
     renderHero(REPORT.hero || {});
     renderThemeNav(REPORT.themes || [], flags);
@@ -191,21 +193,10 @@
       section.style.setProperty('--section-accent', accent);
       section.setAttribute('aria-labelledby', theme.slug + '-heading');
 
+      section.appendChild(buildThemeChapterBreak(theme, themeIndex));
+
       var container = document.createElement('div');
       container.className = 'editorial-container';
-
-      var h2 = document.createElement('h2');
-      h2.className = 'theme-section__heading reveal';
-      h2.id = theme.slug + '-heading';
-      h2.textContent = theme.name;
-      container.appendChild(h2);
-
-      if (theme.description) {
-        var desc = document.createElement('p');
-        desc.className = 'theme-section__description';
-        desc.textContent = theme.description;
-        container.appendChild(desc);
-      }
 
       (theme.stories || []).forEach(function (story, storyIndex) {
         container.appendChild(renderStory(story, theme, accent, storyIndex));
@@ -218,16 +209,125 @@
     observeReveals();
   }
 
-  function autoLayout(imageCount, storyIndex) {
-    if (imageCount === 0) return 'text-only';
-    if (imageCount <= 2) return storyIndex % 2 === 0 ? 'split' : 'split-reverse';
-    if (imageCount <= 4) return 'gallery';
-    return 'filmstrip';
+  function buildThemeChapterBreak(theme, themeIndex) {
+    var band = document.createElement('div');
+    band.className = 'theme-chapter-break';
+
+    var patternWrap = document.createElement('div');
+    patternWrap.className = 'theme-chapter-break__pattern';
+    patternWrap.setAttribute('aria-hidden', 'true');
+    patternWrap.innerHTML = themePatternSvg(themeIndex);
+    band.appendChild(patternWrap);
+
+    var inner = document.createElement('div');
+    inner.className = 'theme-chapter-break__inner';
+
+    var h2 = document.createElement('h2');
+    h2.className = 'theme-section__heading reveal';
+    h2.id = theme.slug + '-heading';
+    h2.appendChild(document.createTextNode(theme.name));
+    addHeadingPermalink(h2, theme.slug, theme.name);
+    inner.appendChild(h2);
+
+    if (theme.description) {
+      var desc = document.createElement('p');
+      desc.className = 'theme-section__description';
+      desc.textContent = theme.description;
+      inner.appendChild(desc);
+    }
+
+    band.appendChild(inner);
+    return band;
+  }
+
+  /* Six low-opacity vector motifs, one per theme (matched by position in
+     report.yaml's themes list, not by accent color). */
+  function themePatternSvg(themeIndex) {
+    var id = 'chapter-pattern-' + themeIndex;
+    var patterns = [
+      // 0 Foundational Data: topographic contours
+      '<pattern id="' + id + '" width="120" height="120" patternUnits="userSpaceOnUse">' +
+        '<path d="M-10,20 Q30,0 70,20 T150,20" fill="none" stroke="#fff" stroke-width="1.5"/>' +
+        '<path d="M-10,50 Q30,30 70,50 T150,50" fill="none" stroke="#fff" stroke-width="1.5"/>' +
+        '<path d="M-10,80 Q30,60 70,80 T150,80" fill="none" stroke="#fff" stroke-width="1.5"/>' +
+        '<path d="M-10,110 Q30,90 70,110 T150,110" fill="none" stroke="#fff" stroke-width="1.5"/>' +
+      '</pattern>',
+      // 1 Housing & Land Use: parcel grid
+      '<pattern id="' + id + '" width="60" height="60" patternUnits="userSpaceOnUse">' +
+        '<rect width="60" height="60" fill="none" stroke="#fff" stroke-width="1"/>' +
+        '<line x1="0" y1="30" x2="60" y2="30" stroke="#fff" stroke-width="0.75"/>' +
+        '<line x1="30" y1="0" x2="30" y2="60" stroke="#fff" stroke-width="0.75"/>' +
+      '</pattern>',
+      // 2 Public Health: data-point crosses
+      '<pattern id="' + id + '" width="50" height="50" patternUnits="userSpaceOnUse">' +
+        '<path d="M25,14 v22 M14,25 h22" stroke="#fff" stroke-width="2" stroke-linecap="round"/>' +
+      '</pattern>',
+      // 3 Natural Resources & Waters: gentle waves
+      '<pattern id="' + id + '" width="100" height="40" patternUnits="userSpaceOnUse">' +
+        '<path d="M0,20 Q25,0 50,20 T100,20" fill="none" stroke="#fff" stroke-width="1.5"/>' +
+      '</pattern>',
+      // 4 Emergency Management & Resilience: alert-radius rings
+      '<pattern id="' + id + '" width="80" height="80" patternUnits="userSpaceOnUse">' +
+        '<circle cx="40" cy="40" r="10" fill="none" stroke="#fff" stroke-width="1.5"/>' +
+        '<circle cx="40" cy="40" r="22" fill="none" stroke="#fff" stroke-width="1.5"/>' +
+        '<circle cx="40" cy="40" r="34" fill="none" stroke="#fff" stroke-width="1.5"/>' +
+      '</pattern>',
+      // 5 Civic & Community Services: community-node network
+      '<pattern id="' + id + '" width="70" height="70" patternUnits="userSpaceOnUse">' +
+        '<circle cx="10" cy="10" r="3" fill="#fff"/>' +
+        '<circle cx="50" cy="20" r="3" fill="#fff"/>' +
+        '<circle cx="25" cy="50" r="3" fill="#fff"/>' +
+        '<circle cx="60" cy="60" r="3" fill="#fff"/>' +
+        '<line x1="10" y1="10" x2="50" y2="20" stroke="#fff" stroke-width="1"/>' +
+        '<line x1="50" y1="20" x2="25" y2="50" stroke="#fff" stroke-width="1"/>' +
+        '<line x1="25" y1="50" x2="60" y2="60" stroke="#fff" stroke-width="1"/>' +
+        '<line x1="10" y1="10" x2="25" y2="50" stroke="#fff" stroke-width="1"/>' +
+      '</pattern>',
+    ];
+    var pattern = patterns[themeIndex % patterns.length];
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none">' +
+      '<defs>' + pattern + '</defs>' +
+      '<rect width="100%" height="100%" fill="url(#' + id + ')"/>' +
+    '</svg>';
+  }
+
+  /* --------------------------------------------------------------------
+     Heading permalinks
+     -------------------------------------------------------------------- */
+
+  function addHeadingPermalink(headingEl, anchorId, label) {
+    var link = document.createElement('a');
+    link.className = 'heading-permalink';
+    link.href = '#' + anchorId;
+    link.setAttribute('aria-label', 'Link to ' + label);
+    link.innerHTML = '<i class="fa-solid fa-link" aria-hidden="true"></i>';
+    link.addEventListener('click', function () {
+      var url = window.location.origin + window.location.pathname + window.location.search + '#' + anchorId;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url);
+      }
+      showCopiedIndicator(headingEl);
+    });
+    headingEl.appendChild(document.createTextNode(' '));
+    headingEl.appendChild(link);
+  }
+
+  function showCopiedIndicator(headingEl) {
+    var existing = headingEl.querySelector('.heading-copied-indicator');
+    if (existing) existing.remove();
+    var span = document.createElement('span');
+    span.className = 'heading-copied-indicator';
+    span.setAttribute('role', 'status');
+    span.textContent = 'Link copied';
+    headingEl.appendChild(span);
+    setTimeout(function () {
+      if (span.parentNode) span.parentNode.removeChild(span);
+    }, 1600);
   }
 
   function renderStory(story, theme, accent, storyIndex) {
     var shownImages = (story.images || []).filter(function (img) { return img.show; });
-    var layout = story.layout && story.layout !== 'auto' ? story.layout : autoLayout(shownImages.length, storyIndex);
+    var layout = story.layout || 'text-only';
 
     var article = document.createElement('article');
     article.className = 'story story--' + layout + ' reveal';
@@ -243,6 +343,7 @@
     var title = document.createElement('h3');
     title.className = 'story__title';
     title.textContent = story.title;
+    addHeadingPermalink(title, article.id, story.title);
 
     var body = document.createElement('div');
     body.className = 'story__body';
@@ -269,7 +370,7 @@
       grid.className = 'story__grid';
       var media = document.createElement('div');
       media.className = 'story__media';
-      shownImages.forEach(function (_, i) { media.appendChild(buildMediaFrame(shownImages, i)); });
+      shownImages.forEach(function (_, i) { media.appendChild(buildMediaFrame(shownImages, i, false)); });
       grid.appendChild(textBlock);
       grid.appendChild(media);
       article.appendChild(grid);
@@ -277,17 +378,20 @@
       article.appendChild(textBlock);
       var galleryMedia = document.createElement('div');
       galleryMedia.className = 'story__media';
-      shownImages.forEach(function (_, i) { galleryMedia.appendChild(buildMediaFrame(shownImages, i)); });
+      if (FEATURE_FLAGS.gallery_tint) {
+        galleryMedia.classList.add('gallery-tint');
+      }
+      shownImages.forEach(function (_, i) { galleryMedia.appendChild(buildMediaFrame(shownImages, i, true)); });
       article.appendChild(galleryMedia);
     } else if (layout === 'filmstrip') {
       article.appendChild(textBlock);
       var featured = document.createElement('div');
       featured.className = 'story__featured';
-      featured.appendChild(buildMediaFrame(shownImages, 0));
+      featured.appendChild(buildMediaFrame(shownImages, 0, false));
       article.appendChild(featured);
       var strip = document.createElement('div');
       strip.className = 'story__filmstrip';
-      shownImages.forEach(function (_, i) { strip.appendChild(buildMediaFrame(shownImages, i)); });
+      shownImages.forEach(function (_, i) { strip.appendChild(buildMediaFrame(shownImages, i, false)); });
       article.appendChild(strip);
     }
 
@@ -298,10 +402,13 @@
     return article;
   }
 
-  function buildMediaFrame(images, idx) {
+  function buildMediaFrame(images, idx, isGallery) {
     var img = images[idx];
     var wrap = document.createElement('div');
     wrap.className = 'media-frame-wrap';
+    if (isGallery && img.aspect_ratio) {
+      wrap.style.setProperty('--ar', img.aspect_ratio);
+    }
 
     var btn = document.createElement('button');
     btn.type = 'button';
@@ -313,7 +420,19 @@
     imgEl.src = img.file;
     imgEl.alt = img.alt || '';
     imgEl.loading = 'lazy';
+    // Never upscale beyond the image's natural pixel size, regardless of
+    // how much width/height the surrounding flex/grid layout allocates.
+    if (img.width) imgEl.style.maxWidth = img.width + 'px';
+    if (img.height) imgEl.style.maxHeight = img.height + 'px';
     btn.appendChild(imgEl);
+
+    if (DRAFT_REQUESTED && img.low_res && img.width && img.height) {
+      var badge = document.createElement('span');
+      badge.className = 'low-res-badge';
+      badge.textContent = img.width + '\u00d7' + img.height + 'px';
+      btn.appendChild(badge);
+    }
+
     wrap.appendChild(btn);
 
     if (img.caption) {
@@ -612,7 +731,9 @@
       if (headingMatch) {
         flushPara();
         if (inList) { html += '</ul>'; inList = false; }
-        var level = Math.min(headingMatch[1].length + 2, 6);
+        // Heading levels are already normalized to h4/h5/h6 server-side by
+        // scripts/build_content.py, so the hash count maps directly.
+        var level = Math.min(headingMatch[1].length, 6);
         html += '<h' + level + '>' + inlineMd(headingMatch[2]) + '</h' + level + '>';
         return;
       }

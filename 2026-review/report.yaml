@@ -7,6 +7,7 @@ feature_flags:
   draft_mode: true
   lightbox: true
   filter_bar: true
+  gallery_tint: true
 
 themes:
   - name: Foundational Data

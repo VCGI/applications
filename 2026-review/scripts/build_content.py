@@ -1,7 +1,8 @@
 """Build data/report.json from report.yaml + assets/.
 
 Scans every <agency>/<slug>/story.md referenced by report.yaml, validates
-images and alt text, and writes a single JSON manifest for js/app.js to
+images and alt text, resolves each story's media layout, reads natural
+image dimensions, and writes a single JSON manifest for js/app.js to
 render. Never touches or deletes anything under assets/ — unplaced story
 folders and unused images are left alone and simply reported as warnings
 (and surfaced in Draft Mode via the JSON output).
@@ -10,7 +11,7 @@ Usage:
     py scripts/build_content.py            # build once
     py scripts/build_content.py --watch    # rebuild on change (stdlib polling)
 
-Requires: pyyaml (pip install pyyaml)
+Requires: pyyaml, Pillow (pip install -r scripts/requirements.txt)
 """
 from __future__ import annotations
 
@@ -23,6 +24,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
@@ -30,12 +32,18 @@ REPORT_YAML = ROOT / "report.yaml"
 OUT_PATH = ROOT / "data" / "report.json"
 
 IMG_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"}
+RASTER_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---\n\n?(.*)$", re.DOTALL)
 WORD_COUNT_RE = re.compile(r"(?m)^[ \t]*\*\(Word count:[^)]*\)\*[ \t]*\n?")
+HEADING_RE = re.compile(r"^(#{1,6})(\s+)(.*)$")
 
 VALID_LAYOUTS = {"auto", "text-only", "split", "split-reverse", "gallery", "filmstrip"}
 VALID_BUTTON_STYLES = {"primary", "green"}
 VALID_IFRAME_ASPECTS = {"16/9", "4/3"}
+
+# Low-res thresholds (natural pixel width), keyed by resolved layout.
+LOW_RES_THRESHOLD_SPLIT = 600
+LOW_RES_THRESHOLD_DEFAULT = 900
 
 
 class BuildError(Exception):
@@ -59,6 +67,26 @@ def clean_body(body: str, title: str) -> str:
 
     body = WORD_COUNT_RE.sub("", body)
     return body.strip("\n")
+
+
+def normalize_headings(body: str) -> tuple[str, bool]:
+    """Shift any Markdown headings in the body so they never collide with
+    the reserved Theme <h2> / Story <h3> levels. Headings are shifted by
+    +3 levels (capped at h6), landing typical content on <h4>/<h5>.
+
+    Returns the rewritten body and whether any heading was found.
+    """
+    found = False
+    out_lines = []
+    for line in body.split("\n"):
+        m = HEADING_RE.match(line)
+        if m:
+            found = True
+            new_level = min(len(m.group(1)) + 3, 6)
+            out_lines.append("#" * new_level + m.group(2) + m.group(3))
+        else:
+            out_lines.append(line)
+    return "\n".join(out_lines), found
 
 
 def parse_buttons(raw_buttons, agency: str, slug: str, warnings: list[str]) -> list[dict]:
@@ -94,7 +122,45 @@ def parse_iframe(raw_iframe, agency: str, slug: str, warnings: list[str]) -> dic
     }
 
 
-def load_story(agency: str, slug: str, warnings: list[str]) -> dict | None:
+def read_image_dimensions(path: Path) -> tuple[int, int] | None:
+    if path.suffix.lower() not in RASTER_EXTS:
+        return None
+    try:
+        with Image.open(path) as im:
+            return im.size
+    except Exception:
+        return None
+
+
+def resolve_layout(raw_layout: str, shown_count: int, story_index: int) -> str:
+    if raw_layout and raw_layout != "auto":
+        return raw_layout
+    if shown_count == 0:
+        return "text-only"
+    if shown_count == 1:
+        return "split" if story_index % 2 == 0 else "split-reverse"
+    return "gallery"
+
+
+def finalize_layout_and_quality(story: dict, story_index: int, warnings: list[str]) -> None:
+    shown_count = sum(1 for img in story["images"] if img["show"])
+    resolved = resolve_layout(story["layout"], shown_count, story_index)
+    story["layout"] = resolved
+
+    threshold = LOW_RES_THRESHOLD_SPLIT if resolved in ("split", "split-reverse") else LOW_RES_THRESHOLD_DEFAULT
+    for img in story["images"]:
+        low_res = False
+        if img["show"] and img.get("width"):
+            low_res = img["width"] < threshold
+            if low_res:
+                warnings.append(
+                    f"{story['agency']}/{story['slug']}: image '{Path(img['file']).name}' is low-res "
+                    f"({img['width']}x{img['height']}px, layout={resolved}, needs >={threshold}px)"
+                )
+        img["low_res"] = low_res
+
+
+def load_story(agency: str, slug: str, warnings: list[str], headings_found: list[str]) -> dict | None:
     story_path = ASSETS / agency / slug / "story.md"
     if not story_path.is_file():
         warnings.append(f"Story referenced in report.yaml not found on disk: {agency}/{slug} (expected {story_path})")
@@ -114,6 +180,9 @@ def load_story(agency: str, slug: str, warnings: list[str]) -> dict | None:
 
     title = frontmatter.get("title") or slug.replace("-", " ").title()
     body = clean_body(m.group(2), title)
+    body, has_headings = normalize_headings(body)
+    if has_headings:
+        headings_found.append(f"{agency}/{slug}")
 
     layout = frontmatter.get("layout", "auto")
     if layout not in VALID_LAYOUTS:
@@ -146,12 +215,22 @@ def load_story(agency: str, slug: str, warnings: list[str]) -> dict | None:
         if show and not alt:
             warnings.append(f"{agency}/{slug}: image '{name}' is shown but has no alt text (accessibility)")
 
+        dims = read_image_dimensions(images_dir / name)
+        width, height, aspect_ratio = (None, None, None)
+        if dims:
+            width, height = dims
+            aspect_ratio = round(width / height, 4) if height else None
+
         images_out.append({
             "file": f"./assets/{agency}/{slug}/images/{name}",
             "show": show,
             "caption": caption,
             "alt": alt,
             "credit": credit,
+            "width": width,
+            "height": height,
+            "aspect_ratio": aspect_ratio,
+            "low_res": False,
         })
         if not show:
             unused_images.append({"file": f"./assets/{agency}/{slug}/images/{name}", "reason": "hidden"})
@@ -187,8 +266,9 @@ def discover_all_story_slugs() -> set[tuple[str, str]]:
     return found
 
 
-def build() -> list[str]:
+def build() -> tuple[list[str], list[str]]:
     warnings: list[str] = []
+    headings_found: list[str] = []
 
     if not REPORT_YAML.is_file():
         raise BuildError(f"report.yaml not found at {REPORT_YAML}")
@@ -208,9 +288,12 @@ def build() -> list[str]:
                 warnings.append(f"Theme '{theme.get('name')}' has a story entry missing agency/slug: {ref}")
                 continue
             placed.add((agency, slug))
-            story = load_story(agency, slug, warnings)
+            story = load_story(agency, slug, warnings, headings_found)
             if story:
                 stories_out.append(story)
+
+        for story_index, story in enumerate(stories_out):
+            finalize_layout_and_quality(story, story_index, warnings)
 
         themes_out.append({
             "name": theme.get("name", ""),
@@ -225,9 +308,11 @@ def build() -> list[str]:
     unplaced_out = []
     for agency, slug in unplaced:
         warnings.append(f"{agency}/{slug}: exists in assets/ but is not placed in any report.yaml theme")
-        story = load_story(agency, slug, warnings)
+        story = load_story(agency, slug, warnings, headings_found)
         if story:
             unplaced_out.append(story)
+    for story_index, story in enumerate(unplaced_out):
+        finalize_layout_and_quality(story, story_index, warnings)
 
     manifest = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -240,7 +325,7 @@ def build() -> list[str]:
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    return warnings
+    return warnings, headings_found
 
 
 def mtime_snapshot() -> float:
@@ -263,7 +348,7 @@ def main():
 
     def run_once():
         print(f"[build_content] building {OUT_PATH.relative_to(ROOT)} ...")
-        warnings = build()
+        warnings, headings_found = build()
         print(f"[build_content] wrote {OUT_PATH.relative_to(ROOT)}")
         if warnings:
             print(f"[build_content] {len(warnings)} warning(s):")
@@ -271,7 +356,14 @@ def main():
                 print(f"  - {w}")
         else:
             print("[build_content] no warnings")
-        return warnings
+
+        if headings_found:
+            print(f"[build_content] {len(headings_found)} story(ies) contain internal Markdown headings (normalized to h4/h5/h6):")
+            for h in headings_found:
+                print(f"  - {h}")
+        else:
+            print("[build_content] no stories contain internal Markdown headings")
+        return warnings, headings_found
 
     if not args.watch:
         run_once()

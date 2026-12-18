@@ -54,6 +54,7 @@ A static, modern web-magazine publication showcasing 2026 GIS accomplishments ac
   - `draft_mode`: boolean (enables `?draft=1` overlay locally)
   - `lightbox`: boolean
   - `filter_bar`: boolean (toggleable theme/keyword filter bar; replaces `agency_filter`)
+  - `gallery_tint`: boolean (enables the theme-tinted desaturated gallery hover effect, below)
 - `themes`: ordered list of sections, each with `name`, `slug` (used as anchor ID), `description`, optional `accent` (CMO-compliant hex), and `stories` (list of `{ agency, slug }`).
 
 ### `story.md` Frontmatter
@@ -86,13 +87,44 @@ A static, modern web-magazine publication showcasing 2026 GIS accomplishments ac
 ---
 
 ## Adaptive Media & Interactive Components
-When `layout` is omitted or `auto`, choose layout by count of active (`show: true`) images:
+`layout` is resolved **server-side** by `scripts/build_content.py` (not in `app.js`) so that image-quality checks can use the correct low-res threshold for the resolved layout. When `layout` is omitted or `auto`, the resolved layout is chosen by count of active (`show: true`) images:
 - **0 images:** Editorial typographic feature block (clean left accent border, generous spacing, prominent buttons if present).
-- **1–2 images:** Magazine split layout (text + large framed media; alternate left/right rhythm across consecutive stories; stacks cleanly on mobile).
-- **3–4 images:** Story header/text paired with a responsive CSS Grid gallery.
-- **5+ images:** Featured image + horizontal scrollable thumbnail filmstrip (ideal for figure-heavy entries like Elevation Program's 11 figures) so vertical scroll stays clean.
-- **Lightbox:** Native `<dialog>` modal triggered by clicking any story image, showing full-resolution image, caption, credit, image counter, and keyboard navigation (`Esc`, `ArrowLeft`, `ArrowRight`).
+- **1 image:** Magazine split layout (text + large framed media; alternate left/right rhythm across consecutive stories; stacks cleanly on mobile).
+- **2+ images:** Full-width justified gallery (see below). `filmstrip` (horizontal-scroll thumbnail strip) remains available only as an explicit manual `layout: filmstrip` override in `story.md` frontmatter — it is no longer auto-selected.
+- **Lightbox:** Native `<dialog>` modal triggered by clicking any story image, showing full-resolution image, caption, credit, image counter, and keyboard navigation (`Esc`, `ArrowLeft`, `ArrowRight`). See "Light Frosted Stage Lightbox" below for styling.
 - **Iframe Embeds:** Lazy-loaded responsive wrapper with subtle border and an "Open in new tab" button.
+
+### Image Dimensions & Quality Checks
+`scripts/build_content.py` reads the natural pixel width/height of every active image (PNG/JPG/WebP) via Pillow and writes `width`, `height`, and `aspect_ratio` (`width / height`) into each image's entry in `data/report.json`.
+- An image is flagged `low_res: true` if its natural width is below **600px** for `split`/`split-reverse` layouts, or below **900px** for any other layout (`gallery`, `filmstrip`, etc.).
+- Low-res images produce a console warning at build time and a `low_res: true` field in `report.json`; `app.js` renders a subtle Draft Mode (`?draft=1`) badge on the image showing its exact natural pixel dimensions (e.g. `640×480px`).
+- CSS must never upscale an image beyond its natural width — `app.js` sets inline `max-width`/`max-height` caps from the natural pixel dimensions so small images are framed cleanly (letterboxed/padded within their grid cell) instead of stretched.
+
+### Full-Width Justified Galleries
+Stories with 2+ active images (or an explicit `layout: gallery`) render as a full-width, StoryMaps-style justified gallery (`max-width: 1280px`), replacing the old fixed-height/cropped CSS Grid:
+- Images in a row share the same height and scale proportionally by natural aspect ratio using `flex-grow: var(--ar)` (where `--ar` is each image's `aspect_ratio`), so there is **zero cropping** — map legends and UI chrome stay fully intact.
+- Supports balanced multi-row wrapping for 2, 3, 4, and 5+ images; stacks to one column on mobile.
+- Every image gets a crisp "editorial plate" presentation: a subtle 1px hairline border, a soft elevation shadow, and clean caption spacing.
+
+### Theme-Tinted Gallery Effect (`feature_flags.gallery_tint`)
+When `gallery_tint` is `true`, gallery images render with a refined desaturated wash tinted subtly with the current theme's CMO accent color, transitioning smoothly (`0.35s ease`) to full natural color on `:hover` and `:focus-visible`.
+- Disabled automatically on touch-only devices (`@media (hover: none)`) so mobile readers always see full color immediately.
+- Always full color inside the lightbox, regardless of this flag.
+
+### Full-Bleed Theme Chapter Breaks
+Each theme section opens with a full-bleed (100vw) visual chapter-break band instead of a plain heading, styled in the theme's CMO accent color with a subtle, low-opacity inline SVG geometric/vector pattern tailored to the theme (e.g. topographic contours for Foundational Data, a parcel grid for Housing & Land Use, gentle waves for Natural Resources & Waters, health data-point crosses for Public Health, alert-radius rings for Emergency Management & Resilience, a community-node network for Civic & Community Services). WCAG AA text contrast is maintained against the accent background in all cases.
+
+### Light Frosted Stage Lightbox
+The `<dialog>` lightbox backdrop is a light frosted "stage": `rgba(248, 248, 248, 0.90)` with `backdrop-filter: blur(14px)`, crisp dark `#303030` close/prev/next controls, and high-contrast captions/credits on the light stage, with a clean drop shadow around the full-color image. Full keyboard navigation (`Esc`, `ArrowLeft`, `ArrowRight`) is preserved.
+
+### Markdown Heading Normalization
+`scripts/build_content.py` rewrites any Markdown headings found inside a `story.md` body so they render as `<h4>`/`<h5>` — never `<h2>` (Theme) or `<h3>` (Story), which are reserved. The build prints a list of every `story.md` file containing internal headings so they can be reviewed.
+
+### Visible Heading Permalinks
+Theme `<h2>` and Story `<h3>` headings get an always-visible `.heading-permalink` anchor icon (`<i class="fa-solid fa-link" aria-hidden="true"></i>`), reusing the existing `.heading-permalink` class already defined in `vcgi-sov-stylesheet-v.1.1.css`, with a clean slug `id` and an accessible `aria-label`. Clicking the icon updates `location.hash`, copies the absolute URL to the clipboard, and briefly shows a "Link copied" indicator.
+
+### Button Styling
+`.btn` (all style variants) uses `border-radius: 0.25rem` to match State of Vermont styling, overriding the vendored stylesheet's default.
 
 ---
 
