@@ -1,0 +1,175 @@
+# VT GIS Year in Review 2026 Content & Maintenance Guide
+
+This folder contains the static web application for the **2026 Vermont GIS Year in Review** (`https://map.vermont.gov/review/2026`).
+
+You do **not** need to edit HTML, CSS, or JavaScript to update text, swap images, add new projects, or reorder sections. All content is managed through simple text files and folders.
+
+---
+
+## How the Site Works
+
+1. **`assets/`** is your **media library**. Every agency submission lives in its own folder with a `story.md` file (text + settings) and an `images/` folder.
+2. **`report.yaml`** is your **storyboard**. It controls the hero banner, theme headers, and the exact order stories appear on the page.
+3. **`scripts/build_content.py`** is the **updater**. Whenever you edit a story or `report.yaml`, this script reads your changes and updates `data/report.json`, which the webpage displays.
+
+---
+
+## 1. Previewing Your Changes Locally
+
+To see your edits live in a web browser before publishing, open two terminal tabs in VS Code (inside the `2026-review/` folder):
+
+**Terminal 1 — Auto-rebuild content when you save a file:**
+```bash
+python3 scripts/build_content.py --watch
+```
+
+**Terminal 2 — Start the local web server:**
+```bash
+python3 -m http.server 8000
+```
+
+Then open your browser to:
+* **Public View:** `http://localhost:8000/` — What visitors will see on `map.vermont.gov/review/2026`.
+* **Draft Mode:** `http://localhost:8000/?draft=1` — Adds two local-only helper tools:
+  * **Unplaced Stories Banner** (top of page): Lists any project folders in `assets/` that haven't been added to `report.yaml` yet.
+  * **Unused Images Tray** (under each story): Shows thumbnails and filenames of images sitting in that story's `images/` folder that are currently hidden or not yet added to `story.md`.
+
+> **Tip:** After saving a file in VS Code, wait ~1 second for Terminal 1 to finish rebuilding, then refresh your browser (`F5` or `Ctrl/Cmd + R`).
+
+---
+
+## 2. Common Content Tasks
+
+### Edit a Story's Text
+1. Open `assets/<AGENCY>/<project-slug>/story.md`.
+2. Edit the text below the second `---` line using standard Markdown (paragraphs, bold, italics, bullet lists, links).
+3. Save the file and refresh your browser.
+
+*(Note: You do not need to repeat the story title as a `# Heading` in the body, and any `*(Word count: ...)*` notes are automatically hidden on the live page.)*
+
+---
+
+### Add, Hide, or Caption Images
+1. Drop your image files (`.png`, `.jpg`, or `.webp`) into that project's `images/` folder.
+   * **Naming tip:** Use lowercase letters, numbers, and hyphens—no spaces (e.g., `img-01.png`, `flood-map.jpg`).
+2. Open `story.md` and update the `images:` list at the top:
+
+```yaml
+images:
+  - file: images/img-01.png
+    show: true
+    caption: "Statewide map showing designated growth areas."
+    alt: "Map of Vermont highlighting designated growth areas overlaid with wetland boundaries."
+    credit: "ANR GIS" # Optional
+  - file: images/img-02.jpg
+    show: false # Hidden on the live page, but kept in the folder & visible in Draft Mode
+    caption: ""
+    alt: ""
+```
+
+* **To hide an image without deleting it:** Change `show: true` to `show: false`.
+* **Accessibility (`alt` text):** Always write a short, plain description of what the image shows in `alt:`. The build script will warn you in the terminal if any visible image is missing `alt` text.
+
+---
+
+### Add Action Buttons or an Embedded Map (`iframe`)
+In any `story.md` frontmatter (between the `---` lines), you can add styled State of Vermont buttons or an interactive map embed:
+
+```yaml
+---
+title: ANR Lands Management Planning Toolkit
+buttons:
+  - label: "Open Vermont Public Lands Database"
+    url: "https://experience.arcgis.com/experience/..."
+    style: primary   # primary (SOV Deep Blue) or green (SOV Dark Green)
+  - label: "View BioFinder Act 59"
+    url: "https://experience.arcgis.com/experience/..."
+    style: green
+iframe:
+  url: "https://..."
+  title: "Interactive map of Vermont public lands"
+  aspect: "16/9"     # "16/9" (widescreen) or "4/3"
+images:
+  - file: images/img-01.png
+    show: true
+    caption: ""
+    alt: ""
+---
+```
+
+---
+
+### Change a Story's Layout
+By default, the site automatically picks a layout based on how many visible images a story has (`0` = text feature, `1–2` = side-by-side split, `3–4` = grid gallery, `5+` = featured image + thumbnail filmstrip).
+
+To override the automatic choice, add a `layout:` line to `story.md` frontmatter:
+```yaml
+layout: split-reverse # Options: auto | text-only | split | split-reverse | gallery | filmstrip
+```
+
+---
+
+### Reorder Stories or Move Them to a Different Theme
+Open `report.yaml`. Each theme has a `stories:` list:
+
+```yaml
+themes:
+  - name: Housing & Land Use
+    slug: housing-and-land-use
+    description: "Optional short intro paragraph for this theme."
+    stories:
+      - agency: ANR
+        slug: wetland-designated-areas
+      - agency: ACCD
+        slug: state-planning-data-center
+```
+
+* **Reorder within a theme:** Cut and paste the two-line `- agency:` / `slug:` block up or down.
+* **Move to another theme:** Cut and paste it under a different theme's `stories:` list.
+* **Hold a story back (unpublish without deleting):** Put a `#` in front of those two lines, or remove them from `report.yaml`. The files remain untouched in `assets/`, and Draft Mode will list it under **Unplaced Stories**.
+
+---
+
+### Add a Brand-New Story
+1. Inside `assets/<AGENCY>/`, create a new folder using lowercase letters and hyphens (no spaces, no leading numbers)—for example:
+   `assets/AOT/bridge-inspection-lidar/`
+2. Inside that folder, create:
+   * `story.md` (copy the frontmatter from any existing `story.md` as a starting template)
+   * `images/` (drop any images for the story here)
+3. Add the new story to your desired theme in `report.yaml`:
+   ```yaml
+   - agency: AOT
+     slug: bridge-inspection-lidar
+   ```
+4. Save and refresh your browser.
+
+---
+
+### Update the Hero Banner or Toggle Features
+At the top of `report.yaml`:
+
+```yaml
+hero:
+  title: Vermont GIS Year in Review 2026
+  subtitle: Celebrating a year of geospatial work across Vermont state agencies and partners
+  image: assets/hero/hero-2026.jpg   # Set to null to use the default Vermont Green banner
+  credit: "VCGI"                     # Optional photo/map credit
+
+feature_flags:
+  draft_mode: true    # Enables ?draft=1 locally
+  lightbox: true      # Click-to-zoom image viewer
+  filter_bar: true    # Set to false to hide the keyword/theme filter bar
+```
+
+---
+
+## 3. Preparing for Production (Azure Deployment)
+
+When you are ready to publish to `https://map.vermont.gov/review/2026`:
+
+1. Run a final content build and check the terminal for any missing `alt` text or broken image warnings:
+   ```bash
+   python3 scripts/build_content.py
+   ```
+2. Spot-check the site at `http://localhost:8000/` (without `?draft=1`) on both desktop and mobile widths.
+3. Upload the contents of `2026-review/` (`index.html`, `css/`, `js/`, `data/`, and `assets/`) to Azure. Because all links use relative paths, the site will work immediately under `/review/2026`.
