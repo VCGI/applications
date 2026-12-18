@@ -340,6 +340,8 @@
     badge.className = 'theme-badge';
     badge.textContent = theme.name;
 
+    var partnersEl = buildPartnersLine(story.partners);
+
     var title = document.createElement('h3');
     title.className = 'story__title';
     title.textContent = story.title;
@@ -352,6 +354,7 @@
     var textBlock = document.createElement('div');
     textBlock.className = 'story__text';
     textBlock.appendChild(badge);
+    if (partnersEl) textBlock.appendChild(partnersEl);
     textBlock.appendChild(title);
     textBlock.appendChild(body);
 
@@ -400,6 +403,22 @@
     }
 
     return article;
+  }
+
+  function buildPartnersLine(partners) {
+    if (partners && partners.length) {
+      var p = document.createElement('p');
+      p.className = 'story__partners';
+      p.textContent = 'Partners: ' + partners.join(', ');
+      return p;
+    }
+    if (FEATURE_FLAGS.show_partner_placeholders) {
+      var placeholder = document.createElement('p');
+      placeholder.className = 'story__partners story__partners--placeholder';
+      placeholder.textContent = 'Partners: [Add partner organizations]';
+      return placeholder;
+    }
+    return null;
   }
 
   function buildMediaFrame(images, idx, isGallery) {

@@ -104,6 +104,16 @@ def parse_buttons(raw_buttons, agency: str, slug: str, warnings: list[str]) -> l
     return out
 
 
+def parse_partners(raw_partners) -> list[str]:
+    if not raw_partners:
+        return []
+    if isinstance(raw_partners, str):
+        return [p.strip() for p in raw_partners.split(",") if p.strip()]
+    if isinstance(raw_partners, list):
+        return [str(p).strip() for p in raw_partners if str(p).strip()]
+    return []
+
+
 def parse_iframe(raw_iframe, agency: str, slug: str, warnings: list[str]) -> dict | None:
     if not raw_iframe:
         return None
@@ -191,6 +201,7 @@ def load_story(agency: str, slug: str, warnings: list[str], headings_found: list
 
     buttons = parse_buttons(frontmatter.get("buttons"), agency, slug, warnings)
     iframe = parse_iframe(frontmatter.get("iframe"), agency, slug, warnings)
+    partners = parse_partners(frontmatter.get("partners"))
 
     images_dir = ASSETS / agency / slug / "images"
     on_disk = set()
@@ -248,6 +259,7 @@ def load_story(agency: str, slug: str, warnings: list[str], headings_found: list
         "layout": layout,
         "buttons": buttons,
         "iframe": iframe,
+        "partners": partners,
         "images": images_out,
         "unused_images": unused_images,
     }

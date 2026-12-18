@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T15:49:20+00:00",
+  "generated_at": "2026-12-18T16:42:37+00:00",
   "hero": {
     "title": "Vermont GIS Year in Review 2026",
     "subtitle": "Celebrating a year of geospatial work across Vermont state agencies and partners",
@@ -9,7 +9,8 @@
     "draft_mode": true,
     "lightbox": true,
     "filter_bar": true,
-    "gallery_tint": true
+    "gallery_tint": true,
+    "show_partner_placeholders": true
   },
   "themes": [
     {
@@ -26,6 +27,7 @@
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [],
           "unused_images": []
         },
@@ -37,6 +39,7 @@
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [],
           "unused_images": []
         },
@@ -48,6 +51,7 @@
           "layout": "split",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/VCGI/improving-data-quality-and-communication/images/VCGI-03-Improving-Data-Quality-and-Communication-img-01.png",
@@ -71,6 +75,7 @@
           "layout": "gallery",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/VCGI/village-of-westbury-boundary-addition/images/VCGI-08-Village-of-Westbury-Boundary-Addition-img-01.png",
@@ -105,6 +110,7 @@
           "layout": "gallery",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/VCGI/imagery-program/images/VCGI-09-Imagery-Program-img-01.png",
@@ -150,6 +156,7 @@
           "layout": "gallery",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/VCGI/elevation-program/images/VCGI-10-Elevation-Program-img-01-figure1.png",
@@ -283,6 +290,7 @@
           "layout": "gallery",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/VCGI/open-data-program/images/VCGI-11-Open-Data-Program-img-01.png",
@@ -336,6 +344,7 @@
           "layout": "gallery",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/ANR/wetland-designated-areas/images/ANR-01-Wetland-Designated-Areas-img-01.png",
@@ -370,6 +379,7 @@
           "layout": "split-reverse",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/ACCD/state-planning-data-center/images/ACCD-02-State-Planning-Data-Center-img-01.png",
@@ -393,6 +403,7 @@
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [],
           "unused_images": []
         },
@@ -404,6 +415,7 @@
           "layout": "gallery",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/ACCD/community-investment-designation-tracking/images/ACCD-10-Community-Investment-Designation-Tracking-img-01.png",
@@ -438,6 +450,7 @@
           "layout": "gallery",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/LURB/act181-review-validation/images/LURB-09-Act181-Review-Validation-img-01.png",
@@ -472,6 +485,7 @@
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [],
           "unused_images": []
         }
@@ -491,6 +505,7 @@
           "layout": "split",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/AHS/cshn-gis-resource-map/images/AHS-01-CSHN-GIS-Resource-Map-img-01.png",
@@ -514,6 +529,7 @@
           "layout": "gallery",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/AHS/expanding-interactive-public-health-data-products/images/AHS-02-Expanding-Interactive-Public-Health-Data-Products-img-01.png",
@@ -570,6 +586,7 @@
           "layout": "split",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/AHS/heat-resilience-explorer/images/AHS-03-Heat-Resilience-Explorer-img-01.png",
@@ -593,6 +610,7 @@
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [],
           "unused_images": []
         },
@@ -604,6 +622,7 @@
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [],
           "unused_images": []
         },
@@ -615,6 +634,7 @@
           "layout": "split-reverse",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/AHS/cyanobacteria-tracking-modernization/images/AHS-07-Cyanobacteria-Tracking-Modernization-img-01.png",
@@ -638,6 +658,7 @@
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [],
           "unused_images": []
         },
@@ -649,6 +670,7 @@
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [],
           "unused_images": []
         },
@@ -660,6 +682,7 @@
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [],
           "unused_images": []
         },
@@ -671,6 +694,7 @@
           "layout": "split-reverse",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/AHS/gis-and-cartographic-support-for-public-health-programs/images/AHS-13-GIS-and-Cartographic-Support-for-Public-Health-Programs-img-01.png",
@@ -694,6 +718,7 @@
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [],
           "unused_images": []
         },
@@ -705,6 +730,7 @@
           "layout": "split-reverse",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/AHS/vt-service-members-veterans-families-wellness-map/images/AHS-05-VT-Service-Members-Veterans-Families-Wellness-Map-img-01.png",
@@ -736,6 +762,7 @@
           "layout": "split",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/ANR/wetlands-inventory-update/images/ANR-03-Wetlands-Inventory-Update-img-01.jpg",
@@ -759,6 +786,7 @@
           "layout": "gallery",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/ANR/land-cover-summary-tool/images/ANR-04-Land-Cover-Summary-Tool-img-01.jpg",
@@ -793,6 +821,7 @@
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [],
           "unused_images": []
         },
@@ -804,6 +833,7 @@
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [],
           "unused_images": []
         },
@@ -815,6 +845,7 @@
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [],
           "unused_images": []
         },
@@ -826,6 +857,7 @@
           "layout": "gallery",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/ANR/anr-lands-management-planning-toolkit/images/ANR-11-ANR-Lands-Management-Planning-Toolkit-img-01.png",
@@ -860,6 +892,7 @@
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [],
           "unused_images": []
         }
@@ -879,6 +912,7 @@
           "layout": "gallery",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/VEM/internal-cop-dashboard/images/VEM-01-Internal-COP-Dashboard-img-01.png",
@@ -924,6 +958,7 @@
           "layout": "gallery",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/VEM/vem-daily-brief-dashboard/images/VEM-02-VEM-Daily-Brief-Dashboard-img-01.png",
@@ -958,6 +993,7 @@
           "layout": "gallery",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/VEM/flood-resilient-communities-fund-projects-explorer/images/VEM-03-Flood-Resilient-Communities-Fund-Projects-Explorer-img-01.png",
@@ -992,6 +1028,7 @@
           "layout": "gallery",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/VEM/dam-inundation-exposure-analysis/images/VEM-04-Dam-Inundation-Exposure-Analysis-img-01.png",
@@ -1026,6 +1063,7 @@
           "layout": "split",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/VEM/landslide-susceptibility-modeling-access-portal/images/VEM-05-Landslide-Susceptibility-Modeling-Access-Portal-img-01.png",
@@ -1057,6 +1095,7 @@
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [],
           "unused_images": []
         },
@@ -1068,6 +1107,7 @@
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [],
           "unused_images": []
         },
@@ -1079,6 +1119,7 @@
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [],
           "unused_images": []
         },
@@ -1090,6 +1131,7 @@
           "layout": "split-reverse",
           "buttons": [],
           "iframe": null,
+          "partners": [],
           "images": [
             {
               "file": "./assets/AHS/tax-and-addressing-support/images/AHS-10-Tax-and-Addressing-Support-img-01.png",

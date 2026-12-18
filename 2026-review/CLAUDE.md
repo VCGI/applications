@@ -55,6 +55,7 @@ A static, modern web-magazine publication showcasing 2026 GIS accomplishments ac
   - `lightbox`: boolean
   - `filter_bar`: boolean (toggleable theme/keyword filter bar; replaces `agency_filter`)
   - `gallery_tint`: boolean (enables the theme-tinted desaturated gallery hover effect, below)
+  - `show_partner_placeholders`: boolean (shows a muted "Partners: [Add partner organizations]" placeholder on stories with no `partners` listed, so empty slots are visible during editing; set `false` before production if a story should simply show nothing)
 - `themes`: ordered list of sections, each with `name`, `slug` (used as anchor ID), `description`, optional `accent` (CMO-compliant hex), and `stories` (list of `{ agency, slug }`).
 
 ### `story.md` Frontmatter
@@ -63,6 +64,7 @@ A static, modern web-magazine publication showcasing 2026 GIS accomplishments ac
   - `layout`: `auto` (default) | `text-only` | `split` | `split-reverse` | `gallery` | `filmstrip`
   - `buttons`: list of `{ label, url, style }` where `style` is `primary` (`#174a7c`) or `green` (`#003300`)
   - `iframe`: `{ url, title, aspect }` (`16/9` or `4/3`)
+  - `partners`: list of partner organization names (e.g. `["VCGI", "Tax Department", "VT Municipalities"]`), or a single comma-separated string (`"VCGI, Tax Department, VT Municipalities"`) — `build_content.py` normalizes either form to a list. Defaults to an empty list when absent; never required.
 - **Build-time body hygiene (`scripts/build_content.py`):**
   - Strip a leading `# ...` H1 line from the Markdown body if it duplicates `title` in frontmatter.
   - Strip trailing editorial metadata lines matching `*(Word count: ...)*`.
@@ -123,8 +125,14 @@ The `<dialog>` lightbox backdrop is a light frosted "stage": `rgba(248, 248, 248
 ### Visible Heading Permalinks
 Theme `<h2>` and Story `<h3>` headings get an always-visible `.heading-permalink` anchor icon (`<i class="fa-solid fa-link" aria-hidden="true"></i>`), reusing the existing `.heading-permalink` class already defined in `vcgi-sov-stylesheet-v.1.1.css`, with a clean slug `id` and an accessible `aria-label`. Clicking the icon updates `location.hash`, copies the absolute URL to the clipboard, and briefly shows a "Link copied" indicator.
 
-### Button Styling
-`.btn` (all style variants) uses `border-radius: 0.25rem` to match State of Vermont styling, overriding the vendored stylesheet's default.
+### Button Styling & Corner Radius
+`border-radius: 0.25rem` is the standard corner radius for all interactive controls and badges, matching State of Vermont styling — no pill (`999px`/`50px`) or `8px` radii on these elements. Applies to: `.btn` (all style variants, overriding the vendored stylesheet's default), the theme eyebrow/badge, sticky top-nav theme links (including the active/selected state) and the filter toggle, filter bar search input and chips, and the lightbox's close/prev/next buttons. (Decorative, non-interactive containers — media frames, the lightbox dialog itself, the unused-image tray — keep their own softer `--radius: 10px`.)
+
+### Partner Organizations
+Stories may list `partners` (see Content Schema above). When present, the partner names render as a muted metadata line (`#555555` text, `#f0f0f0` background, `--color-warm-granite` border) directly beneath the theme badge and above the story `<h3>` title — deliberately plainer than the colored theme badge so the two don't visually compete. When `feature_flags.show_partner_placeholders` is `true` and a story has no `partners` listed, a subtle placeholder (`Partners: [Add partner organizations]`) renders in the same slot so empty spots are visible while editing; set the flag to `false` before production to hide them instead.
+
+### Split & Single-Image Story Containment
+`split`/`split-reverse` stories (0–1 images) always stay fully inside the centered editorial container (`max-width: 1200px`) — they never bleed wide, even with a large source screenshot. The grid is `grid-template-columns: minmax(340px, 5fr) minmax(0, 7fr)` (text column first, or reversed for `split-reverse`) with `gap: 2.5rem` and `align-items: start`, collapsing to one column below `900px`. Both columns get `min-width: 0` so an oversized image can't expand the grid track or crush the text column; images inside the frame are capped at `max-width: 100%; width: 100%; height: auto` and never upscaled beyond their natural size (see Image Dimensions & Quality Checks). Full-width/wide multi-column presentation is reserved for the justified gallery (2+ images) only.
 
 ---
 
