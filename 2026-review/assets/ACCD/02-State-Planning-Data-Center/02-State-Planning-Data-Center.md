@@ -1,7 +1,0 @@
-# State of Vermont Planning Data Center
-
-Vermont towns are required to submit their town plans and zoning bylaws to the state, but for years tracking hundreds of submissions and their status was a slow, manual process. This year, a team spanning several state agencies launched a public, statewide planning data center where towns can submit their plans and anyone can see the current status of every community's plan and bylaws in one place. The new site replaces outdated paperwork-based tracking and gives planners, legislators, and the public a clear, up-to-date statewide picture of local planning efforts.
-
-*Application link: https://stateplanningdata.vermont.gov/*
-
-*(Word count: 90)*

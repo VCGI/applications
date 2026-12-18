@@ -1,0 +1,122 @@
+hero:
+  title: Vermont GIS Year in Review 2026
+  subtitle: Celebrating a year of geospatial work across Vermont state agencies and partners
+  image: null
+
+feature_flags:
+  draft_mode: true
+  lightbox: true
+  filter_bar: true
+
+themes:
+  - name: Foundational Data
+    slug: foundational-data
+    description: ""
+    stories:
+      - agency: VCGI
+        slug: updated-parcel-geometry
+      - agency: VCGI
+        slug: current-use-program-data
+      - agency: VCGI
+        slug: improving-data-quality-and-communication
+      - agency: VCGI
+        slug: village-of-westbury-boundary-addition
+      - agency: VCGI
+        slug: imagery-program
+      - agency: VCGI
+        slug: elevation-program
+      - agency: VCGI
+        slug: open-data-program
+
+  - name: Housing & Land Use
+    slug: housing-and-land-use
+    description: ""
+    stories:
+      - agency: ANR
+        slug: wetland-designated-areas
+      - agency: ACCD
+        slug: state-planning-data-center
+      - agency: ACCD
+        slug: municipal-vulnerability-index
+      - agency: ACCD
+        slug: community-investment-designation-tracking
+      - agency: LURB
+        slug: act181-review-validation
+      - agency: AHS
+        slug: housing-development-dashboard
+
+  - name: Public Health
+    slug: public-health
+    description: ""
+    stories:
+      - agency: AHS
+        slug: cshn-gis-resource-map
+      - agency: AHS
+        slug: expanding-interactive-public-health-data-products
+      - agency: AHS
+        slug: heat-resilience-explorer
+      - agency: AHS
+        slug: more-wic-project-support
+      - agency: AHS
+        slug: age-strong-vt-social-connection-map
+      - agency: AHS
+        slug: cyanobacteria-tracking-modernization
+      - agency: AHS
+        slug: groundwater-chemistry-data-quality
+      - agency: AHS
+        slug: accessible-data-across-state-government
+      - agency: AHS
+        slug: childcare-provider-data
+      - agency: AHS
+        slug: gis-and-cartographic-support-for-public-health-programs
+      - agency: AHS
+        slug: privacy-protective-small-area-reporting
+      - agency: AHS
+        slug: vt-service-members-veterans-families-wellness-map
+
+  - name: Natural Resources & Waters
+    slug: natural-resources-and-waters
+    description: ""
+    stories:
+      - agency: ANR
+        slug: wetlands-inventory-update
+      - agency: ANR
+        slug: land-cover-summary-tool
+      - agency: ANR
+        slug: forest-inventory-mobile-workflow
+      - agency: ANR
+        slug: land-water-conservation-fund-inspections
+      - agency: ANR
+        slug: anr-lands-mapping
+      - agency: ANR
+        slug: anr-lands-management-planning-toolkit
+      - agency: VCGI
+        slug: protected-lands-database-updates
+
+  - name: Emergency Management & Resilience
+    slug: emergency-management-and-resilience
+    description: ""
+    stories:
+      - agency: VEM
+        slug: internal-cop-dashboard
+      - agency: VEM
+        slug: vem-daily-brief-dashboard
+      - agency: VEM
+        slug: flood-resilient-communities-fund-projects-explorer
+      - agency: VEM
+        slug: dam-inundation-exposure-analysis
+      - agency: VEM
+        slug: landslide-susceptibility-modeling-access-portal
+
+  - name: Civic & Community Services
+    slug: civic-and-community-services
+    description: ""
+    stories:
+      - agency: VCGI
+        slug: voting-and-municipal-info-lookup
+      - agency: VCGI
+        slug: school-redistricting-tools
+      - agency: VCGI
+        slug: after-school-summer-meals-eligibility-mapper
+      - agency: AHS
+        slug: tax-and-addressing-support

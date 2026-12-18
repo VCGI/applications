@@ -42,3 +42,62 @@ A static, modern web-magazine publication showcasing 2026 GIS accomplishments ac
         └── <project-slug>/     # Plain kebab-case slugs (no leading numbers)
             ├── story.md        # YAML frontmatter + Markdown body
             └── images/         # All agency-submitted images (used & unused)
+```
+
+---
+
+## Content Schema (Aligned with Pass 1)
+
+### `report.yaml`
+- `hero`: `title`, `subtitle`, `image` (relative path or `null` for styled fallback), optional `credit`.
+- `feature_flags`:
+  - `draft_mode`: boolean (enables `?draft=1` overlay locally)
+  - `lightbox`: boolean
+  - `filter_bar`: boolean (toggleable theme/keyword filter bar; replaces `agency_filter`)
+- `themes`: ordered list of sections, each with `name`, `slug` (used as anchor ID), `description`, optional `accent` (CMO-compliant hex), and `stories` (list of `{ agency, slug }`).
+
+### `story.md` Frontmatter
+- Required: `title`, `images` (list of `{ file, show, caption, alt, credit? }`).
+- Optional (supported by `build_content.py` and `app.js` when present):
+  - `layout`: `auto` (default) | `text-only` | `split` | `split-reverse` | `gallery` | `filmstrip`
+  - `buttons`: list of `{ label, url, style }` where `style` is `primary` (`#174a7c`) or `green` (`#003300`)
+  - `iframe`: `{ url, title, aspect }` (`16/9` or `4/3`)
+- **Build-time body hygiene (`scripts/build_content.py`):**
+  - Strip a leading `# ...` H1 line from the Markdown body if it duplicates `title` in frontmatter.
+  - Strip trailing editorial metadata lines matching `*(Word count: ...)*`.
+  - Keep all raw source files untouched unless explicitly asked to edit them.
+
+---
+
+## Visual Design & State of Vermont Branding
+- **Aesthetic:** Modern web-based editorial magazine—full-bleed hero, generous whitespace (`max-width: 1200px` editorial container), subtle alternating section bands (`#ffffff` / `#f8f8f8`), crisp typography, smooth scroll-reveal animations, fully responsive across mobile, tablet, and desktop.
+- **Two-Layer CSS:**
+  1. `css/vcgi-sov-stylesheet-v.1.1.css` (vendored from `https://files.vcgi.vermont.gov/other/css/vcgi-sov-stylesheet-v.1.1.css`) for the `.header-top` bar, `.vcgi-footer`, base `Source Sans 3` typography (`>= 12pt`), and `.btn` styles.
+  2. `css/review-2026.css` defining `:root` tokens and all magazine, layout, and media components.
+- **Official CMO Color Palette:**
+  - Core: Vermont Green `#007834`, VT Dark Green `#003300`, Deep Blue `#174a7c`, Charcoal `#303030`, Warm Granite `#d7d2cb`, Soft Green Tint `#d3dfd7`.
+  - Supporting Accents (use sparingly for subtle theme markers, WCAG AA white text on dark): Crimson `#8b2929`, Earth Brown `#8b5f3a`, Burnt Orange `#b85423`, Deep Purple `#510c76`.
+- **Page Chrome:**
+  - Official SOV `.header-top` bar ("An Official Vermont Government Website" + Vermont logo) sits **above** the full-bleed hero, matching `map.vermont.gov/review/2025`.
+  - **Hero Banner:** Full-bleed dark-green topographic/editorial placeholder when `hero.image` is `null`; switches seamlessly to full-bleed background image with readable scrim when `hero.image` is set.
+  - **Theme Badges (No Agency Badges):** Do NOT display agency badges on stories. Display a subtle **Theme eyebrow/pill badge** so readers always know which thematic section they are reading.
+  - **Sticky Theme Nav + Toggleable Filter Bar:** Sticky horizontal nav bar below the hero highlighting the active theme (`IntersectionObserver`), collapsing cleanly on mobile. Include a lightweight keyword/theme filter bar controlled by `feature_flags.filter_bar`.
+
+---
+
+## Adaptive Media & Interactive Components
+When `layout` is omitted or `auto`, choose layout by count of active (`show: true`) images:
+- **0 images:** Editorial typographic feature block (clean left accent border, generous spacing, prominent buttons if present).
+- **1–2 images:** Magazine split layout (text + large framed media; alternate left/right rhythm across consecutive stories; stacks cleanly on mobile).
+- **3–4 images:** Story header/text paired with a responsive CSS Grid gallery.
+- **5+ images:** Featured image + horizontal scrollable thumbnail filmstrip (ideal for figure-heavy entries like Elevation Program's 11 figures) so vertical scroll stays clean.
+- **Lightbox:** Native `<dialog>` modal triggered by clicking any story image, showing full-resolution image, caption, credit, image counter, and keyboard navigation (`Esc`, `ArrowLeft`, `ArrowRight`).
+- **Iframe Embeds:** Lazy-loaded responsive wrapper with subtle border and an "Open in new tab" button.
+
+---
+
+## Local Editorial Workflow & Draft Mode
+- `scripts/build_content.py` supports `--watch` to auto-rebuild `data/report.json` on save and reports placed stories, unplaced stories, and missing `alt` text.
+- **Draft Mode (`?draft=1`):** Local editorial overlay (invisible in production unless `?draft=1` is in the URL):
+  1. **Unplaced Stories Drawer:** Collapsible top banner listing every `assets/<AGENCY>/<slug>` folder not yet placed in `report.yaml`, with one-click copy of its YAML entry.
+  2. **Unused Images Tray:** Subtle tray beneath each story displaying thumbnails + filenames of images in that story's `images/` folder that are hidden (`show: false`) or not listed in `story.md`.

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vermont GIS Year in Review 2026</title>
+    <meta name="description" content="A year-in-review of GIS accomplishments across Vermont state agencies and partner organizations.">
+
+    <link rel="icon" href="https://files.vcgi.vermont.gov/logo/favicon.ico" type="image/x-icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- Vendored State of Vermont base stylesheet, then our editorial layer -->
+    <link rel="stylesheet" href="./css/vcgi-sov-stylesheet-v.1.1.css">
+    <link rel="stylesheet" href="./css/review-2026.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="header-top">
+        <div class="container">
+            <div class="header-top-content">
+                <div class="header-top-left">
+                    <span class="vermont-logo__text">An Official <strong>Vermont</strong> Government Website</span>
+                </div>
+                <div class="header-top-right">
+                    <a href="https://www.vermont.gov/" class="state-logo-top-right" target="_blank" rel="noopener noreferrer">
+                        <img src="https://files.vcgi.vermont.gov/logo/vermont-logo-white.png" alt="State of Vermont" onerror="this.onerror=null;this.src='https://placehold.co/128x35/003300/ffffff?text=Vermont';">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Draft Mode: Unplaced Stories Drawer (only shown when ?draft=1) -->
+    <div id="draft-banner" class="draft-banner" hidden>
+        <div class="draft-banner__header" id="draft-banner-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="draft-banner-body">
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+            <span id="draft-banner-summary">Draft Mode</span>
+        </div>
+        <div class="draft-banner__body" id="draft-banner-body" hidden></div>
+    </div>
+
+    <section class="hero" id="hero">
+        <div class="hero__inner editorial-container">
+            <p class="hero__eyebrow">Vermont Center for Geographic Information</p>
+            <h1 id="hero-title">Loading&hellip;</h1>
+            <p id="hero-subtitle"></p>
+            <p class="hero__credit" id="hero-credit" hidden></p>
+        </div>
+    </section>
+
+    <div class="theme-nav-wrap">
+        <nav class="theme-nav" id="theme-nav" aria-label="Jump to a theme section"></nav>
+    </div>
+
+    <div class="filter-bar" id="filter-bar" hidden>
+        <div class="filter-bar__inner">
+            <label for="filter-search" class="visually-hidden">Search stories by keyword</label>
+            <input type="search" id="filter-search" placeholder="Search stories by keyword&hellip;">
+            <div id="filter-chips" role="group" aria-label="Filter by theme"></div>
+            <button type="button" class="filter-bar__clear" id="filter-clear">Clear filters</button>
+            <p class="filter-status" id="filter-status" role="status" aria-live="polite"></p>
+        </div>
+    </div>
+
+    <main id="main-content">
+        <noscript>
+            <p class="editorial-container">This page requires JavaScript to display the 2026 Year in Review content.</p>
+        </noscript>
+        <div id="theme-sections"></div>
+    </main>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+        <div class="lightbox__inner">
+            <div class="lightbox__header">
+                <span class="lightbox__counter" id="lightbox-counter"></span>
+                <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close image viewer">&times;</button>
+            </div>
+            <div class="lightbox__body">
+                <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous image">&#10094;</button>
+                <img id="lightbox-image" src="" alt="">
+                <button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next image">&#10095;</button>
+            </div>
+            <p class="lightbox__caption" id="lightbox-caption"></p>
+        </div>
+    </dialog>
+
+    <footer class="usa-footer usa-footer--big vcgi-footer" role="contentinfo">
+        <div class="vcgi-footer-upper">
+            <div class="grid-container">
+                <div class="grid-row grid-gap">
+                    <div class="grid-col-12 desktop:grid-col-3 vcgi-sidebar-col">
+                        <h2>Vermont Center for Geographic Information</h2>
+                        <p>A Division of the <a href="https://digitalservices.vermont.gov/" class="vcgi-footer-link">Agency of Digital Services</a></p>
+                        <p><a href="mailto:vcgi@vermont.gov" class="vcgi-footer-link">Email VCGI</a></p>
+                        <ul class="vcgi-sidebar-social">
+                            <li>
+                                <a href="https://github.com/vcgi" target="_blank" rel="noreferrer" aria-label="VCGI on GitHub">
+                                    <i class="fab fa-github" style="font-size: 32px; color: #003300;" aria-hidden="true"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.youtube.com/user/VTgeospatial" target="_blank" rel="noreferrer" aria-label="VCGI on YouTube">
+                                    <i class="fab fa-youtube" style="font-size: 32px; color: #003300;" aria-hidden="true"></i>
+                                </a>
+                            </li>
+                        </ul>
+                        <hr>
+                        <p>VCGI is your source for the State of Vermont's geospatial data, information, and activities.</p>
+                    </div>
+
+                    <div class="grid-col-12 desktop:grid-col-3 vcgi-footer-content-col">
+                        <h3>Standards and Guidelines</h3>
+                        <ul>
+                            <li><a href="https://vcgi.vermont.gov/resources/vermont-gis-standards-and-guidelines" class="vcgi-footer-link">Standards and Guidelines Directory</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="grid-col-12 desktop:grid-col-3 vcgi-footer-content-col">
+                        <h3>Popular Datasets</h3>
+                        <ul>
+                            <li><a href="https://geodata.vermont.gov/pages/parcels" class="vcgi-footer-link">Parcels</a></li>
+                            <li><a href="https://geodata.vermont.gov/pages/elevation" class="vcgi-footer-link">Elevation (Includes Lidar)</a></li>
+                            <li><a href="https://geodata.vermont.gov/pages/imagery" class="vcgi-footer-link">Imagery</a></li>
+                            <li><a href="https://geodata.vermont.gov/pages/land-cover" class="vcgi-footer-link">Land Cover</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="grid-col-12 desktop:grid-col-3 vcgi-footer-content-col">
+                        <h3>Map Applications</h3>
+                        <ul>
+                            <li><a href="https://maps.vermont.gov/vcgi/html5viewer/?viewer=vtmapviewer" class="vcgi-footer-link">Vermont Interactive Map Viewer</a></li>
+                            <li><a href="https://maps.vcgi.vermont.gov/ParcelViewer/" class="vcgi-footer-link">Vermont Parcel Viewer</a></li>
+                            <li><a href="https://vcgi.vermont.gov/maps/partner-agency-maps" class="vcgi-footer-link">See More Here</a></li>
+                        </ul>
+                        <div class="usa-footer__return-to-top">
+                            <a href="#" id="return-to-top-link">
+                                <div class="return-to-top-icon margin-bottom-1">
+                                    <i class="fa-solid fa-circle-arrow-up" aria-hidden="true" style="font-size: 2em;"></i>
+                                </div>
+                                Return to top
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="vcgi-footer-bottom-bar">
+            <div class="vcgi-footer-copyright">
+                <p>Copyright &copy; <span id="copyright-year">2026</span> State of Vermont All rights reserved. |</p>
+                <ul>
+                    <li><a href="https://www.vermont.gov/policies">Policies</a></li>
+                    <li><a href="https://www.vermont.gov/policies/accessibility">Accessibility Policy</a></li>
+                    <li><a href="https://www.vermont.gov/policies/privacy">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/app.js" defer></script>
+</body>
+</html>
