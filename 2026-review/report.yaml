@@ -11,9 +11,18 @@ feature_flags:
   show_partner_placeholders: true
 
 themes:
+  - name: Introduction
+    slug: introduction
+    description: "2026 was a landmark year for geospatial work across Vermont state government and our partners. [PLACEHOLDER — final introduction copy to come before launch.]"
+    show_in_nav: false
+    show_in_filter: false
+    always_show: true
+    stories: []
+
   - name: Foundational Data
     slug: foundational-data
     description: ""
+    accent: "#007834"
     stories:
       - agency: VCGI
         slug: updated-parcel-geometry
@@ -30,9 +39,30 @@ themes:
       - agency: VCGI
         slug: open-data-program
 
+  - name: Natural Resources & Water
+    slug: natural-resources-and-water
+    description: ""
+    accent: "#174a7c"
+    stories:
+      - agency: ANR
+        slug: wetlands-inventory-update
+      - agency: ANR
+        slug: land-cover-summary-tool
+      - agency: ANR
+        slug: forest-inventory-mobile-workflow
+      - agency: ANR
+        slug: land-water-conservation-fund-inspections
+      - agency: ANR
+        slug: anr-lands-mapping
+      - agency: ANR
+        slug: anr-lands-management-planning-toolkit
+      - agency: VCGI
+        slug: protected-lands-database-updates
+
   - name: Housing & Land Use
     slug: housing-and-land-use
     description: ""
+    accent: "#8b2929"
     stories:
       - agency: ANR
         slug: wetland-designated-areas
@@ -47,9 +77,26 @@ themes:
       - agency: AHS
         slug: housing-development-dashboard
 
+  - name: Emergency Management & Resilience
+    slug: emergency-management-and-resilience
+    description: ""
+    accent: "#8b5f3a"
+    stories:
+      - agency: VEM
+        slug: internal-cop-dashboard
+      - agency: VEM
+        slug: vem-daily-brief-dashboard
+      - agency: VEM
+        slug: flood-resilient-communities-fund-projects-explorer
+      - agency: VEM
+        slug: dam-inundation-exposure-analysis
+      - agency: VEM
+        slug: landslide-susceptibility-modeling-access-portal
+
   - name: Public Health
     slug: public-health
     description: ""
+    accent: "#b85423"
     stories:
       - agency: AHS
         slug: cshn-gis-resource-map
@@ -76,43 +123,10 @@ themes:
       - agency: AHS
         slug: vt-service-members-veterans-families-wellness-map
 
-  - name: Natural Resources & Waters
-    slug: natural-resources-and-waters
-    description: ""
-    stories:
-      - agency: ANR
-        slug: wetlands-inventory-update
-      - agency: ANR
-        slug: land-cover-summary-tool
-      - agency: ANR
-        slug: forest-inventory-mobile-workflow
-      - agency: ANR
-        slug: land-water-conservation-fund-inspections
-      - agency: ANR
-        slug: anr-lands-mapping
-      - agency: ANR
-        slug: anr-lands-management-planning-toolkit
-      - agency: VCGI
-        slug: protected-lands-database-updates
-
-  - name: Emergency Management & Resilience
-    slug: emergency-management-and-resilience
-    description: ""
-    stories:
-      - agency: VEM
-        slug: internal-cop-dashboard
-      - agency: VEM
-        slug: vem-daily-brief-dashboard
-      - agency: VEM
-        slug: flood-resilient-communities-fund-projects-explorer
-      - agency: VEM
-        slug: dam-inundation-exposure-analysis
-      - agency: VEM
-        slug: landslide-susceptibility-modeling-access-portal
-
   - name: Civic & Community Services
     slug: civic-and-community-services
     description: ""
+    accent: "#003300"
     stories:
       - agency: VCGI
         slug: voting-and-municipal-info-lookup
@@ -122,3 +136,9 @@ themes:
         slug: after-school-summer-meals-eligibility-mapper
       - agency: AHS
         slug: tax-and-addressing-support
+
+  - name: Transportation
+    slug: transportation
+    description: ""
+    accent: "#303030"
+    stories: []

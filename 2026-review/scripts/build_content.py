@@ -36,8 +36,9 @@ RASTER_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---\n\n?(.*)$", re.DOTALL)
 WORD_COUNT_RE = re.compile(r"(?m)^[ \t]*\*\(Word count:[^)]*\)\*[ \t]*\n?")
 HEADING_RE = re.compile(r"^(#{1,6})(\s+)(.*)$")
+URL_PLACEHOLDER_RE = re.compile(r"(?m)^[ \t]*\*\\?\[URL PLACEHOLDER[^\]]*\][ \t]*\*[ \t]*\n?")
 
-VALID_LAYOUTS = {"auto", "text-only", "split", "split-reverse", "gallery", "filmstrip"}
+VALID_LAYOUTS = {"auto", "text-only", "split", "split-reverse", "gallery", "filmstrip", "stacked"}
 VALID_BUTTON_STYLES = {"primary", "green"}
 VALID_IFRAME_ASPECTS = {"16/9", "4/3"}
 
@@ -67,6 +68,16 @@ def clean_body(body: str, title: str) -> str:
 
     body = WORD_COUNT_RE.sub("", body)
     return body.strip("\n")
+
+
+def strip_url_placeholder(body: str) -> tuple[str, bool]:
+    """Remove `*[URL PLACEHOLDER ...]*` lines from the rendered body so the
+    placeholder text never reaches the live page; returns whether one was
+    found so the story can be flagged for Draft Mode.
+    """
+    found = bool(URL_PLACEHOLDER_RE.search(body))
+    new_body = URL_PLACEHOLDER_RE.sub("", body)
+    return new_body.strip("\n"), found
 
 
 def normalize_headings(body: str) -> tuple[str, bool]:
@@ -190,6 +201,9 @@ def load_story(agency: str, slug: str, warnings: list[str], headings_found: list
 
     title = frontmatter.get("title") or slug.replace("-", " ").title()
     body = clean_body(m.group(2), title)
+    body, missing_url_placeholder = strip_url_placeholder(body)
+    if missing_url_placeholder:
+        warnings.append(f"{agency}/{slug}: has a URL PLACEHOLDER line — needs a real application/resource link")
     body, has_headings = normalize_headings(body)
     if has_headings:
         headings_found.append(f"{agency}/{slug}")
@@ -260,6 +274,7 @@ def load_story(agency: str, slug: str, warnings: list[str], headings_found: list
         "buttons": buttons,
         "iframe": iframe,
         "partners": partners,
+        "missing_url_placeholder": missing_url_placeholder,
         "images": images_out,
         "unused_images": unused_images,
     }
@@ -312,8 +327,13 @@ def build() -> tuple[list[str], list[str]]:
             "slug": theme.get("slug", ""),
             "description": theme.get("description", ""),
             "accent": theme.get("accent"),
+            "show_in_nav": theme.get("show_in_nav", True),
+            "show_in_filter": theme.get("show_in_filter", True),
+            "always_show": theme.get("always_show", False),
             "stories": stories_out,
         })
+        if not stories_out and not theme.get("always_show", False):
+            warnings.append(f"Theme '{theme.get('name')}' has 0 stories — hidden from the live view/topnav until stories are added (visible in Draft Mode)")
 
     all_slugs = discover_all_story_slugs()
     unplaced = sorted(all_slugs - placed)

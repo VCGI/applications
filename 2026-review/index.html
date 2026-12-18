@@ -54,14 +54,26 @@
     </section>
 
     <div class="theme-nav-wrap">
-        <nav class="theme-nav" id="theme-nav" aria-label="Jump to a theme section"></nav>
+        <div class="theme-nav-bar" id="theme-nav-bar">
+            <div class="theme-nav-scroll">
+                <nav class="theme-nav" id="theme-nav" aria-label="Jump to a theme section"></nav>
+            </div>
+        </div>
     </div>
 
     <div class="filter-bar" id="filter-bar" hidden>
         <div class="filter-bar__inner">
             <label for="filter-search" class="visually-hidden">Search stories by keyword</label>
             <input type="search" id="filter-search" placeholder="Search stories by keyword&hellip;">
-            <div id="filter-chips" role="group" aria-label="Filter by theme"></div>
+            <div class="filter-bar__row">
+                <span class="filter-bar__row-label" id="filter-chips-label">Themes</span>
+                <div id="filter-chips" class="filter-bar__chip-group" role="group" aria-labelledby="filter-chips-label"></div>
+            </div>
+            <div class="filter-bar__row" id="filter-partners-row" hidden>
+                <span class="filter-bar__row-label" id="filter-partners-label">Partners</span>
+                <div id="filter-partners" class="filter-bar__chip-group" role="group" aria-labelledby="filter-partners-label"></div>
+                <p class="filter-bar__empty-note" id="filter-partners-empty" hidden>Partner filters will appear as partner organizations are added to stories.</p>
+            </div>
             <button type="button" class="filter-bar__clear" id="filter-clear">Clear filters</button>
             <p class="filter-status" id="filter-status" role="status" aria-live="polite"></p>
         </div>

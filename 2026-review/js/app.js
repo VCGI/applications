@@ -10,6 +10,7 @@
   var REPORT = null;
   var FEATURE_FLAGS = {};
   var activeThemeFilters = new Set();
+  var activePartnerFilters = new Set();
   var keyword = '';
   var currentLightboxImages = [];
   var currentLightboxIndex = 0;
@@ -78,9 +79,18 @@
      Sticky theme nav + toggleable filter bar
      -------------------------------------------------------------------- */
 
+  /* A theme only shows up in the live view, topnav, and filter chips once
+     it has stories, unless it's explicitly marked always_show (e.g. the
+     Introduction section, which renders from its description instead). */
+  function themeHasContent(theme) {
+    return (theme.stories && theme.stories.length > 0) || !!theme.always_show;
+  }
+
   function renderThemeNav(themes, flags) {
     var nav = document.getElementById('theme-nav');
+    var bar = document.getElementById('theme-nav-bar');
     themes.forEach(function (theme) {
+      if (!themeHasContent(theme) || theme.show_in_nav === false) return;
       var a = document.createElement('a');
       a.href = '#' + theme.slug;
       a.textContent = theme.name;
@@ -97,7 +107,7 @@
       btn.setAttribute('aria-expanded', 'false');
       btn.setAttribute('aria-controls', 'filter-bar');
       btn.addEventListener('click', toggleFilterBar);
-      nav.appendChild(btn);
+      bar.appendChild(btn);
     }
   }
 
@@ -116,6 +126,7 @@
   function renderFilterBar(themes) {
     var chipsWrap = document.getElementById('filter-chips');
     themes.forEach(function (theme, i) {
+      if (!themeHasContent(theme) || theme.show_in_filter === false) return;
       var accent = theme.accent || FALLBACK_ACCENTS[i % FALLBACK_ACCENTS.length];
       var chip = document.createElement('button');
       chip.type = 'button';
@@ -136,6 +147,8 @@
       chipsWrap.appendChild(chip);
     });
 
+    renderPartnerFilterRow(themes);
+
     var search = document.getElementById('filter-search');
     search.addEventListener('input', function (e) {
       keyword = e.target.value.trim().toLowerCase();
@@ -144,12 +157,55 @@
 
     document.getElementById('filter-clear').addEventListener('click', function () {
       activeThemeFilters.clear();
+      activePartnerFilters.clear();
       keyword = '';
       search.value = '';
-      chipsWrap.querySelectorAll('.filter-chip').forEach(function (c) {
+      document.querySelectorAll('.filter-chip').forEach(function (c) {
         c.setAttribute('aria-pressed', 'false');
       });
       applyFilters();
+    });
+  }
+
+  function renderPartnerFilterRow(themes) {
+    var row = document.getElementById('filter-partners-row');
+    var wrap = document.getElementById('filter-partners');
+    var emptyNote = document.getElementById('filter-partners-empty');
+
+    var partners = new Set();
+    themes.forEach(function (theme) {
+      (theme.stories || []).forEach(function (story) {
+        (story.partners || []).forEach(function (p) { partners.add(p); });
+      });
+    });
+
+    var sorted = Array.from(partners).sort(function (a, b) { return a.localeCompare(b); });
+    row.hidden = false;
+
+    if (!sorted.length) {
+      wrap.innerHTML = '';
+      emptyNote.hidden = false;
+      return;
+    }
+
+    emptyNote.hidden = true;
+    sorted.forEach(function (partner) {
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'filter-chip';
+      chip.textContent = partner;
+      chip.setAttribute('aria-pressed', 'false');
+      chip.addEventListener('click', function () {
+        var pressed = chip.getAttribute('aria-pressed') === 'true';
+        chip.setAttribute('aria-pressed', String(!pressed));
+        if (pressed) {
+          activePartnerFilters.delete(partner);
+        } else {
+          activePartnerFilters.add(partner);
+        }
+        applyFilters();
+      });
+      wrap.appendChild(chip);
     });
   }
 
@@ -162,7 +218,10 @@
       section.querySelectorAll('.story').forEach(function (story) {
         var matchesTheme = activeThemeFilters.size === 0 || activeThemeFilters.has(story.dataset.themeSlug);
         var matchesKeyword = !keyword || story.dataset.searchText.indexOf(keyword) !== -1;
-        var visible = matchesTheme && matchesKeyword;
+        var storyPartners = story.dataset.partners ? story.dataset.partners.split('||') : [];
+        var matchesPartner = activePartnerFilters.size === 0 ||
+          storyPartners.some(function (p) { return activePartnerFilters.has(p); });
+        var visible = matchesTheme && matchesKeyword && matchesPartner;
         story.hidden = !visible;
         if (visible) sectionVisible++;
       });
@@ -171,7 +230,7 @@
     });
 
     var status = document.getElementById('filter-status');
-    if (activeThemeFilters.size || keyword) {
+    if (activeThemeFilters.size || activePartnerFilters.size || keyword) {
       status.textContent = 'Showing ' + totalVisible + (totalVisible === 1 ? ' story.' : ' stories.');
     } else {
       status.textContent = '';
@@ -185,15 +244,24 @@
   function renderThemes(themes) {
     var wrap = document.getElementById('theme-sections');
     themes.forEach(function (theme, themeIndex) {
-      var accent = theme.accent || FALLBACK_ACCENTS[themeIndex % FALLBACK_ACCENTS.length];
+      var hasContent = themeHasContent(theme);
+      // Themes with 0 stories and no always_show flag (e.g. Transportation
+      // before any AOT stories land) stay out of the live view/topnav
+      // entirely; only Draft Mode renders them, with an empty-state note.
+      if (!hasContent && !DRAFT_REQUESTED) return;
+
+      // Introduction (always_show, no explicit accent) is intentionally
+      // plain for now — no SoV brand accent color, no chapter-break
+      // pattern — rather than falling back into the generic accent cycle.
+      var accent = theme.accent || (theme.always_show ? null : FALLBACK_ACCENTS[themeIndex % FALLBACK_ACCENTS.length]);
 
       var section = document.createElement('section');
       section.className = 'theme-section';
       section.id = theme.slug;
-      section.style.setProperty('--section-accent', accent);
+      if (accent) section.style.setProperty('--section-accent', accent);
       section.setAttribute('aria-labelledby', theme.slug + '-heading');
 
-      section.appendChild(buildThemeChapterBreak(theme, themeIndex));
+      section.appendChild(buildThemeChapterBreak(theme, themeIndex, accent));
 
       var container = document.createElement('div');
       container.className = 'editorial-container';
@@ -202,6 +270,13 @@
         container.appendChild(renderStory(story, theme, accent, storyIndex));
       });
 
+      if (!hasContent) {
+        var emptyNote = document.createElement('p');
+        emptyNote.className = 'draft-note';
+        emptyNote.textContent = 'Draft: this theme has no stories yet — it stays hidden from the live view, topnav, and filters until stories are added.';
+        container.appendChild(emptyNote);
+      }
+
       section.appendChild(container);
       wrap.appendChild(section);
     });
@@ -209,15 +284,17 @@
     observeReveals();
   }
 
-  function buildThemeChapterBreak(theme, themeIndex) {
+  function buildThemeChapterBreak(theme, themeIndex, accent) {
     var band = document.createElement('div');
-    band.className = 'theme-chapter-break';
+    band.className = 'theme-chapter-break' + (accent ? '' : ' theme-chapter-break--plain');
 
-    var patternWrap = document.createElement('div');
-    patternWrap.className = 'theme-chapter-break__pattern';
-    patternWrap.setAttribute('aria-hidden', 'true');
-    patternWrap.innerHTML = themePatternSvg(themeIndex);
-    band.appendChild(patternWrap);
+    if (accent) {
+      var patternWrap = document.createElement('div');
+      patternWrap.className = 'theme-chapter-break__pattern';
+      patternWrap.setAttribute('aria-hidden', 'true');
+      patternWrap.innerHTML = themePatternSvg(theme, themeIndex);
+      band.appendChild(patternWrap);
+    }
 
     var inner = document.createElement('div');
     inner.className = 'theme-chapter-break__inner';
@@ -240,9 +317,20 @@
     return band;
   }
 
-  /* Six low-opacity vector motifs, one per theme (matched by position in
-     report.yaml's themes list, not by accent color). */
-  function themePatternSvg(themeIndex) {
+  /* Six low-opacity vector motifs, keyed by theme slug so the right motif
+     stays with its theme regardless of report.yaml ordering. Themes
+     without a dedicated motif (Introduction, Transportation, any future
+     addition) fall back to cycling through the same six by index. */
+  var THEME_PATTERN_SLUG_ORDER = [
+    'foundational-data',
+    'housing-and-land-use',
+    'public-health',
+    'natural-resources-and-water',
+    'emergency-management-and-resilience',
+    'civic-and-community-services',
+  ];
+
+  function themePatternSvg(theme, themeIndex) {
     var id = 'chapter-pattern-' + themeIndex;
     var patterns = [
       // 0 Foundational Data: topographic contours
@@ -262,7 +350,7 @@
       '<pattern id="' + id + '" width="50" height="50" patternUnits="userSpaceOnUse">' +
         '<path d="M25,14 v22 M14,25 h22" stroke="#fff" stroke-width="2" stroke-linecap="round"/>' +
       '</pattern>',
-      // 3 Natural Resources & Waters: gentle waves
+      // 3 Natural Resources & Water: gentle waves
       '<pattern id="' + id + '" width="100" height="40" patternUnits="userSpaceOnUse">' +
         '<path d="M0,20 Q25,0 50,20 T100,20" fill="none" stroke="#fff" stroke-width="1.5"/>' +
       '</pattern>',
@@ -284,7 +372,8 @@
         '<line x1="10" y1="10" x2="25" y2="50" stroke="#fff" stroke-width="1"/>' +
       '</pattern>',
     ];
-    var pattern = patterns[themeIndex % patterns.length];
+    var slugIdx = THEME_PATTERN_SLUG_ORDER.indexOf(theme.slug);
+    var pattern = patterns[slugIdx !== -1 ? slugIdx : themeIndex % patterns.length];
     return '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="none">' +
       '<defs>' + pattern + '</defs>' +
       '<rect width="100%" height="100%" fill="url(#' + id + ')"/>' +
@@ -333,6 +422,7 @@
     article.className = 'story story--' + layout + ' reveal';
     article.dataset.themeSlug = theme.slug;
     article.dataset.searchText = (story.title + ' ' + story.body_markdown).toLowerCase();
+    article.dataset.partners = (story.partners || []).join('||');
     article.id = slugify(story.agency + '-' + story.slug);
     article.style.setProperty('--story-accent', accent);
 
@@ -341,6 +431,11 @@
     badge.textContent = theme.name;
 
     var partnersEl = buildPartnersLine(story.partners);
+
+    var meta = document.createElement('div');
+    meta.className = 'story__meta';
+    meta.appendChild(badge);
+    if (partnersEl) meta.appendChild(partnersEl);
 
     var title = document.createElement('h3');
     title.className = 'story__title';
@@ -353,8 +448,7 @@
 
     var textBlock = document.createElement('div');
     textBlock.className = 'story__text';
-    textBlock.appendChild(badge);
-    if (partnersEl) textBlock.appendChild(partnersEl);
+    textBlock.appendChild(meta);
     textBlock.appendChild(title);
     textBlock.appendChild(body);
 
@@ -373,7 +467,7 @@
       grid.className = 'story__grid';
       var media = document.createElement('div');
       media.className = 'story__media';
-      shownImages.forEach(function (_, i) { media.appendChild(buildMediaFrame(shownImages, i, false)); });
+      shownImages.forEach(function (_, i) { media.appendChild(buildMediaFrame(shownImages, i, 'split')); });
       grid.appendChild(textBlock);
       grid.appendChild(media);
       article.appendChild(grid);
@@ -384,22 +478,35 @@
       if (FEATURE_FLAGS.gallery_tint) {
         galleryMedia.classList.add('gallery-tint');
       }
-      shownImages.forEach(function (_, i) { galleryMedia.appendChild(buildMediaFrame(shownImages, i, true)); });
+      shownImages.forEach(function (_, i) { galleryMedia.appendChild(buildMediaFrame(shownImages, i, 'gallery')); });
       article.appendChild(galleryMedia);
+    } else if (layout === 'stacked') {
+      article.appendChild(textBlock);
+      var stackedMedia = document.createElement('div');
+      stackedMedia.className = 'story__media story__media--stacked';
+      shownImages.forEach(function (_, i) { stackedMedia.appendChild(buildMediaFrame(shownImages, i, 'stacked')); });
+      article.appendChild(stackedMedia);
     } else if (layout === 'filmstrip') {
       article.appendChild(textBlock);
       var featured = document.createElement('div');
       featured.className = 'story__featured';
-      featured.appendChild(buildMediaFrame(shownImages, 0, false));
+      featured.appendChild(buildMediaFrame(shownImages, 0, 'filmstrip'));
       article.appendChild(featured);
       var strip = document.createElement('div');
       strip.className = 'story__filmstrip';
-      shownImages.forEach(function (_, i) { strip.appendChild(buildMediaFrame(shownImages, i, false)); });
+      shownImages.forEach(function (_, i) { strip.appendChild(buildMediaFrame(shownImages, i, 'filmstrip')); });
       article.appendChild(strip);
     }
 
     if (DRAFT_REQUESTED && story.unused_images && story.unused_images.length) {
       article.appendChild(buildUnusedTray(story.unused_images));
+    }
+
+    if (DRAFT_REQUESTED && story.missing_url_placeholder) {
+      var draftNote = document.createElement('p');
+      draftNote.className = 'draft-note';
+      draftNote.textContent = 'Draft: this story has a URL placeholder — add a real application/resource link in story.md.';
+      article.appendChild(draftNote);
     }
 
     return article;
@@ -421,13 +528,10 @@
     return null;
   }
 
-  function buildMediaFrame(images, idx, isGallery) {
+  function buildMediaFrame(images, idx, layoutContext) {
     var img = images[idx];
     var wrap = document.createElement('div');
     wrap.className = 'media-frame-wrap';
-    if (isGallery && img.aspect_ratio) {
-      wrap.style.setProperty('--ar', img.aspect_ratio);
-    }
 
     var btn = document.createElement('button');
     btn.type = 'button';
@@ -439,10 +543,19 @@
     imgEl.src = img.file;
     imgEl.alt = img.alt || '';
     imgEl.loading = 'lazy';
-    // Never upscale beyond the image's natural pixel size, regardless of
-    // how much width/height the surrounding flex/grid layout allocates.
-    if (img.width) imgEl.style.maxWidth = img.width + 'px';
-    if (img.height) imgEl.style.maxHeight = img.height + 'px';
+
+    if (layoutContext === 'gallery') {
+      if (img.aspect_ratio) wrap.style.setProperty('--ar', img.aspect_ratio);
+      // Never upscale beyond the image's natural pixel size, regardless of
+      // how much width the justified-gallery row allocates.
+      if (img.width) imgEl.style.maxWidth = img.width + 'px';
+      if (img.height) imgEl.style.maxHeight = img.height + 'px';
+    } else {
+      // Split/stacked/filmstrip: preserve the image's true natural aspect
+      // ratio (no cropping) and cap display width at its natural pixel
+      // size so small images are never upscaled.
+      if (img.width) wrap.style.setProperty('--natural-width', img.width + 'px');
+    }
     btn.appendChild(imgEl);
 
     if (DRAFT_REQUESTED && img.low_res && img.width && img.height) {
@@ -474,7 +587,11 @@
       a.className = 'btn' + (b.style === 'green' ? ' btn-green' : '');
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      a.textContent = b.label;
+      a.appendChild(document.createTextNode(b.label));
+      var icon = document.createElement('i');
+      icon.className = 'fa-solid fa-arrow-up-right-from-square';
+      icon.setAttribute('aria-hidden', 'true');
+      a.appendChild(icon);
       wrap.appendChild(a);
     });
     return wrap;

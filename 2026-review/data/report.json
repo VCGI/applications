@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T16:42:37+00:00",
+  "generated_at": "2026-12-18T20:49:44+00:00",
   "hero": {
     "title": "Vermont GIS Year in Review 2026",
     "subtitle": "Celebrating a year of geospatial work across Vermont state agencies and partners",
@@ -14,10 +14,23 @@
   },
   "themes": [
     {
+      "name": "Introduction",
+      "slug": "introduction",
+      "description": "2026 was a landmark year for geospatial work across Vermont state government and our partners. [PLACEHOLDER — final introduction copy to come before launch.]",
+      "accent": null,
+      "show_in_nav": false,
+      "show_in_filter": false,
+      "always_show": true,
+      "stories": []
+    },
+    {
       "name": "Foundational Data",
       "slug": "foundational-data",
       "description": "",
-      "accent": null,
+      "accent": "#007834",
+      "show_in_nav": true,
+      "show_in_filter": true,
+      "always_show": false,
       "stories": [
         {
           "agency": "VCGI",
@@ -28,6 +41,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [],
           "unused_images": []
         },
@@ -40,6 +54,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [],
           "unused_images": []
         },
@@ -52,6 +67,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [
             {
               "file": "./assets/VCGI/improving-data-quality-and-communication/images/VCGI-03-Improving-Data-Quality-and-Communication-img-01.png",
@@ -76,6 +92,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [
             {
               "file": "./assets/VCGI/village-of-westbury-boundary-addition/images/VCGI-08-Village-of-Westbury-Boundary-Addition-img-01.png",
@@ -111,6 +128,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [
             {
               "file": "./assets/VCGI/imagery-program/images/VCGI-09-Imagery-Program-img-01.png",
@@ -157,6 +175,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [
             {
               "file": "./assets/VCGI/elevation-program/images/VCGI-10-Elevation-Program-img-01-figure1.png",
@@ -291,6 +310,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [
             {
               "file": "./assets/VCGI/open-data-program/images/VCGI-11-Open-Data-Program-img-01.png",
@@ -331,20 +351,213 @@
       ]
     },
     {
+      "name": "Natural Resources & Water",
+      "slug": "natural-resources-and-water",
+      "description": "",
+      "accent": "#174a7c",
+      "show_in_nav": true,
+      "show_in_filter": true,
+      "always_show": false,
+      "stories": [
+        {
+          "agency": "ANR",
+          "slug": "wetlands-inventory-update",
+          "title": "Vermont Significant Wetlands Inventory Update",
+          "body_markdown": "Vermont's official map of significant wetlands protects sensitive habitat and shapes development decisions, but parts of it reflected decades-old aerial imagery. This year, the VCGI GIS Team updated the inventory across nine watersheds in Vermont's border regions and interior valleys, including the Hudson-Hoosic and Mettawee valleys near New York, the Lamoille River valley, the St. Francois River area in the Northeast Kingdom, and the Missisquoi Bay region near the Canadian border. A university-based mapping contractor remapped these areas to the latest national wetland standard, replacing older data on the agency's two main map platforms while keeping the previous mapping available for reference. The refreshed map, which also adds other wetland types beyond the federal standard, has gone through public review and the pending changes are now final as of 9/3/2026.\\",
+          "layout": "split",
+          "buttons": [
+            {
+              "label": "Read News Coverage",
+              "url": "https://www.wcax.com/2022/09/30/vt-dec-hold-public-hearings-updating-state-wetland-maps/",
+              "style": "primary"
+            }
+          ],
+          "iframe": null,
+          "partners": [],
+          "missing_url_placeholder": false,
+          "images": [
+            {
+              "file": "./assets/ANR/wetlands-inventory-update/images/ANR-03-Wetlands-Inventory-Update-img-01.jpg",
+              "show": true,
+              "caption": "",
+              "alt": "",
+              "credit": "",
+              "width": 565,
+              "height": 800,
+              "aspect_ratio": 0.7063,
+              "low_res": true
+            }
+          ],
+          "unused_images": []
+        },
+        {
+          "agency": "ANR",
+          "slug": "land-cover-summary-tool",
+          "title": "Vermont Land Cover Summary Tool",
+          "body_markdown": "Under Act 250, Vermont's land use and development law, and Section 248, the state's review process for energy projects, applicants must show that a proposed project will not cause unacceptable harm to sensitive habitat, including the roosting sites of the Northern Long-Eared Bat, a federally protected species, near its hibernation caves and mines. When the aging, unsupported tool used to run those calculations stopped working, state biologists lost access to a required part of that review. This year, the GIS team rebuilt the tool from scratch on modern, cloud-based infrastructure and launched it to the public this summer. Consultants and state reviewers now use it to calculate land cover statistics for a project site in seconds, keeping this environmental safeguard running for developers, utilities, and regulators alike.",
+          "layout": "gallery",
+          "buttons": [
+            {
+              "label": "View Application",
+              "url": "https://map.vermont.gov/vermont-landcover-summary",
+              "style": "primary"
+            }
+          ],
+          "iframe": null,
+          "partners": [],
+          "missing_url_placeholder": false,
+          "images": [
+            {
+              "file": "./assets/ANR/land-cover-summary-tool/images/ANR-04-Land-Cover-Summary-Tool-img-01.jpg",
+              "show": true,
+              "caption": "",
+              "alt": "",
+              "credit": "",
+              "width": 1392,
+              "height": 821,
+              "aspect_ratio": 1.6955,
+              "low_res": false
+            },
+            {
+              "file": "./assets/ANR/land-cover-summary-tool/images/ANR-04-Land-Cover-Summary-Tool-img-02.jpg",
+              "show": true,
+              "caption": "",
+              "alt": "",
+              "credit": "",
+              "width": 1642,
+              "height": 851,
+              "aspect_ratio": 1.9295,
+              "low_res": false
+            }
+          ],
+          "unused_images": []
+        },
+        {
+          "agency": "ANR",
+          "slug": "forest-inventory-mobile-workflow",
+          "title": "Forest Inventory Mobile Data Collection",
+          "body_markdown": "Foresters who track the health and makeup of Vermont's public and private forests have long relied on a cumbersome, paper-heavy process to record tree-by-tree measurements out in the woods. This year, GIS and forestry staff teamed up to build a streamlined mobile data-collection tool that lets a single forester record a complete inventory plot directly from the field on a tablet. The new workflow is already being used by a private-lands forester in Orleans County and by state foresters in the Rutland district, cutting down on paperwork and improving consistency across the state's forest data.",
+          "layout": "text-only",
+          "buttons": [],
+          "iframe": null,
+          "partners": [],
+          "missing_url_placeholder": true,
+          "images": [],
+          "unused_images": []
+        },
+        {
+          "agency": "ANR",
+          "slug": "land-water-conservation-fund-inspections",
+          "title": "Land and Water Conservation Fund Mobile Inspections",
+          "body_markdown": "Vermont is required to inspect every outdoor recreation site built with the help of federal Land and Water Conservation funding, to confirm it remains open to the public as promised. This year marked the first full year of a new mobile inspection tool that lets the local parks and partner organizations that manage these sites complete the inspections themselves from a phone or tablet. Of more than 350 required inspections statewide, local partners completed roughly 240 on their own, a major reduction in the travel and staff time state staff previously needed to visit each site in person.",
+          "layout": "text-only",
+          "buttons": [],
+          "iframe": null,
+          "partners": [],
+          "missing_url_placeholder": true,
+          "images": [],
+          "unused_images": []
+        },
+        {
+          "agency": "ANR",
+          "slug": "anr-lands-mapping",
+          "title": "ANR Lands Dataset - Mapping the State's Public Lands",
+          "body_markdown": "For several years, the GIS team has worked to build a complete, legally accurate map of every parcel of land the Agency of Natural Resources owns, correcting decades of inconsistent paper records. This year that effort reached its final stretch, with fewer than 20,000 acres, less than 5% of the total, left to verify and map. The nearly finished dataset will give the state a single, authoritative record of its public lands, supporting everything from recreation planning to legal defense of the state's land holdings.",
+          "layout": "text-only",
+          "buttons": [],
+          "iframe": null,
+          "partners": [],
+          "missing_url_placeholder": true,
+          "images": [],
+          "unused_images": []
+        },
+        {
+          "agency": "ANR",
+          "slug": "anr-lands-management-planning-toolkit",
+          "title": "ANR Lands Management Planning Toolkit",
+          "body_markdown": "Every long-range management plan the state writes for one of its forests, parks, or wildlife areas depends on consistent, up-to-date maps of land boundaries and conservation priorities. This year, the Agency of Natural Resources' Lands Division rolled out a new planning toolkit that gives every resource-area team standardized map templates, data layers, and training. The toolkit also ties into the state's conserved-lands database and Act 59 land conservation reporting, and is now in active use by planners developing management plans across Vermont's public lands.",
+          "layout": "gallery",
+          "buttons": [
+            {
+              "label": "Vermont Public Lands Database",
+              "url": "https://experience.arcgis.com/experience/3e0eba14535146caabaf4e6ed64afcc7",
+              "style": "primary"
+            },
+            {
+              "label": "BioFinder ACT59",
+              "url": "https://experience.arcgis.com/experience/6144ab6ba91b492285a719029169874c/page/Page?views=Act-59",
+              "style": "primary"
+            }
+          ],
+          "iframe": null,
+          "partners": [],
+          "missing_url_placeholder": false,
+          "images": [
+            {
+              "file": "./assets/ANR/anr-lands-management-planning-toolkit/images/ANR-11-ANR-Lands-Management-Planning-Toolkit-img-01.png",
+              "show": true,
+              "caption": "",
+              "alt": "",
+              "credit": "",
+              "width": 1918,
+              "height": 907,
+              "aspect_ratio": 2.1147,
+              "low_res": false
+            },
+            {
+              "file": "./assets/ANR/anr-lands-management-planning-toolkit/images/ANR-11-ANR-Lands-Management-Planning-Toolkit-img-02.png",
+              "show": true,
+              "caption": "",
+              "alt": "",
+              "credit": "",
+              "width": 1918,
+              "height": 988,
+              "aspect_ratio": 1.9413,
+              "low_res": false
+            }
+          ],
+          "unused_images": []
+        },
+        {
+          "agency": "VCGI",
+          "slug": "protected-lands-database-updates",
+          "title": "Protected Lands: Regular Updates and Data Quality Improvements",
+          "body_markdown": "The [Vermont Protected Lands Database](https://geodata.vermont.gov/datasets/vt-data-vermont-protected-lands-database) (VPLD) was refreshed quarterly, following the update cycle established in 2025 with revisions to the VPLD [standard](https://files.vcgi.vermont.gov/other/standards-guidelines/vpld/vpldstandard.html) and workflow. The VPLD is a general reference of which lands are conserved where, by whom, and by which means throughout the state. The database also depicts the status of protected areas relative to [Vermont Act 59 of 2023](https://legislature.vermont.gov/bill/status/2024/H.126). Primary contributors to the dataset are the Vermont Land Trust, VT Agency of Natural Resources, The Nature Conservancy, Upper Valley Land Trust, VT Housing and Conservation Board, Green Mountain Club, and the Protected Areas Database of the United States.\n\nEfforts to improve the database in 2026 included steps to reduce overlapping / duplicate records and a review of protected areas missing a steward by the Agency of Natural Resources.",
+          "layout": "text-only",
+          "buttons": [],
+          "iframe": null,
+          "partners": [],
+          "missing_url_placeholder": false,
+          "images": [],
+          "unused_images": []
+        }
+      ]
+    },
+    {
       "name": "Housing & Land Use",
       "slug": "housing-and-land-use",
       "description": "",
-      "accent": null,
+      "accent": "#8b2929",
+      "show_in_nav": true,
+      "show_in_filter": true,
+      "always_show": false,
       "stories": [
         {
           "agency": "ANR",
           "slug": "wetland-designated-areas",
           "title": "Wetland Designated Areas Application",
-          "body_markdown": "To support a Governor's executive order aimed at speeding up housing development, the GIS team built an online map that shows where Vermont's wetland rules allow new housing to be built within designated growth areas. After review and sign-off from the Agency of Natural Resources Secretary, the tool went live statewide this year with a mobile-friendly version and built-in reporting that shows how much of each town falls within a designated area. Town planners, developers, and state staff now have one authoritative map to check before a housing project moves forward.\n\n*Application link: https://map.vermont.gov/wetland-modification/*",
+          "body_markdown": "To support a Governor's executive order aimed at speeding up housing development, the GIS team built an online map that shows where Vermont's wetland rules allow new housing to be built within designated growth areas. After review and sign-off from the Agency of Natural Resources Secretary, the tool went live statewide this year with a mobile-friendly version and built-in reporting that shows how much of each town falls within a designated area. Town planners, developers, and state staff now have one authoritative map to check before a housing project moves forward.",
           "layout": "gallery",
-          "buttons": [],
+          "buttons": [
+            {
+              "label": "View Application",
+              "url": "https://map.vermont.gov/wetland-modification/",
+              "style": "primary"
+            }
+          ],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [
             {
               "file": "./assets/ANR/wetland-designated-areas/images/ANR-01-Wetland-Designated-Areas-img-01.png",
@@ -375,11 +588,18 @@
           "agency": "ACCD",
           "slug": "state-planning-data-center",
           "title": "State of Vermont Planning Data Center",
-          "body_markdown": "Vermont towns are required to submit their town plans and zoning bylaws to the state, but for years tracking hundreds of submissions and their status was a slow, manual process. This year, a team spanning several state agencies launched a public, statewide planning data center where towns can submit their plans and anyone can see the current status of every community's plan and bylaws in one place. The new site replaces outdated paperwork-based tracking and gives planners, legislators, and the public a clear, up-to-date statewide picture of local planning efforts.\n\n*Application link: https://stateplanningdata.vermont.gov/*",
+          "body_markdown": "Vermont towns are required to submit their town plans and zoning bylaws to the state, but for years tracking hundreds of submissions and their status was a slow, manual process. This year, a team spanning several state agencies launched a public, statewide planning data center where towns can submit their plans and anyone can see the current status of every community's plan and bylaws in one place. The new site replaces outdated paperwork-based tracking and gives planners, legislators, and the public a clear, up-to-date statewide picture of local planning efforts.",
           "layout": "split-reverse",
-          "buttons": [],
+          "buttons": [
+            {
+              "label": "View Application",
+              "url": "https://stateplanningdata.vermont.gov/",
+              "style": "primary"
+            }
+          ],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [
             {
               "file": "./assets/ACCD/state-planning-data-center/images/ACCD-02-State-Planning-Data-Center-img-01.png",
@@ -399,11 +619,18 @@
           "agency": "ACCD",
           "slug": "municipal-vulnerability-index",
           "title": "Municipal Vulnerability Index Update Pipeline",
-          "body_markdown": "The Municipal Vulnerability Index helps Vermont communities understand which towns face the greatest exposure to natural hazards and social risk factors, but updating the data behind it used to take staff several days of manual work every time new census and climate data were released. This year, the GIS team built an automated pipeline that performs the entire update, from processing new data to publishing the public map, in under an hour. The tool is published as open source, so other states or programs can reuse it for similar updates in the future.\n\n*Application link: https://github.com/VCGI/MVI\\_Pipeline*",
+          "body_markdown": "The Municipal Vulnerability Index helps Vermont communities understand which towns face the greatest exposure to natural hazards and social risk factors, but updating the data behind it used to take staff several days of manual work every time new census and climate data were released. This year, the GIS team built an automated pipeline that performs the entire update, from processing new data to publishing the public map, in under an hour. The tool is published as open source, so other states or programs can reuse it for similar updates in the future.",
           "layout": "text-only",
-          "buttons": [],
+          "buttons": [
+            {
+              "label": "View Application",
+              "url": "https://github.com/VCGI/MVI_Pipeline",
+              "style": "primary"
+            }
+          ],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [],
           "unused_images": []
         },
@@ -411,11 +638,12 @@
           "agency": "ACCD",
           "slug": "community-investment-designation-tracking",
           "title": "Community Investment Designation Tracking",
-          "body_markdown": "When a Vermont town's land-use map is approved under the state's 2023 housing law, it can unlock access to state designations and investment programs, like downtown and village center status, that bring funding and incentives to that community. This year, the GIS team built a new tool that lets state planning staff track each community's designation status in one place and added the related program boundaries to the state's planning map for public view. The new system replaces manual, spreadsheet-based tracking and gives communities and the public a clearer view of where state investment designations stand.\n\n*\\[URL PLACEHOLDER — insert a link to the live application/resource here if available.]*",
+          "body_markdown": "When a Vermont town's land-use map is approved under the state's 2023 housing law, it can unlock access to state designations and investment programs, like downtown and village center status, that bring funding and incentives to that community. This year, the GIS team built a new tool that lets state planning staff track each community's designation status in one place and added the related program boundaries to the state's planning map for public view. The new system replaces manual, spreadsheet-based tracking and gives communities and the public a clearer view of where state investment designations stand.",
           "layout": "gallery",
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": true,
           "images": [
             {
               "file": "./assets/ACCD/community-investment-designation-tracking/images/ACCD-10-Community-Investment-Designation-Tracking-img-01.png",
@@ -446,11 +674,12 @@
           "agency": "LURB",
           "slug": "act181-review-validation",
           "title": "Act 181 Land-Use Map Review and Validation",
-          "body_markdown": "Vermont's 2023 housing law, Act 181, requires regional planning commissions and towns across the state to submit updated land-use maps for state review, but with dozens of submissions and no dedicated technical review step, compliance determinations risked being made on incomplete information. This year, the GIS team built an automated tool that checks each map submission against the state's data standards and flags problems before a determination is made, alongside updated statewide data standards and a documented submission procedure developed with planning and review staff. The tool is expected to save reviewers countless hours going forward.\n\n*\\[URL PLACEHOLDER — insert a link to the live application/resource here if available.]*",
+          "body_markdown": "Vermont's 2023 housing law, Act 181, requires regional planning commissions and towns across the state to submit updated land-use maps for state review, but with dozens of submissions and no dedicated technical review step, compliance determinations risked being made on incomplete information. This year, the GIS team built an automated tool that checks each map submission against the state's data standards and flags problems before a determination is made, alongside updated statewide data standards and a documented submission procedure developed with planning and review staff. The tool is expected to save reviewers countless hours going forward.",
           "layout": "gallery",
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": true,
           "images": [
             {
               "file": "./assets/LURB/act181-review-validation/images/LURB-09-Act181-Review-Validation-img-01.png",
@@ -486,7 +715,205 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [],
+          "unused_images": []
+        }
+      ]
+    },
+    {
+      "name": "Emergency Management & Resilience",
+      "slug": "emergency-management-and-resilience",
+      "description": "",
+      "accent": "#8b5f3a",
+      "show_in_nav": true,
+      "show_in_filter": true,
+      "always_show": false,
+      "stories": [
+        {
+          "agency": "VEM",
+          "slug": "internal-cop-dashboard",
+          "title": "Internal Common Operating Picture (COP) Dashboard",
+          "body_markdown": "VEM and VCGI updated the internal COP to support situational awareness and decision making during future disasters or incidents. VEM has incorporated the COP into daily operations and continues to expand partnerships and is establishing data sharing agreements to codify data access.",
+          "layout": "gallery",
+          "buttons": [],
+          "iframe": null,
+          "partners": [],
+          "missing_url_placeholder": false,
+          "images": [
+            {
+              "file": "./assets/VEM/internal-cop-dashboard/images/VEM-01-Internal-COP-Dashboard-img-01.png",
+              "show": true,
+              "caption": "",
+              "alt": "",
+              "credit": "",
+              "width": 1906,
+              "height": 910,
+              "aspect_ratio": 2.0945,
+              "low_res": false
+            },
+            {
+              "file": "./assets/VEM/internal-cop-dashboard/images/VEM-01-Internal-COP-Dashboard-img-02.png",
+              "show": true,
+              "caption": "",
+              "alt": "",
+              "credit": "",
+              "width": 1908,
+              "height": 910,
+              "aspect_ratio": 2.0967,
+              "low_res": false
+            },
+            {
+              "file": "./assets/VEM/internal-cop-dashboard/images/VEM-01-Internal-COP-Dashboard-img-03.png",
+              "show": true,
+              "caption": "",
+              "alt": "",
+              "credit": "",
+              "width": 1909,
+              "height": 909,
+              "aspect_ratio": 2.1001,
+              "low_res": false
+            }
+          ],
+          "unused_images": []
+        },
+        {
+          "agency": "VEM",
+          "slug": "vem-daily-brief-dashboard",
+          "title": "VEM Daily Brief Dashboard",
+          "body_markdown": "VCGI and VEM are developing a public-facing daily briefing dashboard to support municipal Emergency Management Directors, disaster response teams, and the public. Development and color selection is underway, but the intention is to provide a single resource that aggregates data relevant to situational awareness.",
+          "layout": "gallery",
+          "buttons": [],
+          "iframe": null,
+          "partners": [],
+          "missing_url_placeholder": false,
+          "images": [
+            {
+              "file": "./assets/VEM/vem-daily-brief-dashboard/images/VEM-02-VEM-Daily-Brief-Dashboard-img-01.png",
+              "show": true,
+              "caption": "",
+              "alt": "",
+              "credit": "",
+              "width": 1911,
+              "height": 873,
+              "aspect_ratio": 2.189,
+              "low_res": false
+            },
+            {
+              "file": "./assets/VEM/vem-daily-brief-dashboard/images/VEM-02-VEM-Daily-Brief-Dashboard-img-02.png",
+              "show": true,
+              "caption": "",
+              "alt": "",
+              "credit": "",
+              "width": 1912,
+              "height": 882,
+              "aspect_ratio": 2.1678,
+              "low_res": false
+            }
+          ],
+          "unused_images": []
+        },
+        {
+          "agency": "VEM",
+          "slug": "flood-resilient-communities-fund-projects-explorer",
+          "title": "Flood Resilient Communities Fund Projects Explorer",
+          "body_markdown": "The Flood Resilient Communities Fund (FRCF) was established by the Vermont Legislature under Act 74 with the intent of improving landscape and community resilience and reducing the future public safety and water quality impacts of climate-related flood hazards in Vermont. This dashboard was created to support and encourage hazard mitigation planning and related municipal planning efforts.",
+          "layout": "gallery",
+          "buttons": [
+            {
+              "label": "View Application",
+              "url": "https://map.vermont.gov/frcf-projects/",
+              "style": "primary"
+            }
+          ],
+          "iframe": null,
+          "partners": [],
+          "missing_url_placeholder": false,
+          "images": [
+            {
+              "file": "./assets/VEM/flood-resilient-communities-fund-projects-explorer/images/VEM-03-Flood-Resilient-Communities-Fund-Projects-Explorer-img-01.png",
+              "show": true,
+              "caption": "",
+              "alt": "",
+              "credit": "",
+              "width": 1909,
+              "height": 907,
+              "aspect_ratio": 2.1047,
+              "low_res": false
+            },
+            {
+              "file": "./assets/VEM/flood-resilient-communities-fund-projects-explorer/images/VEM-03-Flood-Resilient-Communities-Fund-Projects-Explorer-img-02.png",
+              "show": true,
+              "caption": "",
+              "alt": "",
+              "credit": "",
+              "width": 3819,
+              "height": 1884,
+              "aspect_ratio": 2.0271,
+              "low_res": false
+            }
+          ],
+          "unused_images": []
+        },
+        {
+          "agency": "VEM",
+          "slug": "dam-inundation-exposure-analysis",
+          "title": "Dam Inundation Exposure Analysis",
+          "body_markdown": "VCGI is supporting Vermont Emergency Management and the Dam Safety Program with a pilot project exploring the potential for a statewide dam inundation exposure analysis. The project is focusing on two dams (i.e., Wrightsville and Lake Paran) to evaluate the best workflows for identifying at-risk buildings and generating a summary report. These types of analyses would allow state officials to send targeted direct mailings to property owners residing in designated flood risk areas.\n\nSample output report, which will also include a detailed exposure matrix by municipality and building category (e.g., educational, residential, government, etc.).",
+          "layout": "gallery",
+          "buttons": [],
+          "iframe": null,
+          "partners": [],
+          "missing_url_placeholder": false,
+          "images": [
+            {
+              "file": "./assets/VEM/dam-inundation-exposure-analysis/images/VEM-04-Dam-Inundation-Exposure-Analysis-img-01.png",
+              "show": true,
+              "caption": "",
+              "alt": "",
+              "credit": "",
+              "width": 1650,
+              "height": 1275,
+              "aspect_ratio": 1.2941,
+              "low_res": false
+            },
+            {
+              "file": "./assets/VEM/dam-inundation-exposure-analysis/images/VEM-04-Dam-Inundation-Exposure-Analysis-img-02.png",
+              "show": true,
+              "caption": "",
+              "alt": "",
+              "credit": "",
+              "width": 847,
+              "height": 717,
+              "aspect_ratio": 1.1813,
+              "low_res": true
+            }
+          ],
+          "unused_images": []
+        },
+        {
+          "agency": "VEM",
+          "slug": "landslide-susceptibility-modeling-access-portal",
+          "title": "Landslide Susceptibility Modeling Access Portal",
+          "body_markdown": "Not VEM related, but relevant work: VCGI finalized an Azure-authenticated web portal allowing the Vermont Geological Survey (VGS) to run statewide landslide susceptibility models based on high-resolution lidar, using Amazon Web Services. The interface allows VGS to re-run the model for entire physiographic regions, when new field data are collected and added to the statewide landslide inventory. The outputs incorporate a value-by-alpha approach that introduces fuzzy borders to better convey the uncertainty associated with susceptibility and move away from static hardline boundaries.",
+          "layout": "split",
+          "buttons": [],
+          "iframe": null,
+          "partners": [],
+          "missing_url_placeholder": false,
+          "images": [
+            {
+              "file": "./assets/VEM/landslide-susceptibility-modeling-access-portal/images/VEM-05-Landslide-Susceptibility-Modeling-Access-Portal-img-01.png",
+              "show": true,
+              "caption": "",
+              "alt": "",
+              "credit": "",
+              "width": 3417,
+              "height": 1822,
+              "aspect_ratio": 1.8754,
+              "low_res": false
+            }
+          ],
           "unused_images": []
         }
       ]
@@ -495,7 +922,10 @@
       "name": "Public Health",
       "slug": "public-health",
       "description": "",
-      "accent": null,
+      "accent": "#b85423",
+      "show_in_nav": true,
+      "show_in_filter": true,
+      "always_show": false,
       "stories": [
         {
           "agency": "AHS",
@@ -506,6 +936,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [
             {
               "file": "./assets/AHS/cshn-gis-resource-map/images/AHS-01-CSHN-GIS-Resource-Map-img-01.png",
@@ -530,6 +961,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [
             {
               "file": "./assets/AHS/expanding-interactive-public-health-data-products/images/AHS-02-Expanding-Interactive-Public-Health-Data-Products-img-01.png",
@@ -587,6 +1019,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [
             {
               "file": "./assets/AHS/heat-resilience-explorer/images/AHS-03-Heat-Resilience-Explorer-img-01.png",
@@ -611,6 +1044,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [],
           "unused_images": []
         },
@@ -623,6 +1057,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [],
           "unused_images": []
         },
@@ -635,6 +1070,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [
             {
               "file": "./assets/AHS/cyanobacteria-tracking-modernization/images/AHS-07-Cyanobacteria-Tracking-Modernization-img-01.png",
@@ -659,6 +1095,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [],
           "unused_images": []
         },
@@ -671,6 +1108,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [],
           "unused_images": []
         },
@@ -683,6 +1121,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [],
           "unused_images": []
         },
@@ -695,6 +1134,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [
             {
               "file": "./assets/AHS/gis-and-cartographic-support-for-public-health-programs/images/AHS-13-GIS-and-Cartographic-Support-for-Public-Health-Programs-img-01.png",
@@ -719,6 +1159,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [],
           "unused_images": []
         },
@@ -731,6 +1172,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [
             {
               "file": "./assets/AHS/vt-service-members-veterans-families-wellness-map/images/AHS-05-VT-Service-Members-Veterans-Families-Wellness-Map-img-01.png",
@@ -749,343 +1191,13 @@
       ]
     },
     {
-      "name": "Natural Resources & Waters",
-      "slug": "natural-resources-and-waters",
-      "description": "",
-      "accent": null,
-      "stories": [
-        {
-          "agency": "ANR",
-          "slug": "wetlands-inventory-update",
-          "title": "Vermont Significant Wetlands Inventory Update",
-          "body_markdown": "Vermont's official map of significant wetlands protects sensitive habitat and shapes development decisions, but parts of it reflected decades-old aerial imagery. This year, the VCGI GIS Team updated the inventory across nine watersheds in Vermont's border regions and interior valleys, including the Hudson-Hoosic and Mettawee valleys near New York, the Lamoille River valley, the St. Francois River area in the Northeast Kingdom, and the Missisquoi Bay region near the Canadian border. A university-based mapping contractor remapped these areas to the latest national wetland standard, replacing older data on the agency's two main map platforms while keeping the previous mapping available for reference. The refreshed map, which also adds other wetland types beyond the federal standard, has gone through public review and the pending changes are now final as of 9/3/2026.\\\n\nNews link: [https://www.wcax.com/2022/09/30/vt-dec-hold-public-hearings-updating-state-wetland-maps/](https://www.wcax.com/2022/09/30/vt-dec-hold-public-hearings-updating-state-wetland-maps/)",
-          "layout": "split",
-          "buttons": [],
-          "iframe": null,
-          "partners": [],
-          "images": [
-            {
-              "file": "./assets/ANR/wetlands-inventory-update/images/ANR-03-Wetlands-Inventory-Update-img-01.jpg",
-              "show": true,
-              "caption": "",
-              "alt": "",
-              "credit": "",
-              "width": 565,
-              "height": 800,
-              "aspect_ratio": 0.7063,
-              "low_res": true
-            }
-          ],
-          "unused_images": []
-        },
-        {
-          "agency": "ANR",
-          "slug": "land-cover-summary-tool",
-          "title": "Vermont Land Cover Summary Tool",
-          "body_markdown": "Under Act 250, Vermont's land use and development law, and Section 248, the state's review process for energy projects, applicants must show that a proposed project will not cause unacceptable harm to sensitive habitat, including the roosting sites of the Northern Long-Eared Bat, a federally protected species, near its hibernation caves and mines. When the aging, unsupported tool used to run those calculations stopped working, state biologists lost access to a required part of that review. This year, the GIS team rebuilt the tool from scratch on modern, cloud-based infrastructure and launched it to the public this summer. Consultants and state reviewers now use it to calculate land cover statistics for a project site in seconds, keeping this environmental safeguard running for developers, utilities, and regulators alike.\n\n*Application link: https://map.vermont.gov/vermont-landcover-summary*",
-          "layout": "gallery",
-          "buttons": [],
-          "iframe": null,
-          "partners": [],
-          "images": [
-            {
-              "file": "./assets/ANR/land-cover-summary-tool/images/ANR-04-Land-Cover-Summary-Tool-img-01.jpg",
-              "show": true,
-              "caption": "",
-              "alt": "",
-              "credit": "",
-              "width": 1392,
-              "height": 821,
-              "aspect_ratio": 1.6955,
-              "low_res": false
-            },
-            {
-              "file": "./assets/ANR/land-cover-summary-tool/images/ANR-04-Land-Cover-Summary-Tool-img-02.jpg",
-              "show": true,
-              "caption": "",
-              "alt": "",
-              "credit": "",
-              "width": 1642,
-              "height": 851,
-              "aspect_ratio": 1.9295,
-              "low_res": false
-            }
-          ],
-          "unused_images": []
-        },
-        {
-          "agency": "ANR",
-          "slug": "forest-inventory-mobile-workflow",
-          "title": "Forest Inventory Mobile Data Collection",
-          "body_markdown": "Foresters who track the health and makeup of Vermont's public and private forests have long relied on a cumbersome, paper-heavy process to record tree-by-tree measurements out in the woods. This year, GIS and forestry staff teamed up to build a streamlined mobile data-collection tool that lets a single forester record a complete inventory plot directly from the field on a tablet. The new workflow is already being used by a private-lands forester in Orleans County and by state foresters in the Rutland district, cutting down on paperwork and improving consistency across the state's forest data.\n\n*\\[URL PLACEHOLDER — insert a link to the live application/resource here if available.]*",
-          "layout": "text-only",
-          "buttons": [],
-          "iframe": null,
-          "partners": [],
-          "images": [],
-          "unused_images": []
-        },
-        {
-          "agency": "ANR",
-          "slug": "land-water-conservation-fund-inspections",
-          "title": "Land and Water Conservation Fund Mobile Inspections",
-          "body_markdown": "Vermont is required to inspect every outdoor recreation site built with the help of federal Land and Water Conservation funding, to confirm it remains open to the public as promised. This year marked the first full year of a new mobile inspection tool that lets the local parks and partner organizations that manage these sites complete the inspections themselves from a phone or tablet. Of more than 350 required inspections statewide, local partners completed roughly 240 on their own, a major reduction in the travel and staff time state staff previously needed to visit each site in person.\n\n*\\[URL PLACEHOLDER — insert a link to the live application/resource here if available.]*",
-          "layout": "text-only",
-          "buttons": [],
-          "iframe": null,
-          "partners": [],
-          "images": [],
-          "unused_images": []
-        },
-        {
-          "agency": "ANR",
-          "slug": "anr-lands-mapping",
-          "title": "ANR Lands Dataset - Mapping the State's Public Lands",
-          "body_markdown": "For several years, the GIS team has worked to build a complete, legally accurate map of every parcel of land the Agency of Natural Resources owns, correcting decades of inconsistent paper records. This year that effort reached its final stretch, with fewer than 20,000 acres, less than 5% of the total, left to verify and map. The nearly finished dataset will give the state a single, authoritative record of its public lands, supporting everything from recreation planning to legal defense of the state's land holdings.\n\n*\\[URL PLACEHOLDER — insert a link to the live application/resource here if available.]*",
-          "layout": "text-only",
-          "buttons": [],
-          "iframe": null,
-          "partners": [],
-          "images": [],
-          "unused_images": []
-        },
-        {
-          "agency": "ANR",
-          "slug": "anr-lands-management-planning-toolkit",
-          "title": "ANR Lands Management Planning Toolkit",
-          "body_markdown": "Every long-range management plan the state writes for one of its forests, parks, or wildlife areas depends on consistent, up-to-date maps of land boundaries and conservation priorities. This year, the Agency of Natural Resources' Lands Division rolled out a new planning toolkit that gives every resource-area team standardized map templates, data layers, and training. The toolkit also ties into the state's conserved-lands database and Act 59 land conservation reporting, and is now in active use by planners developing management plans across Vermont's public lands.\n\n*Vermont Public Lands Database:* [*https://experience.arcgis.com/experience/3e0eba14535146caabaf4e6ed64afcc7*](https://experience.arcgis.com/experience/3e0eba14535146caabaf4e6ed64afcc7)\n\n*BioFinder ACT59:*  [*https://experience.arcgis.com/experience/6144ab6ba91b492285a719029169874c/page/Page?views=Act-59*](https://experience.arcgis.com/experience/6144ab6ba91b492285a719029169874c/page/Page?views=Act-59)",
-          "layout": "gallery",
-          "buttons": [],
-          "iframe": null,
-          "partners": [],
-          "images": [
-            {
-              "file": "./assets/ANR/anr-lands-management-planning-toolkit/images/ANR-11-ANR-Lands-Management-Planning-Toolkit-img-01.png",
-              "show": true,
-              "caption": "",
-              "alt": "",
-              "credit": "",
-              "width": 1918,
-              "height": 907,
-              "aspect_ratio": 2.1147,
-              "low_res": false
-            },
-            {
-              "file": "./assets/ANR/anr-lands-management-planning-toolkit/images/ANR-11-ANR-Lands-Management-Planning-Toolkit-img-02.png",
-              "show": true,
-              "caption": "",
-              "alt": "",
-              "credit": "",
-              "width": 1918,
-              "height": 988,
-              "aspect_ratio": 1.9413,
-              "low_res": false
-            }
-          ],
-          "unused_images": []
-        },
-        {
-          "agency": "VCGI",
-          "slug": "protected-lands-database-updates",
-          "title": "Protected Lands: Regular Updates and Data Quality Improvements",
-          "body_markdown": "The [Vermont Protected Lands Database](https://geodata.vermont.gov/datasets/vt-data-vermont-protected-lands-database) (VPLD) was refreshed quarterly, following the update cycle established in 2025 with revisions to the VPLD [standard](https://files.vcgi.vermont.gov/other/standards-guidelines/vpld/vpldstandard.html) and workflow. The VPLD is a general reference of which lands are conserved where, by whom, and by which means throughout the state. The database also depicts the status of protected areas relative to [Vermont Act 59 of 2023](https://legislature.vermont.gov/bill/status/2024/H.126). Primary contributors to the dataset are the Vermont Land Trust, VT Agency of Natural Resources, The Nature Conservancy, Upper Valley Land Trust, VT Housing and Conservation Board, Green Mountain Club, and the Protected Areas Database of the United States.\n\nEfforts to improve the database in 2026 included steps to reduce overlapping / duplicate records and a review of protected areas missing a steward by the Agency of Natural Resources.",
-          "layout": "text-only",
-          "buttons": [],
-          "iframe": null,
-          "partners": [],
-          "images": [],
-          "unused_images": []
-        }
-      ]
-    },
-    {
-      "name": "Emergency Management & Resilience",
-      "slug": "emergency-management-and-resilience",
-      "description": "",
-      "accent": null,
-      "stories": [
-        {
-          "agency": "VEM",
-          "slug": "internal-cop-dashboard",
-          "title": "Internal Common Operating Picture (COP) Dashboard",
-          "body_markdown": "VEM and VCGI updated the internal COP to support situational awareness and decision making during future disasters or incidents. VEM has incorporated the COP into daily operations and continues to expand partnerships and is establishing data sharing agreements to codify data access.",
-          "layout": "gallery",
-          "buttons": [],
-          "iframe": null,
-          "partners": [],
-          "images": [
-            {
-              "file": "./assets/VEM/internal-cop-dashboard/images/VEM-01-Internal-COP-Dashboard-img-01.png",
-              "show": true,
-              "caption": "",
-              "alt": "",
-              "credit": "",
-              "width": 1906,
-              "height": 910,
-              "aspect_ratio": 2.0945,
-              "low_res": false
-            },
-            {
-              "file": "./assets/VEM/internal-cop-dashboard/images/VEM-01-Internal-COP-Dashboard-img-02.png",
-              "show": true,
-              "caption": "",
-              "alt": "",
-              "credit": "",
-              "width": 1908,
-              "height": 910,
-              "aspect_ratio": 2.0967,
-              "low_res": false
-            },
-            {
-              "file": "./assets/VEM/internal-cop-dashboard/images/VEM-01-Internal-COP-Dashboard-img-03.png",
-              "show": true,
-              "caption": "",
-              "alt": "",
-              "credit": "",
-              "width": 1909,
-              "height": 909,
-              "aspect_ratio": 2.1001,
-              "low_res": false
-            }
-          ],
-          "unused_images": []
-        },
-        {
-          "agency": "VEM",
-          "slug": "vem-daily-brief-dashboard",
-          "title": "VEM Daily Brief Dashboard",
-          "body_markdown": "VCGI and VEM are developing a public-facing daily briefing dashboard to support municipal Emergency Management Directors, disaster response teams, and the public. Development and color selection is underway, but the intention is to provide a single resource that aggregates data relevant to situational awareness.",
-          "layout": "gallery",
-          "buttons": [],
-          "iframe": null,
-          "partners": [],
-          "images": [
-            {
-              "file": "./assets/VEM/vem-daily-brief-dashboard/images/VEM-02-VEM-Daily-Brief-Dashboard-img-01.png",
-              "show": true,
-              "caption": "",
-              "alt": "",
-              "credit": "",
-              "width": 1911,
-              "height": 873,
-              "aspect_ratio": 2.189,
-              "low_res": false
-            },
-            {
-              "file": "./assets/VEM/vem-daily-brief-dashboard/images/VEM-02-VEM-Daily-Brief-Dashboard-img-02.png",
-              "show": true,
-              "caption": "",
-              "alt": "",
-              "credit": "",
-              "width": 1912,
-              "height": 882,
-              "aspect_ratio": 2.1678,
-              "low_res": false
-            }
-          ],
-          "unused_images": []
-        },
-        {
-          "agency": "VEM",
-          "slug": "flood-resilient-communities-fund-projects-explorer",
-          "title": "Flood Resilient Communities Fund Projects Explorer",
-          "body_markdown": "The Flood Resilient Communities Fund (FRCF) was established by the Vermont Legislature under Act 74 with the intent of improving landscape and community resilience and reducing the future public safety and water quality impacts of climate-related flood hazards in Vermont. This dashboard was created to support and encourage hazard mitigation planning and related municipal planning efforts.\n\n*Application link: https://map.vermont.gov/frcf-projects/*",
-          "layout": "gallery",
-          "buttons": [],
-          "iframe": null,
-          "partners": [],
-          "images": [
-            {
-              "file": "./assets/VEM/flood-resilient-communities-fund-projects-explorer/images/VEM-03-Flood-Resilient-Communities-Fund-Projects-Explorer-img-01.png",
-              "show": true,
-              "caption": "",
-              "alt": "",
-              "credit": "",
-              "width": 1909,
-              "height": 907,
-              "aspect_ratio": 2.1047,
-              "low_res": false
-            },
-            {
-              "file": "./assets/VEM/flood-resilient-communities-fund-projects-explorer/images/VEM-03-Flood-Resilient-Communities-Fund-Projects-Explorer-img-02.png",
-              "show": true,
-              "caption": "",
-              "alt": "",
-              "credit": "",
-              "width": 3819,
-              "height": 1884,
-              "aspect_ratio": 2.0271,
-              "low_res": false
-            }
-          ],
-          "unused_images": []
-        },
-        {
-          "agency": "VEM",
-          "slug": "dam-inundation-exposure-analysis",
-          "title": "Dam Inundation Exposure Analysis",
-          "body_markdown": "VCGI is supporting Vermont Emergency Management and the Dam Safety Program with a pilot project exploring the potential for a statewide dam inundation exposure analysis. The project is focusing on two dams (i.e., Wrightsville and Lake Paran) to evaluate the best workflows for identifying at-risk buildings and generating a summary report. These types of analyses would allow state officials to send targeted direct mailings to property owners residing in designated flood risk areas.\n\nSample output report, which will also include a detailed exposure matrix by municipality and building category (e.g., educational, residential, government, etc.).",
-          "layout": "gallery",
-          "buttons": [],
-          "iframe": null,
-          "partners": [],
-          "images": [
-            {
-              "file": "./assets/VEM/dam-inundation-exposure-analysis/images/VEM-04-Dam-Inundation-Exposure-Analysis-img-01.png",
-              "show": true,
-              "caption": "",
-              "alt": "",
-              "credit": "",
-              "width": 1650,
-              "height": 1275,
-              "aspect_ratio": 1.2941,
-              "low_res": false
-            },
-            {
-              "file": "./assets/VEM/dam-inundation-exposure-analysis/images/VEM-04-Dam-Inundation-Exposure-Analysis-img-02.png",
-              "show": true,
-              "caption": "",
-              "alt": "",
-              "credit": "",
-              "width": 847,
-              "height": 717,
-              "aspect_ratio": 1.1813,
-              "low_res": true
-            }
-          ],
-          "unused_images": []
-        },
-        {
-          "agency": "VEM",
-          "slug": "landslide-susceptibility-modeling-access-portal",
-          "title": "Landslide Susceptibility Modeling Access Portal",
-          "body_markdown": "Not VEM related, but relevant work: VCGI finalized an Azure-authenticated web portal allowing the Vermont Geological Survey (VGS) to run statewide landslide susceptibility models based on high-resolution lidar, using Amazon Web Services. The interface allows VGS to re-run the model for entire physiographic regions, when new field data are collected and added to the statewide landslide inventory. The outputs incorporate a value-by-alpha approach that introduces fuzzy borders to better convey the uncertainty associated with susceptibility and move away from static hardline boundaries.",
-          "layout": "split",
-          "buttons": [],
-          "iframe": null,
-          "partners": [],
-          "images": [
-            {
-              "file": "./assets/VEM/landslide-susceptibility-modeling-access-portal/images/VEM-05-Landslide-Susceptibility-Modeling-Access-Portal-img-01.png",
-              "show": true,
-              "caption": "",
-              "alt": "",
-              "credit": "",
-              "width": 3417,
-              "height": 1822,
-              "aspect_ratio": 1.8754,
-              "low_res": false
-            }
-          ],
-          "unused_images": []
-        }
-      ]
-    },
-    {
       "name": "Civic & Community Services",
       "slug": "civic-and-community-services",
       "description": "",
-      "accent": null,
+      "accent": "#003300",
+      "show_in_nav": true,
+      "show_in_filter": true,
+      "always_show": false,
       "stories": [
         {
           "agency": "VCGI",
@@ -1096,6 +1208,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [],
           "unused_images": []
         },
@@ -1108,6 +1221,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [],
           "unused_images": []
         },
@@ -1120,6 +1234,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [],
           "unused_images": []
         },
@@ -1132,6 +1247,7 @@
           "buttons": [],
           "iframe": null,
           "partners": [],
+          "missing_url_placeholder": false,
           "images": [
             {
               "file": "./assets/AHS/tax-and-addressing-support/images/AHS-10-Tax-and-Addressing-Support-img-01.png",
@@ -1148,6 +1264,16 @@
           "unused_images": []
         }
       ]
+    },
+    {
+      "name": "Transportation",
+      "slug": "transportation",
+      "description": "",
+      "accent": "#303030",
+      "show_in_nav": true,
+      "show_in_filter": true,
+      "always_show": false,
+      "stories": []
     }
   ],
   "unplaced_stories": []
