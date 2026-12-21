@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T16:01:02+00:00",
+  "generated_at": "2026-12-21T16:04:11+00:00",
   "hero": {
     "title": "Vermont GIS Year in Review 2026",
     "subtitle": "Celebrating a year of geospatial work across Vermont state agencies and partners",
@@ -50,7 +50,7 @@
           "slug": "current-use-program-data",
           "title": "Current Use Program Data Now Available",
           "body_markdown": "VCGI and partners at the Tax Department are pleased to announce the availability of Current Use Program data statewide. These data reflect an annual snapshot of current use (CU) enrolled parcels whether they are enrolled for agriculture or forestry use. The most recent annual snapshot of CU data (2025) are now available as a table at the Vermont Open Geodata Portal and as an annual static join with parcel data in the Vermont Parcel Viewer.",
-          "layout": "text-only",
+          "layout": "gallery",
           "buttons": [
             {
               "label": "Current Use Data Overview",
@@ -65,18 +65,44 @@
             "VT Municipalities"
           ],
           "missing_url_placeholder": false,
-          "images": [],
-          "unused_images": [
+          "images": [
             {
               "file": "./assets/VCGI/current-use-program-data/images/Parcel-Viewer-4-1-CU-Toggle-On-Arrows.png",
-              "reason": "unlisted"
+              "show": true,
+              "caption": "This is a caption.",
+              "alt": "Vermont Parcel Viewer Updates",
+              "credit": "",
+              "width": 1912,
+              "height": 1091,
+              "aspect_ratio": 1.7525,
+              "low_res": false
             },
             {
-              "file": "./assets/VCGI/current-use-program-data/images/Parcel-Viewer-4-1-Overview-3.png",
-              "reason": "unlisted"
+              "file": "./assets/VCGI/current-use-program-data/images/Parcel-Viewer-4-1-CU-Toggle-On-Arrows.png",
+              "show": true,
+              "caption": "This is a caption.",
+              "alt": "Vermont Parcel Viewer Updates",
+              "credit": "",
+              "width": 1912,
+              "height": 1091,
+              "aspect_ratio": 1.7525,
+              "low_res": false
             },
             {
               "file": "./assets/VCGI/current-use-program-data/images/Parcel-Viewer-4-1-TIF-Districts.png",
+              "show": true,
+              "caption": "This is a caption.",
+              "alt": "Vermont Parcel Viewer Updates",
+              "credit": "",
+              "width": 1913,
+              "height": 1086,
+              "aspect_ratio": 1.7615,
+              "low_res": false
+            }
+          ],
+          "unused_images": [
+            {
+              "file": "./assets/VCGI/current-use-program-data/images/Parcel-Viewer-4-1-Overview-3.png",
               "reason": "unlisted"
             }
           ]

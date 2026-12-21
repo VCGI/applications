@@ -20,7 +20,6 @@ images:
 buttons:
   - label: Current Use Data Overview
     url: https://vcgi.vermont.gov/news/current-use-data-now-available-parcel-viewer-updated
-images: []
 ---
 
 # Current Use Program Data Now Available
