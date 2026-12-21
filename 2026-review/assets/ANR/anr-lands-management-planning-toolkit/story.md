@@ -1,5 +1,7 @@
 ---
 title: ANR Lands Management Planning Toolkit
+partners:
+  - Agency of Natural Resources
 images:
 - file: images/ANR-11-ANR-Lands-Management-Planning-Toolkit-img-01.png
   show: true

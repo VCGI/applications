@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T21:33:15+00:00",
+  "generated_at": "2026-12-21T15:01:39+00:00",
   "hero": {
     "title": "Vermont GIS Year in Review 2026",
     "subtitle": "Celebrating a year of geospatial work across Vermont state agencies and partners",
@@ -377,7 +377,7 @@
           "agency": "ANR",
           "slug": "wetlands-inventory-update",
           "title": "Vermont Significant Wetlands Inventory Update",
-          "body_markdown": "Vermont's official map of significant wetlands protects sensitive habitat and shapes development decisions, but parts of it reflected decades-old aerial imagery. This year, the VCGI GIS Team updated the inventory across nine watersheds in Vermont's border regions and interior valleys, including the Hudson-Hoosic and Mettawee valleys near New York, the Lamoille River valley, the St. Francois River area in the Northeast Kingdom, and the Missisquoi Bay region near the Canadian border. A university-based mapping contractor remapped these areas to the latest national wetland standard, replacing older data on the agency's two main map platforms while keeping the previous mapping available for reference. The refreshed map, which also adds other wetland types beyond the federal standard, has gone through public review and the pending changes are now final as of 9/3/2026.\\",
+          "body_markdown": "Vermont's official map of significant wetlands protects sensitive habitat and shapes development decisions, but parts of it reflected decades-old aerial imagery. This year, the VCGI GIS Team updated the inventory across nine watersheds in Vermont's border regions and interior valleys, including the Hudson-Hoosic and Mettawee valleys near New York, the Lamoille River valley, the St. Francois River area in the Northeast Kingdom, and the Missisquoi Bay region near the Canadian border. A university-based mapping contractor remapped these areas to the latest national wetland standard, replacing older data on the agency's two main map platforms while keeping the previous mapping available for reference. The refreshed map, which also adds other wetland types beyond the federal standard, has gone through public review and the pending changes are now final as of 9/3/2026.",
           "layout": "split",
           "buttons": [
             {
@@ -387,7 +387,9 @@
             }
           ],
           "iframe": null,
-          "partners": [],
+          "partners": [
+            "Agency of Natural Resources"
+          ],
           "missing_url_placeholder": false,
           "images": [
             {
@@ -418,7 +420,9 @@
             }
           ],
           "iframe": null,
-          "partners": [],
+          "partners": [
+            "Agency of Natural Resources"
+          ],
           "missing_url_placeholder": false,
           "images": [
             {
@@ -454,7 +458,9 @@
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
-          "partners": [],
+          "partners": [
+            "Agency of Natural Resources"
+          ],
           "missing_url_placeholder": true,
           "images": [],
           "unused_images": []
@@ -467,7 +473,9 @@
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
-          "partners": [],
+          "partners": [
+            "Agency of Natural Resources"
+          ],
           "missing_url_placeholder": true,
           "images": [],
           "unused_images": []
@@ -476,11 +484,13 @@
           "agency": "ANR",
           "slug": "anr-lands-mapping",
           "title": "ANR Lands Dataset - Mapping the State's Public Lands",
-          "body_markdown": "For several years, the GIS team has worked to build a complete, legally accurate map of every parcel of land the Agency of Natural Resources owns, correcting decades of inconsistent paper records. This year that effort reached its final stretch, with fewer than 20,000 acres, less than 5% of the total, left to verify and map. The nearly finished dataset will give the state a single, authoritative record of its public lands, supporting everything from recreation planning to legal defense of the state's land holdings.",
+          "body_markdown": "The GIS team has worked for several years to build a complete, legally accurate map of every parcel of land the Agency of Natural Resources owns, correcting decades of inconsistent paper records. This year that effort reached its final stretch, with fewer than 20,000 acres, less than 5% of the total, left to verify and map. The nearly finished dataset will give the state a single, authoritative record of its public lands, supporting everything from recreation planning to legal defense of the state's land holdings.",
           "layout": "text-only",
           "buttons": [],
           "iframe": null,
-          "partners": [],
+          "partners": [
+            "Agency of Natural Resources"
+          ],
           "missing_url_placeholder": true,
           "images": [],
           "unused_images": []
@@ -504,7 +514,9 @@
             }
           ],
           "iframe": null,
-          "partners": [],
+          "partners": [
+            "Agency of Natural Resources"
+          ],
           "missing_url_placeholder": false,
           "images": [
             {
@@ -560,7 +572,7 @@
           "agency": "ANR",
           "slug": "wetland-designated-areas",
           "title": "Wetland Designated Areas Application",
-          "body_markdown": "To support a Governor's executive order aimed at speeding up housing development, the GIS team built an online map that shows where Vermont's wetland rules allow new housing to be built within designated growth areas. After review and sign-off from the Agency of Natural Resources Secretary, the tool went live statewide this year with a mobile-friendly version and built-in reporting that shows how much of each town falls within a designated area. Town planners, developers, and state staff now have one authoritative map to check before a housing project moves forward.",
+          "body_markdown": "The ANR GIS team built an online map that shows where Vermont's wetland rules allow new housing to be built within designated growth areas, supporting a Governor's executive order aimed at speeding up housing development. After review and sign-off from the Agency of Natural Resources Secretary, the tool went live statewide this year with a mobile-friendly version and built-in reporting that shows how much of each town falls within a designated area. Town planners, developers, and state staff now have one authoritative map to check before a housing project moves forward.",
           "layout": "gallery",
           "buttons": [
             {
@@ -570,7 +582,9 @@
             }
           ],
           "iframe": null,
-          "partners": [],
+          "partners": [
+            "Agency of Natural Resources"
+          ],
           "missing_url_placeholder": false,
           "images": [
             {
