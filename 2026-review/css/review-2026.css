@@ -38,6 +38,17 @@
 
   --focus-ring: 3px solid var(--color-deep-blue);
   --focus-ring-offset: 2px;
+
+  /* Vertical rhythm tokens: one consistent spacing scale shared by every
+     story layout (text-only, split, split-reverse, stacked, gallery,
+     filmstrip) so internal and inter-story gaps never drift apart. */
+  --space-story-y: 3rem;
+  --space-meta-gap: 0.35rem;
+  --space-meta-to-title: 1rem;
+  --space-title-to-body: 0.85rem;
+  --space-para-gap: 1rem;
+  --space-body-to-btn: 1.25rem;
+  --space-text-to-media: 2rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -493,9 +504,8 @@ html {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.25rem;
-  margin-top: 1rem;
-  margin-bottom: 1rem;
+  gap: var(--space-meta-gap);
+  margin: 0 0 var(--space-meta-to-title) 0;
 }
 
 /* Theme eyebrow: plain uppercase editorial label in the story's theme
@@ -503,6 +513,7 @@ html {
    with the boxed SoV .btn hyperlinks elsewhere on the page. */
 .theme-badge {
   display: inline-block;
+  margin: 0;
   color: var(--story-accent, var(--color-vt-dark-green));
   font-size: 0.85rem;
   font-weight: 700;
@@ -516,6 +527,7 @@ html {
    block rather than competing badges. */
 .story__partners {
   display: inline-block;
+  margin: 0;
   color: #555555;
   font-size: 0.9rem;
   font-weight: 700;
@@ -529,14 +541,18 @@ html {
   font-style: italic;
 }
 
+/* Uniform vertical rhythm across every layout: identical top/bottom
+   padding and a single hairline divider between stories, owned by
+   border-bottom (omitted on the last story in each theme section below)
+   rather than first/last-specific border-top handling. */
 .story {
-  padding: 2.25rem 0;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  padding-block: var(--space-story-y);
+  margin-block: 0;
+  border-bottom: 1px solid #e5e5e5;
 }
 
-.story:first-of-type {
-  border-top: none;
-  padding-top: 0;
+.editorial-container > .story:last-of-type {
+  border-bottom: none;
 }
 
 .story[hidden] {
@@ -547,21 +563,38 @@ html {
    (h3:not(...):not(...):not(...)) whose specificity beats a plain class
    selector, so !important is needed to reliably zero out its `margin-top:
    1.5em` here and keep the gap above the title equal to the gap below
-   the meta block (both 1rem, via .story__meta's margin-bottom). */
+   the meta block (both driven by --space-meta-to-title). */
 .story__title {
   margin-top: 0 !important;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-title-to-body);
 }
 
-.story__body :first-child {
+/* Spacing between body elements (paragraphs, lists, any normalized
+   internal headings) comes solely from margin-bottom; margin-top is
+   zeroed on every child so gaps never double up, and the last child's
+   margin-bottom is zeroed so .story__buttons (or the media wrapper, if
+   there are no buttons) controls the single gap below the body text. */
+.story__body > * {
   margin-top: 0;
+  margin-bottom: var(--space-para-gap);
+}
+
+.story__body > *:last-child {
+  margin-bottom: 0;
 }
 
 .story__buttons {
-  margin-top: 1.25rem;
+  margin: var(--space-body-to-btn) 0 0 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+/* Vendored .btn sets its own margin: 0.25em for standalone use elsewhere
+   on the page; zero it here so it can't add extra space below the row
+   on top of .story__buttons's own margin-top. */
+.story__buttons .btn {
+  margin: 0;
 }
 
 .story__buttons .btn .fa-solid {
@@ -581,14 +614,13 @@ html {
   transform: none;
 }
 
-/* --- 0 images: editorial typographic feature block --- */
+/* --- 0 images: editorial typographic feature block ---
+   border-left/padding-left are horizontal-only — padding-block (and the
+   gap from the divider line to the eyebrow above) stays identical to
+   every other layout via the shared .story rule above. */
 .story--text-only {
   border-left: 4px solid var(--story-accent, var(--color-vt-green));
   padding-left: 1.5rem;
-}
-
-.story--text-only .story__buttons {
-  margin-top: 1.5rem;
 }
 
 /* --- 1 image: magazine split layout ---
@@ -669,7 +701,7 @@ html {
    below (for an ultra-wide dashboard screenshot where side-by-side split
    feels too tight) --- */
 .story--stacked .story__media--stacked {
-  margin-top: 1.5rem;
+  margin-top: var(--space-text-to-media);
   display: grid;
   gap: 1rem;
 }
@@ -696,13 +728,13 @@ html {
 }
 
 .story--gallery .story__gallery-breakout {
+  margin-top: var(--space-text-to-media);
   width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
 }
 
 .story--gallery .story__media {
-  margin-top: 1.25rem;
   max-width: 1920px;
   margin-inline: auto;
   padding-inline: clamp(1rem, 3vw, 1.5rem);
@@ -751,7 +783,7 @@ html {
 
 /* --- manual `layout: filmstrip` override: featured image + thumbnail strip --- */
 .story--filmstrip .story__featured {
-  margin-top: 1.25rem;
+  margin-top: var(--space-text-to-media);
   margin-bottom: 0.9rem;
 }
 
