@@ -203,27 +203,43 @@ html {
   padding: 0.5rem 1.5rem;
 }
 
-/* Scrollable theme-link track; a subtle right-edge fade hints that more
-   themes are available when the track overflows. The filter button lives
-   outside this wrapper so it's never clipped by the scroll area. */
-.theme-nav-scroll {
+/* Non-scrolling wrapper around the theme-link track. The right-edge fade
+   lives here (not on the scrollable element itself) so it stays pinned to
+   the visible edge instead of scrolling along with the track's content.
+   js/app.js toggles .has-overflow-right so the fade only shows when there
+   is actually hidden content to the right, and hides once scrolled to the
+   end. The filter button lives outside this wrapper entirely so it's
+   never clipped by the scroll area. */
+.theme-nav-fade-wrap {
   position: relative;
   flex: 1 1 auto;
   min-width: 0;
-  overflow-x: auto;
-  white-space: nowrap;
-  scrollbar-width: thin;
 }
 
-.theme-nav-scroll::after {
+.theme-nav-fade-wrap::after {
   content: "";
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
   width: 2rem;
-  background: linear-gradient(to right, transparent, #fff);
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), #ffffff);
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.theme-nav-fade-wrap.has-overflow-right::after {
+  opacity: 1;
+}
+
+/* Actual scroll container. padding-right gives the final theme button
+   room to scroll fully clear of the fade overlaid by the wrapper above. */
+.theme-nav-scroll {
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+  padding-right: 1.5rem;
 }
 
 .theme-nav {

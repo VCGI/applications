@@ -43,6 +43,7 @@
     }
     renderThemes(REPORT.themes || []);
     wireStickyNavObserver();
+    wireThemeNavFade();
     scrollToInitialHash();
 
     if (DRAFT_REQUESTED && flags.draft_mode) {
@@ -827,6 +828,24 @@
     if (target) {
       target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
     }
+  }
+
+  /* Toggles .has-overflow-right on the fade wrapper so the right-edge fade
+     only shows while there is theme-nav content still hidden off-screen to
+     the right, and disappears once scrolled all the way to the end. */
+  function wireThemeNavFade() {
+    var scroller = document.getElementById('theme-nav-scroll');
+    var wrap = document.getElementById('theme-nav-fade-wrap');
+    if (!scroller || !wrap) return;
+
+    function update() {
+      var hiddenRight = scroller.scrollWidth - scroller.scrollLeft - scroller.clientWidth;
+      wrap.classList.toggle('has-overflow-right', hiddenRight > 1);
+    }
+
+    scroller.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   }
 
   function wireReturnToTop() {
