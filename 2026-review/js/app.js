@@ -480,7 +480,10 @@
         galleryMedia.classList.add('gallery-tint');
       }
       shownImages.forEach(function (_, i) { galleryMedia.appendChild(buildMediaFrame(shownImages, i, 'gallery')); });
-      article.appendChild(galleryMedia);
+      var galleryBreakout = document.createElement('div');
+      galleryBreakout.className = 'story__gallery-breakout';
+      galleryBreakout.appendChild(galleryMedia);
+      article.appendChild(galleryBreakout);
     } else if (layout === 'stacked') {
       article.appendChild(textBlock);
       var stackedMedia = document.createElement('div');
@@ -559,6 +562,17 @@
     }
     btn.appendChild(imgEl);
 
+    // Captions/credit render only inside the lightbox (openLightbox), never
+    // inline on the page — this icon is the only on-page hint that clicking
+    // an image opens it full-size with its caption.
+    var expandIcon = document.createElement('span');
+    expandIcon.className = 'media-frame__expand-icon';
+    expandIcon.setAttribute('aria-hidden', 'true');
+    var expandIconGlyph = document.createElement('i');
+    expandIconGlyph.className = 'fa-solid fa-expand';
+    expandIcon.appendChild(expandIconGlyph);
+    btn.appendChild(expandIcon);
+
     if (DRAFT_REQUESTED && img.low_res && img.width && img.height) {
       var badge = document.createElement('span');
       badge.className = 'low-res-badge';
@@ -567,13 +581,6 @@
     }
 
     wrap.appendChild(btn);
-
-    if (img.caption) {
-      var cap = document.createElement('p');
-      cap.className = 'media-frame-caption';
-      cap.textContent = img.caption;
-      wrap.appendChild(cap);
-    }
 
     return wrap;
   }

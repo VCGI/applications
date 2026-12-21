@@ -98,8 +98,10 @@ A static, modern web-magazine publication showcasing 2026 GIS accomplishments ac
 `layout` is resolved **server-side** by `scripts/build_content.py` (not in `app.js`) so that image-quality checks can use the correct low-res threshold for the resolved layout. When `layout` is omitted or `auto`, the resolved layout is chosen by count of active (`show: true`) images:
 - **0 images:** Editorial typographic feature block (clean left accent border, generous spacing, prominent buttons if present).
 - **1 image:** Magazine split layout (text + large framed media; alternate left/right rhythm across consecutive stories; stacks cleanly on mobile).
-- **2+ images:** Full-width justified gallery (see below). `filmstrip` (horizontal-scroll thumbnail strip) remains available only as an explicit manual `layout: filmstrip` override in `story.md` frontmatter — it is no longer auto-selected.
-- **Lightbox:** Native `<dialog>` modal triggered by clicking any story image, showing full-resolution image, caption, credit, image counter, and keyboard navigation (`Esc`, `ArrowLeft`, `ArrowRight`). See "Light Frosted Stage Lightbox" below for styling.
+- **2–4 images:** Full-width, StoryMaps-style justified gallery (see below).
+- **5+ images:** `filmstrip` (featured image + horizontal-scroll thumbnail strip) — auto-selected under `layout: auto`.
+- **Explicit override:** setting `layout: gallery` in `story.md` frontmatter forces the full-width gallery for *any* image count (2, 3, 4, or 5+), regardless of the auto thresholds above.
+- **Lightbox:** Native `<dialog>` modal triggered by clicking any story image, showing full-resolution image, caption, credit, image counter, and keyboard navigation (`Esc`, `ArrowLeft`, `ArrowRight`). See "Light Frosted Stage Lightbox" below for styling. **Captions and credit lines render only inside the lightbox** — never inline on the page (see below).
 - **Iframe Embeds:** Lazy-loaded responsive wrapper with subtle border and an "Open in new tab" button.
 
 ### Image Dimensions & Quality Checks
@@ -108,14 +110,19 @@ A static, modern web-magazine publication showcasing 2026 GIS accomplishments ac
 - Low-res images produce a console warning at build time and a `low_res: true` field in `report.json`; `app.js` renders a subtle Draft Mode (`?draft=1`) badge on the image showing its exact natural pixel dimensions (e.g. `640×480px`).
 - CSS must never upscale an image beyond its natural width — `app.js` sets inline `max-width`/`max-height` caps from the natural pixel dimensions so small images are framed cleanly (letterboxed/padded within their grid cell) instead of stretched.
 
-### Full-Width Justified Galleries
-Stories with 2+ active images (or an explicit `layout: gallery`) render as a full-width, StoryMaps-style justified gallery (`max-width: 1280px`), replacing the old fixed-height/cropped CSS Grid:
-- Images in a row share the same height and scale proportionally by natural aspect ratio using `flex-grow: var(--ar)` (where `--ar` is each image's `aspect_ratio`), so there is **zero cropping** — map legends and UI chrome stay fully intact.
-- Supports balanced multi-row wrapping for 2, 3, 4, and 5+ images; stacks to one column on mobile.
-- Every image gets a crisp "editorial plate" presentation: a subtle 1px hairline border, a soft elevation shadow, and clean caption spacing.
+### Captions: Lightbox-Only (No Inline Figcaptions)
+Image captions and credit lines are **never rendered inline on the page**, across every layout (`split`, `stacked`, `gallery`, `filmstrip`) — they render only inside the lightbox `<dialog>` once a reader clicks an image. Each `.media-frame` still carries full `alt` text on its `<img>` for accessibility, and a subtle round "expand" icon badge (Font Awesome `fa-expand`, top-right corner) fades in on hover/focus-visible — plus a gentle elevation (`box-shadow` + `translateY(-2px)`) on the whole frame — so readers immediately recognize every image is clickable and will open full-size with its caption. The icon is always visible (not hover-gated) on touch devices (`@media (hover: none)`).
+
+### Full-Width StoryMaps-Style Justified Galleries
+Stories with 2–4 active images under `layout: auto` (or an explicit `layout: gallery` at any image count) render as a full-width, StoryMaps-style justified gallery that breaks out of the centered editorial container:
+- **Text stays narrow:** the story's theme eyebrow, partners line, `<h3>` title, body copy, and `.btn` buttons render in a centered editorial column (`max-width: 780px; margin-inline: auto`) — unchanged from the rest of the page's reading width.
+- **Gallery breaks out wide:** directly below the text, the image gallery renders in `.story__gallery-breakout`, which uses the standard negative-margin full-bleed trick (`width: 100vw; margin-left/right: calc(50% - 50vw)`) to escape the `.editorial-container`'s 1200px cap regardless of nesting depth. Its child `.story__media` re-applies a `max-width: 1920px` cap with `margin-inline: auto` and `padding-inline: clamp(1rem, 3vw, 1.5rem)` so the gallery never touches the viewport edge and never grows absurdly wide on very large displays. `body { overflow-x: hidden; }` guards against the sub-pixel horizontal-scrollbar edge case this trick can introduce.
+- Images in a row share the same height and scale proportionally by natural aspect ratio using `flex-grow: var(--ar)` (where `--ar` is each image's `aspect_ratio`), so there is **zero cropping** and rows balance naturally (e.g. 3 images side-by-side, or 4 as 2+2/3+1, depending on each image's aspect ratio and the available row width) — map legends and UI chrome stay fully intact. Gutters are tight (`gap: 0.65rem`).
+- Collapses to a single-column stack below `768px` (images keep the full-bleed width; only the row-wrapping becomes one column per row).
+- Every image gets a crisp "editorial plate" presentation: a subtle 1px hairline border and a soft elevation shadow (see hover behavior above).
 
 ### Theme-Tinted Gallery Effect (`feature_flags.gallery_tint`)
-When `gallery_tint` is `true`, gallery images render with a refined desaturated wash tinted subtly with the current theme's CMO accent color, transitioning smoothly (`0.35s ease`) to full natural color on `:hover` and `:focus-visible`.
+When `gallery_tint` is `true`, gallery images render with a refined desaturated wash tinted subtly with the current theme's CMO accent color, transitioning smoothly (`0.35s ease`) to full natural color on `:hover` and `:focus-visible`. **Defaults to `false`** (`report.yaml`) so images show in full natural color; the CSS/JS implementation is left fully intact so it can be re-enabled or revisited later by flipping the flag back to `true`.
 - Disabled automatically on touch-only devices (`@media (hover: none)`) so mobile readers always see full color immediately.
 - Always full color inside the lightbox, regardless of this flag.
 

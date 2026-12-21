@@ -160,6 +160,8 @@ def resolve_layout(raw_layout: str, shown_count: int, story_index: int) -> str:
         return "text-only"
     if shown_count == 1:
         return "split" if story_index % 2 == 0 else "split-reverse"
+    if shown_count >= 5:
+        return "filmstrip"
     return "gallery"
 
 

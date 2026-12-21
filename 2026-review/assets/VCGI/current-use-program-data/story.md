@@ -5,7 +5,7 @@ partners:
   - Tax Department
   - VT Municipalities
 images:
-- file: images\Parcel-Viewer-4-1-CU-Toggle-On-Arrows.png
+- file: images\Parcel-Viewer-4-1-Overview-3.png
   show: true
   caption: 'This is a caption.'
   alt: 'Vermont Parcel Viewer Updates'

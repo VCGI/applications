@@ -30,12 +30,11 @@
   --band-tint: #f8f8f8;
 
   --editorial-max-width: 1200px;
-  --gallery-max-width: 1280px;
   --radius: 10px;
 
   /* Editorial plate presentation for media frames */
   --plate-bg: #f6f5f3;
-  --gallery-row-h: clamp(160px, 20vw, 260px);
+  --gallery-row-h: clamp(180px, 22vw, 340px);
 
   --focus-ring: 3px solid var(--color-deep-blue);
   --focus-ring-offset: 2px;
@@ -51,6 +50,11 @@
 
 body {
   background-color: var(--band-white);
+  /* The full-width gallery breakout (.story__gallery-breakout) uses a
+     100vw negative-margin trick that can introduce a sub-pixel horizontal
+     overflow on some browsers when a vertical scrollbar is present; this
+     guarantees it never produces a horizontal scrollbar. */
+  overflow-x: hidden;
 }
 
 .visually-hidden {
@@ -591,7 +595,8 @@ html {
    Strictly contained within the editorial container (never full-bleed);
    minmax(0, ...) on both tracks stops a large screenshot's intrinsic size
    from blowing out the grid and crushing or overflowing the text column. */
-.story--split .story__grid {
+.story--split .story__grid,
+.story--split-reverse .story__grid {
   display: grid;
   grid-template-columns: minmax(340px, 5fr) minmax(0, 7fr);
   gap: 2.5rem;
@@ -673,18 +678,38 @@ html {
   width: 100%;
 }
 
-/* --- 2+ images: full-width justified gallery (zero cropping) ---
+/* --- 2+ images: full-width, StoryMaps-style justified gallery ---
+   The text column (meta/title/body/buttons) stays in a narrow, readable
+   editorial column; the gallery below it breaks out past the editorial
+   container to near-full viewport width using the standard negative-margin
+   breakout trick on .story__gallery-breakout (outer, no max-width — this
+   is what re-centers the element flush with the viewport regardless of
+   ancestor nesting), while .story__media (inner) re-applies a 1920px cap
+   and its own side padding so the gallery never touches the viewport edge.
    Each .media-frame-wrap's flex-basis is computed from its own natural
    aspect ratio (--ar) at the shared row height, so the browser wraps rows
    the same way a true justified layout would; flex-grow (also weighted by
    --ar) then distributes any leftover row width proportionally. */
+.story--gallery .story__text {
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.story--gallery .story__gallery-breakout {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
 .story--gallery .story__media {
   margin-top: 1.25rem;
+  max-width: 1920px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 1.5rem);
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 0.9rem;
-  max-width: var(--gallery-max-width);
+  gap: 0.65rem;
 }
 
 .story--gallery .media-frame-wrap {
@@ -707,9 +732,10 @@ html {
   max-width: none;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 767px) {
   .story--gallery .story__media {
     flex-direction: column;
+    gap: 0.75rem;
   }
   .story--gallery .media-frame-wrap {
     flex-basis: auto;
@@ -764,6 +790,13 @@ html {
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.media-frame:hover,
+.media-frame:focus-visible {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  transform: translateY(-2px);
 }
 
 .media-frame img {
@@ -773,12 +806,40 @@ html {
   object-fit: contain;
 }
 
-.media-frame-caption {
-  font-style: italic;
-  font-size: 0.85em;
-  color: #555555;
-  padding: 0.5rem 0.1rem 0;
-  margin: 0;
+/* Captions/credit render only in the lightbox now; this icon is the only
+   on-page hint that an image is clickable and opens with its caption. */
+.media-frame__expand-icon {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: rgba(48, 48, 48, 0.65);
+  color: #fff;
+  font-size: 0.8rem;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.media-frame:hover .media-frame__expand-icon,
+.media-frame:focus-visible .media-frame__expand-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (hover: none) {
+  .media-frame__expand-icon {
+    opacity: 1;
+    transform: scale(1);
+    background: rgba(48, 48, 48, 0.45);
+  }
 }
 
 /* --------------------------------------------------------------------------

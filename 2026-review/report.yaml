@@ -7,7 +7,7 @@ feature_flags:
   draft_mode: true
   lightbox: true
   filter_bar: true
-  gallery_tint: true
+  gallery_tint: false
   show_partner_placeholders: true
 
 themes:

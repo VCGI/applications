@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T16:04:11+00:00",
+  "generated_at": "2026-12-21T16:34:20+00:00",
   "hero": {
     "title": "Vermont GIS Year in Review 2026",
     "subtitle": "Celebrating a year of geospatial work across Vermont state agencies and partners",
@@ -9,7 +9,7 @@
     "draft_mode": true,
     "lightbox": true,
     "filter_bar": true,
-    "gallery_tint": true,
+    "gallery_tint": false,
     "show_partner_placeholders": true
   },
   "themes": [
@@ -67,14 +67,14 @@
           "missing_url_placeholder": false,
           "images": [
             {
-              "file": "./assets/VCGI/current-use-program-data/images/Parcel-Viewer-4-1-CU-Toggle-On-Arrows.png",
+              "file": "./assets/VCGI/current-use-program-data/images/Parcel-Viewer-4-1-Overview-3.png",
               "show": true,
               "caption": "This is a caption.",
               "alt": "Vermont Parcel Viewer Updates",
               "credit": "",
-              "width": 1912,
+              "width": 1910,
               "height": 1091,
-              "aspect_ratio": 1.7525,
+              "aspect_ratio": 1.7507,
               "low_res": false
             },
             {
@@ -100,12 +100,7 @@
               "low_res": false
             }
           ],
-          "unused_images": [
-            {
-              "file": "./assets/VCGI/current-use-program-data/images/Parcel-Viewer-4-1-Overview-3.png",
-              "reason": "unlisted"
-            }
-          ]
+          "unused_images": []
         },
         {
           "agency": "VCGI",
@@ -224,7 +219,7 @@
           "slug": "elevation-program",
           "title": "Elevation Program",
           "body_markdown": "Sanborn Map Company delivers a host of **2023 QL1 Lidar** products. These products have been made available through [The VT Open Geodata Portal - Elevation Page](https://geodata.vermont.gov/pages/elevation#applications) as tiled downloads, custom extent downloads, cloud optimized geoTIFFs, and dynamic and cached image services.\n\n**35cm Hydro-flattened Digital Elevation Model**\n\n**35cm First Return Digital Surface Model**\n\n**35cm Last Return Digital Surface Model**\n\n**35cm Normalized Digital Surface Model**\n\n**1ft contours**\n\n- *Figure 1 - Detailed 1ft contours snaps cleanly to 35cm DEM Hillshade*\n- *Figure 2 - Comparison of QL1 contours (red) and QL2 contours (purple) within the same extent*\n\n**35cm DEM Hillshade Model**\n\n- *Figure 3 - Hillshade showing gravel pit in Swanton, VT*\n- *Figure 4 - 3D Hillshade of Green Mountains from Burlington International Airport, Burlington VT*\n\n**35cm DSM Time In Daylight Model**\n\n- *Figure 5 - Time in daylight showing Vermont State Capital, Montpelier VT*\n- *Figure 6 - Time in daylight showing Burlington International Airport, Burlington VT*\n\n**70cm DEM of Difference**\n\n- *Figure 7 - DEM of difference highlighting Cottonwood Brook landslide (red=loss, blue=gain)*\n\n**Elevation Derived Hydrography for Lamoille River Watershed** - Anticipated ingestion into 3DHP dataset December 2026\n\n- *Figure 8 - Elevation derived hydrography for Lamoille River*\n- *Figure 9a - Elevation derived hydro (blue) compared with NHD (red)*\n- *Figure 9b - Elevation derived hydro (blue) compared with NHD (red)*\n- *Figure 9c - Elevation derived hydro (blue) compared with NHD (red)*\n- *3DEP vs NHD Hydro: Lamoille River* - https://map.vermont.gov/demo/hydrography-comparison-3DHP-NHD/#map=10.45/44.6186/-72.7776",
-          "layout": "gallery",
+          "layout": "filmstrip",
           "buttons": [],
           "iframe": null,
           "partners": [],
