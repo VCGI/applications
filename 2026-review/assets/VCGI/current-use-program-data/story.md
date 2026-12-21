@@ -4,6 +4,19 @@ partners:
   - VCGI
   - Tax Department
   - VT Municipalities
+images:
+- file: images\Parcel-Viewer-4-1-CU-Toggle-On-Arrows.png
+  show: true
+  caption: 'This is a caption.'
+  alt: 'Vermont Parcel Viewer Updates'
+- file: images\Parcel-Viewer-4-1-CU-Toggle-On-Arrows.png
+  show: true
+  caption: 'This is a caption.'
+  alt: 'Vermont Parcel Viewer Updates'
+- file: images\Parcel-Viewer-4-1-TIF-Districts.png
+  show: true
+  caption: 'This is a caption.'
+  alt: 'Vermont Parcel Viewer Updates'
 buttons:
   - label: Current Use Data Overview
     url: https://vcgi.vermont.gov/news/current-use-data-now-available-parcel-viewer-updated

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T15:01:39+00:00",
+  "generated_at": "2026-12-21T16:01:02+00:00",
   "hero": {
     "title": "Vermont GIS Year in Review 2026",
     "subtitle": "Celebrating a year of geospatial work across Vermont state agencies and partners",
@@ -66,7 +66,20 @@
           ],
           "missing_url_placeholder": false,
           "images": [],
-          "unused_images": []
+          "unused_images": [
+            {
+              "file": "./assets/VCGI/current-use-program-data/images/Parcel-Viewer-4-1-CU-Toggle-On-Arrows.png",
+              "reason": "unlisted"
+            },
+            {
+              "file": "./assets/VCGI/current-use-program-data/images/Parcel-Viewer-4-1-Overview-3.png",
+              "reason": "unlisted"
+            },
+            {
+              "file": "./assets/VCGI/current-use-program-data/images/Parcel-Viewer-4-1-TIF-Districts.png",
+              "reason": "unlisted"
+            }
+          ]
         },
         {
           "agency": "VCGI",
