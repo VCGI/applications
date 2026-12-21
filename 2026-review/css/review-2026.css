@@ -466,47 +466,47 @@ html {
   color: #002248;
 }
 
-/* Groups the theme badge and the partners tag so they stack with
-   consistent breathing room and never visually touch, regardless of how
-   long the partner list wraps. */
+/* Groups the theme eyebrow and the partners line into one cohesive,
+   unboxed metadata block, set tight so they read together and never
+   visually compete with the SoV .btn buttons below the story body. */
 .story__meta {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.5rem;
+  gap: 0.25rem;
   margin-top: 1rem;
   margin-bottom: 1rem;
 }
 
+/* Theme eyebrow: plain uppercase editorial label in the story's theme
+   accent color — no box, fill, or border, so it never competes visually
+   with the boxed SoV .btn hyperlinks elsewhere on the page. */
 .theme-badge {
   display: inline-block;
-  font-size: 0.75rem;
+  color: var(--story-accent, var(--color-vt-dark-green));
+  font-size: 0.85rem;
   font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #fff;
-  background: var(--story-accent, var(--color-vt-dark-green));
-  padding: 0.3rem 0.75rem;
-  border-radius: 0.25rem;
-  line-height: 1.2;
+  line-height: 1.3;
 }
 
-/* Partner organizations: muted SoV grays, intentionally distinct from the
-   colored theme badge so the two don't visually compete. */
+/* Partner organizations: plain bold SoV-gray text directly beneath the
+   theme eyebrow, intentionally unboxed so the two read as one metadata
+   block rather than competing badges. */
 .story__partners {
   display: inline-block;
-  font-size: 0.8rem;
   color: #555555;
-  background: #f0f0f0;
-  border: 1px solid var(--color-warm-granite);
-  padding: 0.2rem 0.65rem;
-  border-radius: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
   max-width: 100%;
 }
 
 .story__partners--placeholder {
+  color: #757575;
+  font-weight: 600;
   font-style: italic;
-  color: #777777;
 }
 
 .story {
