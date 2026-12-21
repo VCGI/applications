@@ -1,6 +1,10 @@
 ---
 title: Updated Parcel Geometry
-images: []
+images:
+- file: images\2026-parcel-geometry-updates.png
+  show: true
+  caption: 'This is a caption'
+  alt: ''
 ---
 
 # Updated Parcel Geometry

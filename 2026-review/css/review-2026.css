@@ -602,6 +602,77 @@ html {
   margin-left: 0.5em;
 }
 
+/* --------------------------------------------------------------------------
+   Animated numeric indicators (big-stat callouts)
+   -------------------------------------------------------------------------- */
+
+.indicator {
+  display: flex;
+  flex-direction: column;
+}
+
+.indicator__value {
+  display: block;
+  font-size: clamp(3rem, 5.5vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--story-accent, var(--color-vt-dark-green));
+}
+
+.indicator__label {
+  display: block;
+  margin-top: 0.5rem;
+  color: #303030;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.indicator__note {
+  display: block;
+  margin-top: 0.35rem;
+  color: #555555;
+  font-size: 0.85rem;
+}
+
+/* Indicator-only media column (0 images + 1+ indicators, rendered inside
+   .story__media for split/split-reverse/text-only in place of an image):
+   generous open whitespace, centered both ways, no card/box chrome. */
+.indicator-block--standalone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  min-height: 220px;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+/* Compact horizontal stat strip (images + indicators together), sitting
+   between the body copy and .story__buttons inside .story__text. */
+.indicator-block--inline {
+  margin-top: var(--space-body-to-btn);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+}
+
+.indicator-block--inline .indicator__value {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+}
+
+.indicator-block--inline .indicator {
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--color-warm-granite);
+}
+
+.indicator-block--inline .indicator:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
 /* Scroll reveal */
 .reveal {
   opacity: 0;

@@ -15,6 +15,7 @@
   var currentLightboxImages = [];
   var currentLightboxIndex = 0;
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var indicatorAnimationQueue = [];
 
   document.addEventListener('DOMContentLoaded', init);
 
@@ -44,6 +45,7 @@
     renderThemes(REPORT.themes || []);
     wireStickyNavObserver();
     wireThemeNavFade();
+    wireIndicatorAnimations();
     scrollToInitialHash();
 
     if (DRAFT_REQUESTED && flags.draft_mode) {
@@ -453,6 +455,16 @@
     textBlock.appendChild(title);
     textBlock.appendChild(body);
 
+    var indicators = story.indicators || [];
+    var hasIndicators = indicators.length > 0;
+
+    // Images + indicators: a compact horizontal stat strip between the
+    // body copy and the buttons. Indicators with no images get their own
+    // media column instead (handled in the split/split-reverse branch).
+    if (hasIndicators && shownImages.length > 0) {
+      textBlock.appendChild(buildIndicatorBlock(indicators, 'inline'));
+    }
+
     if (story.iframe) {
       textBlock.appendChild(buildIframe(story.iframe));
     }
@@ -463,12 +475,19 @@
 
     if (layout === 'text-only') {
       article.appendChild(textBlock);
+      if (hasIndicators) {
+        article.appendChild(buildIndicatorBlock(indicators, 'standalone'));
+      }
     } else if (layout === 'split' || layout === 'split-reverse') {
       var grid = document.createElement('div');
       grid.className = 'story__grid';
       var media = document.createElement('div');
       media.className = 'story__media';
-      shownImages.forEach(function (_, i) { media.appendChild(buildMediaFrame(shownImages, i, 'split')); });
+      if (shownImages.length > 0) {
+        shownImages.forEach(function (_, i) { media.appendChild(buildMediaFrame(shownImages, i, 'split')); });
+      } else if (hasIndicators) {
+        media.appendChild(buildIndicatorBlock(indicators, 'standalone'));
+      }
       grid.appendChild(textBlock);
       grid.appendChild(media);
       article.appendChild(grid);
@@ -583,6 +602,104 @@
     wrap.appendChild(btn);
 
     return wrap;
+  }
+
+  /* --------------------------------------------------------------------
+     Animated numeric indicators (big-stat callouts)
+     -------------------------------------------------------------------- */
+
+  function formatIndicatorValue(data, value) {
+    var numStr = data.format
+      ? value.toLocaleString('en-US', { minimumFractionDigits: data.decimals, maximumFractionDigits: data.decimals })
+      : value.toFixed(data.decimals);
+    return (data.prefix || '') + numStr + (data.suffix || '');
+  }
+
+  function buildIndicatorBlock(indicators, variant) {
+    var wrap = document.createElement('div');
+    wrap.className = 'indicator-block indicator-block--' + variant;
+    indicators.forEach(function (data) {
+      wrap.appendChild(buildIndicator(data));
+    });
+    return wrap;
+  }
+
+  function buildIndicator(data) {
+    var el = document.createElement('div');
+    el.className = 'indicator';
+    // Screen readers always get the real final value immediately, never
+    // the mid-animation count-up.
+    el.setAttribute('aria-label', formatIndicatorValue(data, data.value) + ' ' + data.label);
+
+    var valueEl = document.createElement('span');
+    valueEl.className = 'indicator__value';
+    valueEl.setAttribute('aria-hidden', 'true');
+    valueEl.textContent = formatIndicatorValue(data, reducedMotion ? data.value : 0);
+    el.appendChild(valueEl);
+
+    var labelEl = document.createElement('span');
+    labelEl.className = 'indicator__label';
+    labelEl.textContent = data.label;
+    el.appendChild(labelEl);
+
+    if (data.note) {
+      var noteEl = document.createElement('span');
+      noteEl.className = 'indicator__note';
+      noteEl.textContent = data.note;
+      el.appendChild(noteEl);
+    }
+
+    if (!reducedMotion) {
+      indicatorAnimationQueue.push({ el: el, valueEl: valueEl, data: data });
+    }
+
+    return el;
+  }
+
+  function animateIndicator(item) {
+    var duration = 1300;
+    var startTime = null;
+
+    function tick(timestamp) {
+      if (startTime === null) startTime = timestamp;
+      var t = Math.min((timestamp - startTime) / duration, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      item.valueEl.textContent = formatIndicatorValue(item.data, item.data.value * eased);
+      if (t < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        item.valueEl.textContent = formatIndicatorValue(item.data, item.data.value);
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  function wireIndicatorAnimations() {
+    if (!indicatorAnimationQueue.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      indicatorAnimationQueue.forEach(function (item) {
+        item.valueEl.textContent = formatIndicatorValue(item.data, item.data.value);
+      });
+      return;
+    }
+
+    var byEl = new Map();
+    indicatorAnimationQueue.forEach(function (item) { byEl.set(item.el, item); });
+
+    var observer = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var item = byEl.get(entry.target);
+        if (item) {
+          animateIndicator(item);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    indicatorAnimationQueue.forEach(function (item) { observer.observe(item.el); });
   }
 
   function buildButtons(buttons) {

@@ -99,12 +99,37 @@ images:
 
 ---
 
+### Add Animated Big-Number Stat Callouts (`indicators`)
+To call out a key statistic with a large, bold animated number (it counts up from 0 the first time a reader scrolls it into view), add an `indicators:` list to `story.md` frontmatter:
+
+```yaml
+indicators:
+  - value: 4089
+    label: "Surveys in VT Land Survey Library"
+  - value: 99.2
+    label: "Geocode success rate"
+    suffix: "%"
+  - value: 151
+    label: "Total submissions"
+    prefix: ">"
+    format: false          # Optional: show raw digits (151) instead of 1,234-style commas
+    note: "As of 12/16/26" # Optional short line under the label
+```
+
+* `value` and `label` are required; `prefix`, `suffix`, `format`, and `note` are all optional.
+* Write the number with as many decimal places as you want shown (`99.2` shows one decimal; `4089` shows none).
+* **A story with no images** and 1 or more `indicators` automatically gets a side-by-side layout with the number(s) centered in the space an image would otherwise occupy — no need to set `layout:` yourself.
+* **A story with images and indicators** shows the numbers as a compact stat strip between the body text and any buttons.
+* Readers who have "reduce motion" turned on in their device settings see the final number immediately, with no count-up animation.
+
+---
+
 ### Change a Story's Layout
-By default, the site automatically picks a layout based on how many visible images a story has (`0` = text feature, `1–2` = side-by-side split, `3–4` = grid gallery, `5+` = featured image + thumbnail filmstrip).
+By default, the site automatically picks a layout based on how many visible images a story has (`0` = text feature, or side-by-side split if it has `indicators`; `1` = side-by-side split; `2–4` = full-width gallery; `5+` = featured image + thumbnail filmstrip).
 
 To override the automatic choice, add a `layout:` line to `story.md` frontmatter:
 ```yaml
-layout: split-reverse # Options: auto | text-only | split | split-reverse | gallery | filmstrip
+layout: split-reverse # Options: auto | text-only | split | split-reverse | gallery | filmstrip | stacked
 ```
 
 ---

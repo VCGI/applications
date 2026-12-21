@@ -125,6 +125,40 @@ def parse_partners(raw_partners) -> list[str]:
     return []
 
 
+def compute_decimals(value: int | float) -> int:
+    """Preserve the decimal precision the author wrote (4089 -> 0, 99.2 -> 1)."""
+    if isinstance(value, int):
+        return 0
+    s = str(value)
+    return len(s.split(".", 1)[1]) if "." in s else 0
+
+
+def parse_indicators(raw_indicators, agency: str, slug: str, warnings: list[str]) -> list[dict]:
+    out = []
+    for item in raw_indicators or []:
+        if not isinstance(item, dict):
+            warnings.append(f"{agency}/{slug}: indicator entry must be a mapping, skipping")
+            continue
+        value = item.get("value")
+        label = item.get("label")
+        if not isinstance(value, (int, float)) or isinstance(value, bool):
+            warnings.append(f"{agency}/{slug}: indicator missing/invalid numeric 'value', skipping: {item}")
+            continue
+        if not label:
+            warnings.append(f"{agency}/{slug}: indicator missing required 'label', skipping: {item}")
+            continue
+        out.append({
+            "value": value,
+            "label": label,
+            "prefix": item.get("prefix") or "",
+            "suffix": item.get("suffix") or "",
+            "format": bool(item.get("format", True)),
+            "decimals": compute_decimals(value),
+            "note": item.get("note") or "",
+        })
+    return out
+
+
 def parse_iframe(raw_iframe, agency: str, slug: str, warnings: list[str]) -> dict | None:
     if not raw_iframe:
         return None
@@ -153,10 +187,14 @@ def read_image_dimensions(path: Path) -> tuple[int, int] | None:
         return None
 
 
-def resolve_layout(raw_layout: str, shown_count: int, story_index: int) -> str:
+def resolve_layout(raw_layout: str, shown_count: int, story_index: int, has_indicators: bool = False) -> str:
     if raw_layout and raw_layout != "auto":
         return raw_layout
     if shown_count == 0:
+        if has_indicators:
+            # An indicator with no images still gets a media column — the
+            # big-stat callout renders there instead of an image.
+            return "split" if story_index % 2 == 0 else "split-reverse"
         return "text-only"
     if shown_count == 1:
         return "split" if story_index % 2 == 0 else "split-reverse"
@@ -167,7 +205,8 @@ def resolve_layout(raw_layout: str, shown_count: int, story_index: int) -> str:
 
 def finalize_layout_and_quality(story: dict, story_index: int, warnings: list[str]) -> None:
     shown_count = sum(1 for img in story["images"] if img["show"])
-    resolved = resolve_layout(story["layout"], shown_count, story_index)
+    has_indicators = bool(story.get("indicators"))
+    resolved = resolve_layout(story["layout"], shown_count, story_index, has_indicators)
     story["layout"] = resolved
 
     threshold = LOW_RES_THRESHOLD_SPLIT if resolved in ("split", "split-reverse") else LOW_RES_THRESHOLD_DEFAULT
@@ -218,6 +257,7 @@ def load_story(agency: str, slug: str, warnings: list[str], headings_found: list
     buttons = parse_buttons(frontmatter.get("buttons"), agency, slug, warnings)
     iframe = parse_iframe(frontmatter.get("iframe"), agency, slug, warnings)
     partners = parse_partners(frontmatter.get("partners"))
+    indicators = parse_indicators(frontmatter.get("indicators"), agency, slug, warnings)
 
     images_dir = ASSETS / agency / slug / "images"
     on_disk = set()
@@ -276,6 +316,7 @@ def load_story(agency: str, slug: str, warnings: list[str], headings_found: list
         "buttons": buttons,
         "iframe": iframe,
         "partners": partners,
+        "indicators": indicators,
         "missing_url_placeholder": missing_url_placeholder,
         "images": images_out,
         "unused_images": unused_images,

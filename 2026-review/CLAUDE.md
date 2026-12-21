@@ -70,6 +70,11 @@ A static, modern web-magazine publication showcasing 2026 GIS accomplishments ac
   - `buttons`: list of `{ label, url, style }` where `style` is `primary` (`#174a7c`) or `green` (`#003300`)
   - `iframe`: `{ url, title, aspect }` (`16/9` or `4/3`)
   - `partners`: list of partner organization names (e.g. `["VCGI", "Tax Department", "VT Municipalities"]`), or a single comma-separated string (`"VCGI, Tax Department, VT Municipalities"`) — `build_content.py` normalizes either form to a list. Defaults to an empty list when absent; never required.
+  - `indicators`: list of animated numeric big-stat callouts: `{ value, label, prefix?, suffix?, format?, note? }`.
+    - `value` (required number) and `label` (required string) are validated by `parse_indicators()` in `build_content.py`; an invalid/missing `value` or missing `label` drops that entry with a build warning rather than failing the build.
+    - `prefix`/`suffix` (optional strings, e.g. `"$"`, `">"`, `"%"`, `"+"`) and `note` (optional short muted sub-line under the label) default to `""`.
+    - `format` (optional boolean, default `true`) renders locale thousands separators (`4,089`); `false` renders raw digits (`4089`).
+    - `decimals` is computed automatically from how the author wrote `value` in YAML (`compute_decimals()`: an `int` → `0`; a `float` → however many digits follow the decimal point, e.g. `99.2` → `1`) and written into `data/report.json` alongside the rest of the indicator — never set it by hand.
 - **Build-time body hygiene (`scripts/build_content.py`):**
   - Strip a leading `# ...` H1 line from the Markdown body if it duplicates `title` in frontmatter.
   - Strip trailing editorial metadata lines matching `*(Word count: ...)*`.
@@ -104,7 +109,8 @@ A static, modern web-magazine publication showcasing 2026 GIS accomplishments ac
 
 ## Adaptive Media & Interactive Components
 `layout` is resolved **server-side** by `scripts/build_content.py` (not in `app.js`) so that image-quality checks can use the correct low-res threshold for the resolved layout. When `layout` is omitted or `auto`, the resolved layout is chosen by count of active (`show: true`) images:
-- **0 images:** Editorial typographic feature block (clean left accent border, generous spacing, prominent buttons if present).
+- **0 images, no `indicators`:** Editorial typographic feature block (clean left accent border, generous spacing, prominent buttons if present).
+- **0 images with 1+ `indicators`:** resolves to `split`/`split-reverse` (same left/right alternation as the 1-image case below) instead of `text-only`, so the indicator(s) render centered in the media column in place of an image — see "Animated Numeric Indicators" below.
 - **1 image:** Magazine split layout (text + large framed media; alternate left/right rhythm across consecutive stories; stacks cleanly on mobile).
 - **2–4 images:** Full-width, StoryMaps-style justified gallery (see below).
 - **5+ images:** `filmstrip` (featured image + horizontal-scroll thumbnail strip) — auto-selected under `layout: auto`.
@@ -128,6 +134,14 @@ Stories with 2–4 active images under `layout: auto` (or an explicit `layout: g
 - Images in a row share the same height and scale proportionally by natural aspect ratio using `flex-grow: var(--ar)` (where `--ar` is each image's `aspect_ratio`), so there is **zero cropping** and rows balance naturally (e.g. 3 images side-by-side, or 4 as 2+2/3+1, depending on each image's aspect ratio and the available row width) — map legends and UI chrome stay fully intact. Gutters are tight (`gap: 0.65rem`).
 - Collapses to a single-column stack below `768px` (images keep the full-bleed width; only the row-wrapping becomes one column per row).
 - Every image gets a crisp "editorial plate" presentation: a subtle 1px hairline border and a soft elevation shadow (see hover behavior above).
+
+### Animated Numeric Indicators (Big-Stat Callouts)
+`story.md`'s optional `indicators:` list (see `story.md` Frontmatter above) renders in one of two ways depending on whether the story also has images:
+- **Indicator-only media column** (0 images + 1+ indicators — auto-resolves to `split`/`split-reverse`, see above): `js/app.js`'s `buildIndicatorBlock(indicators, 'standalone')` renders the indicator(s) inside `.story__media` in place of an image — vertically/horizontally centered, generous whitespace, no card/box chrome. Multiple indicators stack vertically with balanced spacing.
+- **Indicator + images**: renders as a compact horizontal stat strip (`buildIndicatorBlock(indicators, 'inline')`, thin dividers between entries) inside `.story__text`, between the body copy and `.story__buttons` — respects the vertical rhythm tokens above (`margin-top: var(--space-body-to-btn)`; `.story__buttons`' own existing margin-top provides the gap below it).
+- **Typography:** the number (`.indicator__value`) is large/bold display type (`clamp(3rem, 5.5vw, 4.75rem)` standalone, `clamp(2rem, 3.5vw, 2.75rem)` inline; `font-weight: 800`; `font-variant-numeric: tabular-nums`) colored with `var(--story-accent, var(--color-vt-dark-green))` so it automatically mirrors the story's theme color; the label is `#303030`/`1.15rem`/`700`; the optional note is `#555555`/`0.85rem`.
+- **Count-up animation:** `wireIndicatorAnimations()` uses one `IntersectionObserver` (`threshold: 0.3`) across every indicator on the page; each animates from `0` to its real `value` once, over ~1300ms with an ease-out-cubic curve, preserving `prefix`/`suffix`/`decimals`/`format` throughout (via `formatIndicatorValue()`). Skipped entirely under `prefers-reduced-motion: reduce` — the final value renders immediately instead.
+- **Accessibility:** each `.indicator` wrapper gets `aria-label` set to the full final formatted value + label (e.g. `"4,089 Surveys in VT Land Survey Library"`) so assistive tech always announces the real number, never the mid-animation count; `.indicator__value` itself is `aria-hidden="true"`.
 
 ### Theme-Tinted Gallery Effect (`feature_flags.gallery_tint`)
 When `gallery_tint` is `true`, gallery images render with a refined desaturated wash tinted subtly with the current theme's CMO accent color, transitioning smoothly (`0.35s ease`) to full natural color on `:hover` and `:focus-visible`. **Defaults to `false`** (`report.yaml`) so images show in full natural color; the CSS/JS implementation is left fully intact so it can be re-enabled or revisited later by flipping the flag back to `true`.
