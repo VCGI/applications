@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T20:40:13+00:00",
+  "generated_at": "2026-12-22T16:02:34+00:00",
   "hero": {
     "title": "Vermont GIS Year in Review 2026",
     "subtitle": "Celebrating a year of geospatial work across Vermont state agencies and partners",
@@ -36,12 +36,44 @@
           "agency": "VCGI",
           "slug": "updated-parcel-geometry",
           "title": "Updated Parcel Geometry",
-          "body_markdown": "136 towns (53%) were updated in 2026 as of 12/16/26. VCGI received 151 total submissions for 139 unique towns, with 12 towns submitted / updated more than once.\n\nProperty transfer data from the Department of Taxes continue to be added to the [Parcel Viewer](https://experience.arcgis.com/experience/b5a5cc7663c84761a305f70b913e1a60) and [data layer](https://geodata.vermont.gov/datasets/VCGI::vt-property-transfers/explore) weekly. In 2026, 99.2% of transfers were successfully geocoded. This success rate continues to increase annually (from 94.3% in 2019) with improvements to VCGI's geocoders, regular updates to parcel data, and data entry standardization.",
+          "body_markdown": "136 towns (53%) were updated in 2026 as of 12/16/26. VCGI received 151 total submissions for 139 unique towns, with 12 towns submitted / updated more than once.",
           "layout": "split",
           "buttons": [],
           "iframe": null,
-          "partners": [],
-          "indicators": [],
+          "partners": [
+            "VCGI",
+            "Tax Department",
+            "VT Municipalities"
+          ],
+          "indicators": [
+            {
+              "value": 53,
+              "label": "% of towns updated in 2026",
+              "prefix": "",
+              "suffix": "",
+              "format": true,
+              "decimals": 0,
+              "note": ""
+            },
+            {
+              "value": 136,
+              "label": "towns updated",
+              "prefix": "",
+              "suffix": "",
+              "format": true,
+              "decimals": 0,
+              "note": ""
+            },
+            {
+              "value": 12,
+              "label": "towns updated more than once",
+              "prefix": "",
+              "suffix": "",
+              "format": true,
+              "decimals": 0,
+              "note": ""
+            }
+          ],
           "missing_url_placeholder": false,
           "images": [
             {
@@ -56,6 +88,24 @@
               "low_res": false
             }
           ],
+          "unused_images": []
+        },
+        {
+          "agency": "VCGI",
+          "slug": "property-transfers-updated",
+          "title": "Property Transfers Kept Current",
+          "body_markdown": "Property transfer data from the Department of Taxes continue to be added to the [Parcel Viewer](https://experience.arcgis.com/experience/b5a5cc7663c84761a305f70b913e1a60) and [data layer](https://geodata.vermont.gov/datasets/VCGI::vt-property-transfers/explore) weekly. In 2026, 99.2% of transfers were successfully geocoded. This success rate continues to increase annually (from 94.3% in 2019) with improvements to VCGI's geocoders, regular updates to parcel data, and data entry standardization.",
+          "layout": "text-only",
+          "buttons": [],
+          "iframe": null,
+          "partners": [
+            "VCGI",
+            "Tax Department",
+            "VT Municipalities"
+          ],
+          "indicators": [],
+          "missing_url_placeholder": false,
+          "images": [],
           "unused_images": []
         },
         {
@@ -121,7 +171,7 @@
           "slug": "improving-data-quality-and-communication",
           "title": "Improving Data Quality and Communication",
           "body_markdown": "Parcel data quality reporting was formalized in 2026 to reflect how closely submissions adhere to the [Parcel Data Standard](https://files.vcgi.vermont.gov/other/standards-guidelines/parcels/parcel-standard.html), and the effort needed by VCGI to revise the data prior to publishing. After a published update, municipal clerks, listers, and the mapping vendor receive an automated email report for their respective town. Each municipality is also given an overall 'score' based on thresholds for selected metrics. The Data Quality tab of the [Town Mapping Status](https://experience.arcgis.com/experience/d88b19e908a1460da8bcb7326f7c2ec6/) application displays this info per town. A full description of the evaluation is provided under the Information icon in the upper right of the Data Quality tab summaries.\n\nVCGI has noticed more interest in improving the quality of submissions by both municipal officials and mapping vendors since sharing these assessments.",
-          "layout": "split",
+          "layout": "split-reverse",
           "buttons": [],
           "iframe": null,
           "partners": [

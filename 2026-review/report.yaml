@@ -27,6 +27,8 @@ themes:
       - agency: VCGI
         slug: updated-parcel-geometry
       - agency: VCGI
+        slug: property-transfers-updated 
+      - agency: VCGI
         slug: current-use-program-data
       - agency: VCGI
         slug: improving-data-quality-and-communication
