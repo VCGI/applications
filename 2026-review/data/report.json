@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T20:48:09+00:00",
+  "generated_at": "2026-12-28T20:59:06+00:00",
   "hero": {
     "title": "Vermont GIS Year in Review 2026",
     "subtitle": "Celebrating a year of geospatial work across Vermont state agencies and partners",
@@ -292,7 +292,13 @@
           "title": "New Village Added to Administrative Boundaries Dataset",
           "body_markdown": "VCGI added the Village of Westbury (Colchester) to our administrative boundary dataset in 2026. Westbury was established in September 2023 in accordance with [24 V.S.A. § 1301](https://legislature.vermont.gov/statutes/section/24/039/01301). A village [has not been created in Vermont](https://sos.vermont.gov/vsara/learn/municipalities/incorporated-villages) since the Village of Jericho, which was incorporated under Act 12 of Special Session 1933.\n\nThe Village of Westbury was added to BNDHASH in August and will be reflected at the federal level as part of the U.S. Census Bureau Boundary and Annexation Survey (BAS) in 2027.",
           "layout": "gallery",
-          "buttons": [],
+          "buttons": [
+            {
+              "label": "VT Boundaries, All Lines",
+              "url": "https://geodata.vermont.gov/datasets/ef665468eb254244b761f2f0cd13657f/explore?location=43.870575%2C-72.459722%2C8",
+              "style": "primary"
+            }
+          ],
           "iframe": null,
           "partners": [],
           "indicators": [

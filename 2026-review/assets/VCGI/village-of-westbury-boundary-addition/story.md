@@ -14,6 +14,9 @@ indicators:
   label: acres in Westbury Village
 - value: 250
   label: "~# of homes in village"
+buttons:
+- label: VT Boundaries, All Lines
+  url: https://geodata.vermont.gov/datasets/ef665468eb254244b761f2f0cd13657f/explore?location=43.870575%2C-72.459722%2C8
 ---
 
 # New Village Added to Administrative Boundaries Dataset
