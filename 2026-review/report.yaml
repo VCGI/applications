@@ -24,10 +24,14 @@ themes:
     description: ""
     accent: "#007834"
     stories:
-      - agency: VCGI
-        slug: updated-parcel-geometry
-      - agency: VCGI
-        slug: property-transfers-updated 
+      - group:
+          stories:
+            - agency: VCGI
+              slug: updated-parcel-geometry
+            - agency: VCGI
+              slug: property-transfers-updated
+          media_position: right
+          media_from: updated-parcel-geometry
       - agency: VCGI
         slug: current-use-program-data
       - agency: VCGI

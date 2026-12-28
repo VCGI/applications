@@ -212,21 +212,54 @@
     });
   }
 
+  function storyMatchesFilters(el) {
+    var matchesTheme = activeThemeFilters.size === 0 || activeThemeFilters.has(el.dataset.themeSlug);
+    var matchesKeyword = !keyword || el.dataset.searchText.indexOf(keyword) !== -1;
+    var elPartners = el.dataset.partners ? el.dataset.partners.split('||') : [];
+    var matchesPartner = activePartnerFilters.size === 0 ||
+      elPartners.some(function (p) { return activePartnerFilters.has(p); });
+    return matchesTheme && matchesKeyword && matchesPartner;
+  }
+
   function applyFilters() {
     var sections = document.querySelectorAll('.theme-section');
     var totalVisible = 0;
 
     sections.forEach(function (section) {
       var sectionVisible = 0;
-      section.querySelectorAll('.story').forEach(function (story) {
-        var matchesTheme = activeThemeFilters.size === 0 || activeThemeFilters.has(story.dataset.themeSlug);
-        var matchesKeyword = !keyword || story.dataset.searchText.indexOf(keyword) !== -1;
-        var storyPartners = story.dataset.partners ? story.dataset.partners.split('||') : [];
-        var matchesPartner = activePartnerFilters.size === 0 ||
-          storyPartners.some(function (p) { return activePartnerFilters.has(p); });
-        var visible = matchesTheme && matchesKeyword && matchesPartner;
-        story.hidden = !visible;
-        if (visible) sectionVisible++;
+      section.querySelectorAll('.editorial-container > .story').forEach(function (item) {
+        if (item.classList.contains('story-group')) {
+          var members = item.querySelectorAll('.story-group__stories > .story--grouped');
+          var anyVisible = false;
+          var firstVisibleMember = null;
+          var lastVisibleMember = null;
+          members.forEach(function (member) {
+            member.classList.remove('story--grouped--hide-divider', 'story--grouped--first-visible');
+            var visible = storyMatchesFilters(member);
+            member.hidden = !visible;
+            if (visible) {
+              anyVisible = true;
+              sectionVisible++;
+              if (!firstVisibleMember) firstVisibleMember = member;
+              lastVisibleMember = member;
+            }
+          });
+          // A hidden member's divider would otherwise dangle below the
+          // last still-visible one, so move the "no divider" treatment
+          // onto whichever member ends up visually last; likewise move the
+          // "no top padding" treatment onto whichever ends up visually first.
+          if (firstVisibleMember) {
+            firstVisibleMember.classList.add('story--grouped--first-visible');
+          }
+          if (lastVisibleMember) {
+            lastVisibleMember.classList.add('story--grouped--hide-divider');
+          }
+          item.hidden = !anyVisible;
+        } else {
+          var visible = storyMatchesFilters(item);
+          item.hidden = !visible;
+          if (visible) sectionVisible++;
+        }
       });
       section.hidden = sectionVisible === 0;
       totalVisible += sectionVisible;
@@ -269,8 +302,12 @@
       var container = document.createElement('div');
       container.className = 'editorial-container';
 
-      (theme.stories || []).forEach(function (story, storyIndex) {
-        container.appendChild(renderStory(story, theme, accent, storyIndex));
+      (theme.stories || []).forEach(function (item, itemIndex) {
+        if (item.type === 'group') {
+          container.appendChild(renderStoryGroup(item, theme, accent));
+        } else {
+          container.appendChild(renderStory(item, theme, accent, itemIndex));
+        }
       });
 
       if (!hasContent) {
@@ -415,6 +452,96 @@
     setTimeout(function () {
       if (span.parentNode) span.parentNode.removeChild(span);
     }, 1600);
+  }
+
+  /* --------------------------------------------------------------------
+     Shared-media story groups: 2+ member stories stacked in one text
+     column beside a single shared media image (e.g. a full-state map),
+     each member kept as its own story.md so they can be edited/reordered
+     independently.
+     -------------------------------------------------------------------- */
+
+  function renderStoryGroup(group, theme, accent) {
+    var mediaPosition = group.media_position === 'left' ? 'left' : 'right';
+
+    var wrapper = document.createElement('article');
+    wrapper.className = 'story story-group story-group--media-' + mediaPosition + ' reveal';
+    wrapper.style.setProperty('--story-accent', accent);
+
+    var textCol = document.createElement('div');
+    textCol.className = 'story-group__stories';
+    (group.stories || []).forEach(function (member) {
+      textCol.appendChild(renderGroupedStory(member, theme, accent));
+    });
+
+    var mediaCol = document.createElement('div');
+    mediaCol.className = 'story-group__media';
+    var groupImages = group.images || [];
+    groupImages.forEach(function (_, i) { mediaCol.appendChild(buildMediaFrame(groupImages, i, 'split')); });
+
+    if (mediaPosition === 'left') {
+      wrapper.appendChild(mediaCol);
+      wrapper.appendChild(textCol);
+    } else {
+      wrapper.appendChild(textCol);
+      wrapper.appendChild(mediaCol);
+    }
+
+    return wrapper;
+  }
+
+  // A grouped member never gets its own media column (the group shares
+  // one), so indicators always render as the compact inline strip, never
+  // the standalone centered block.
+  function renderGroupedStory(story, theme, accent) {
+    var layout = story.layout || 'text-only';
+
+    var article = document.createElement('article');
+    article.className = 'story story--grouped story--' + layout;
+    article.dataset.themeSlug = theme.slug;
+    article.dataset.searchText = (story.title + ' ' + story.body_markdown).toLowerCase();
+    article.dataset.partners = (story.partners || []).join('||');
+    article.id = slugify(story.agency + '-' + story.slug);
+    article.style.setProperty('--story-accent', accent);
+
+    var badge = document.createElement('span');
+    badge.className = 'theme-badge';
+    badge.textContent = theme.name;
+
+    var partnersEl = buildPartnersLine(story.partners);
+
+    var meta = document.createElement('div');
+    meta.className = 'story__meta';
+    meta.appendChild(badge);
+    if (partnersEl) meta.appendChild(partnersEl);
+
+    var title = document.createElement('h3');
+    title.className = 'story__title';
+    title.textContent = story.title;
+    addHeadingPermalink(title, article.id, story.title);
+
+    var body = document.createElement('div');
+    body.className = 'story__body';
+    body.innerHTML = renderMarkdown(story.body_markdown || '');
+
+    article.appendChild(meta);
+    article.appendChild(title);
+    article.appendChild(body);
+
+    var indicators = story.indicators || [];
+    if (indicators.length > 0) {
+      article.appendChild(buildIndicatorBlock(indicators, 'inline'));
+    }
+
+    if (story.iframe) {
+      article.appendChild(buildIframe(story.iframe));
+    }
+    var buttonsEl = buildButtons(story.buttons);
+    if (buttonsEl) {
+      article.appendChild(buttonsEl);
+    }
+
+    return article;
   }
 
   function renderStory(story, theme, accent, storyIndex) {

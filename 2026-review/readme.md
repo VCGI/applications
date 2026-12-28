@@ -155,6 +155,33 @@ themes:
 
 ---
 
+### Pair Two Stories Beside One Shared Image (`group:`)
+
+Sometimes two stories are closely related and make more sense read one after another beside a *single* shared image — for example, a parcel-geometry update story and a property-transfers story that both want to point at the same statewide map — without merging them into one `story.md` file.
+
+In `report.yaml`, replace the two separate `- agency: / slug:` entries with one `- group:` entry:
+
+```yaml
+stories:
+  - group:
+      stories:
+        - agency: VCGI
+          slug: updated-parcel-geometry
+        - agency: VCGI
+          slug: property-transfers-updated
+      media_position: right   # optional: "right" (default) or "left"
+      media_from: updated-parcel-geometry  # optional; which story's image to show
+```
+
+* Both stories still keep their own title, body text, partners, buttons, and stat callouts — only the image is shared.
+* They render stacked in one column, side by side with the one shared image, with a subtle divider line between them.
+* `media_position: left` puts the shared image on the left instead of the right.
+* `media_from` picks which story's image to use as the shared one; leave it off and the first story in the group with a visible image is used automatically.
+* You need at least 2 stories in a group. If a story's `slug` is mistyped, that story is simply dropped from the group with a build warning instead of breaking the page.
+* Searching/filtering still works normally — if only one story in a group matches a search or filter, just that one shows (with the shared image), and the divider adjusts so there's no stray line left over.
+
+---
+
 ### Add a New Story
 1. Inside `assets/<AGENCY>/`, create a new folder using lowercase letters and hyphens (no spaces, no leading numbers)—for example:
    `assets/AOT/bridge-inspection-lidar/`

@@ -5,7 +5,7 @@ partners:
 - Tax Department
 - VT Municipalities
 indicators:
-- value: 27,580
+- value: 27580
   label: "transfers geocoded"
 ---
 

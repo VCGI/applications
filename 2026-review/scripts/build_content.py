@@ -41,6 +41,7 @@ URL_PLACEHOLDER_RE = re.compile(r"(?m)^[ \t]*\*\\?\[URL PLACEHOLDER[^\]]*\][ \t]
 VALID_LAYOUTS = {"auto", "text-only", "split", "split-reverse", "gallery", "filmstrip", "stacked"}
 VALID_BUTTON_STYLES = {"primary", "green"}
 VALID_IFRAME_ASPECTS = {"16/9", "4/3"}
+VALID_MEDIA_POSITIONS = {"left", "right"}
 
 # Low-res thresholds (natural pixel width), keyed by resolved layout.
 LOW_RES_THRESHOLD_SPLIT = 600
@@ -323,6 +324,80 @@ def load_story(agency: str, slug: str, warnings: list[str], headings_found: list
     }
 
 
+def load_story_group(
+    group_cfg: dict, warnings: list[str], headings_found: list[str]
+) -> tuple[dict | None, list[tuple[str, str]]]:
+    """Load a report.yaml `group:` entry: two or more member stories that
+    stack in one text column beside a single shared media image, instead
+    of each getting its own media column. Returns (group_or_None, the
+    (agency, slug) pairs of every member ref so the caller can still mark
+    them "placed" even if the group itself ends up invalid).
+    """
+    member_refs = group_cfg.get("stories") or []
+    placed_refs: list[tuple[str, str]] = []
+    members = []
+
+    for ref in member_refs:
+        agency, slug = ref.get("agency"), ref.get("slug")
+        if not agency or not slug:
+            warnings.append(f"Story group has a member entry missing agency/slug: {ref}")
+            continue
+        placed_refs.append((agency, slug))
+        story = load_story(agency, slug, warnings, headings_found)
+        if story:
+            members.append(story)
+
+    if len(members) < 2:
+        warnings.append(
+            f"Story group resolved to fewer than 2 valid member stories "
+            f"({[m['slug'] for m in members]}), skipping group"
+        )
+        return None, placed_refs
+
+    for story_index, member in enumerate(members):
+        finalize_layout_and_quality(member, story_index, warnings)
+
+    media_position = group_cfg.get("media_position", "right")
+    if media_position not in VALID_MEDIA_POSITIONS:
+        warnings.append(
+            f"Story group has invalid media_position '{media_position}' "
+            f"(expected {VALID_MEDIA_POSITIONS}), defaulting to 'right'"
+        )
+        media_position = "right"
+
+    media_from = group_cfg.get("media_from")
+    shared_images = None
+    if media_from:
+        match = next((m for m in members if m["slug"] == media_from), None)
+        if match:
+            shared_images = [img for img in match["images"] if img["show"]]
+        else:
+            warnings.append(
+                f"Story group media_from '{media_from}' does not match any member slug "
+                f"{[m['slug'] for m in members]}, falling back to the first member with a shown image"
+            )
+    if not shared_images:
+        for m in members:
+            shown = [img for img in m["images"] if img["show"]]
+            if shown:
+                shared_images = shown
+                break
+    if shared_images is None:
+        warnings.append(
+            f"Story group has no shown images in any member story to use as shared media: "
+            f"{[m['slug'] for m in members]}"
+        )
+        shared_images = []
+
+    group = {
+        "type": "group",
+        "media_position": media_position,
+        "images": shared_images,
+        "stories": members,
+    }
+    return group, placed_refs
+
+
 def discover_all_story_slugs() -> set[tuple[str, str]]:
     found = set()
     if not ASSETS.is_dir():
@@ -353,6 +428,13 @@ def build() -> tuple[list[str], list[str]]:
     for theme in theme_configs:
         stories_out = []
         for ref in theme.get("stories", []):
+            if "group" in ref:
+                group, placed_refs = load_story_group(ref["group"], warnings, headings_found)
+                placed.update(placed_refs)
+                if group:
+                    stories_out.append(group)
+                continue
+
             agency, slug = ref.get("agency"), ref.get("slug")
             if not agency or not slug:
                 warnings.append(f"Theme '{theme.get('name')}' has a story entry missing agency/slug: {ref}")
@@ -362,8 +444,12 @@ def build() -> tuple[list[str], list[str]]:
             if story:
                 stories_out.append(story)
 
-        for story_index, story in enumerate(stories_out):
-            finalize_layout_and_quality(story, story_index, warnings)
+        story_index = 0
+        for item in stories_out:
+            if item.get("type") == "group":
+                continue  # group members are already finalized inside load_story_group
+            finalize_layout_and_quality(item, story_index, warnings)
+            story_index += 1
 
         themes_out.append({
             "name": theme.get("name", ""),

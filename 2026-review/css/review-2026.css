@@ -768,6 +768,91 @@ html {
   }
 }
 
+/* --- shared-media story groups: 2+ member stories stacked in one text
+   column beside a single shared media image (e.g. a full-state map).
+   .story-group keeps the .story class (padding-block/border-bottom/
+   last-of-type omission all come free from the shared rule), and reuses
+   the exact same two-column grid as split/split-reverse. --- */
+.story-group {
+  display: grid;
+  grid-template-columns: minmax(340px, 5fr) minmax(0, 7fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.story-group--media-left {
+  grid-template-columns: minmax(0, 7fr) minmax(340px, 5fr);
+}
+
+.story-group--media-left .story-group__stories {
+  order: 2;
+}
+
+.story-group__stories,
+.story-group__media {
+  min-width: 0;
+}
+
+.story-group__media {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .story-group__media {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.story-group__media .media-frame img {
+  width: 100%;
+  height: auto;
+  max-width: min(100%, var(--natural-width, 10000px));
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .story-group {
+    grid-template-columns: 1fr;
+  }
+  .story-group--media-left .story-group__stories {
+    order: 0;
+  }
+}
+
+/* Member stories: every member gets the exact same padding-block/border-bottom
+   divider used between standalone stories, so the gap on either side of the
+   divider between two members is identical to the gap between two standalone
+   stories. The group wrapper's own padding-block already supplies the correct
+   outer gap above the group and below it, so the first/last visible member's
+   redundant edge padding (which would otherwise double up with the group's
+   own padding) is zeroed back out below. */
+.story--grouped {
+  padding-block: var(--space-story-y);
+  margin-block: 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.story-group__stories > .story--grouped:first-child,
+.story--grouped.story--grouped--first-visible {
+  padding-top: 0;
+}
+
+.story-group__stories > .story--grouped:last-child,
+.story--grouped.story--grouped--hide-divider {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+/* They share the adjacent media column, so a member that would otherwise
+   render as a plain text-only feature doesn't also get its own left
+   accent border — that's reserved for standalone text-only stories. */
+.story-group .story--text-only {
+  border-left: none;
+  padding-left: 0;
+}
+
 /* --- manual `layout: stacked`: text above, full-width uncropped image
    below (for an ultra-wide dashboard screenshot where side-by-side split
    feels too tight) --- */

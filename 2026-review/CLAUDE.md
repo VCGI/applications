@@ -56,12 +56,32 @@ A static, modern web-magazine publication showcasing 2026 GIS accomplishments ac
   - `filter_bar`: boolean (toggleable theme/keyword filter bar; replaces `agency_filter`)
   - `gallery_tint`: boolean (enables the theme-tinted desaturated gallery hover effect, below)
   - `show_partner_placeholders`: boolean (shows a muted "Partners: [Add partner organizations]" placeholder on stories with no `partners` listed, so empty slots are visible during editing; set `false` before production if a story should simply show nothing)
-- `themes`: ordered list of sections, each with `name`, `slug` (used as anchor ID), `description`, optional `accent` (CMO-compliant hex), and `stories` (list of `{ agency, slug }`). Optional per-theme flags:
+- `themes`: ordered list of sections, each with `name`, `slug` (used as anchor ID), `description`, optional `accent` (CMO-compliant hex), and `stories` (list of `{ agency, slug }` entries and/or `group:` entries, see below). Optional per-theme flags:
   - `show_in_nav` (default `true`): include this theme in the sticky top-nav links.
   - `show_in_filter` (default `true`): include this theme as a chip in the filter panel.
   - `always_show` (default `false`): render this theme's chapter-break section in the live view even with 0 stories, using its `description` as placeholder copy. Used for the **Introduction** theme, which is intentionally story-less and never appears in the nav or filter (`show_in_nav: false`, `show_in_filter: false`). A theme that is `always_show` with no explicit `accent` (currently only Introduction) renders as a **plain** chapter break — neutral tint background, dark text, no vector pattern — rather than falling into the generic accent cycle; this is deliberate for now pending its own dedicated styling later.
   - **Empty themes:** any theme with 0 stories and `always_show: false` (e.g. **Transportation**, kept ready in `report.yaml` for incoming AOT stories) is hidden entirely from the live view, top-nav, and filter chips. `scripts/build_content.py` logs a build warning for it, and it renders in Draft Mode (`?draft=1`) only, as an empty-state placeholder, so it can be previewed before any stories are placed in it.
   - Current theme order: Introduction → Foundational Data → Natural Resources & Water → Housing & Land Use → Emergency Management & Resilience → Public Health → Civic & Community Services → Transportation.
+- **Shared-media story groups:** a `stories:` entry can be a `group:` object instead of a plain `{ agency, slug }` ref, letting two or more related stories stack vertically in one text column beside a single shared media image (e.g. a full-state map) — useful when stories are closely related but shouldn't be merged into one `story.md`:
+
+  ```yaml
+  stories:
+    - group:
+        stories:
+          - agency: VCGI
+            slug: updated-parcel-geometry
+          - agency: VCGI
+            slug: property-transfers-updated
+        media_position: right   # optional: "right" (default) or "left"
+        media_from: updated-parcel-geometry  # optional; defaults to the first member with a shown image
+  ```
+
+  - `group.stories` is a list of `{ agency, slug }` refs (same shape as a top-level story ref) — 2 or more required; `scripts/build_content.py` drops the whole group (with a warning) if fewer than 2 resolve successfully, but still marks every listed slug as "placed" so Draft Mode's unplaced-stories drawer never flags them.
+  - `media_position` controls which side the shared image renders on; invalid values fall back to `right` with a warning.
+  - `media_from` names one member's bare `slug` (no `agency` needed — matched within the group) whose first `show: true` image becomes the shared media; if omitted, or if it doesn't match any member, the first member with a shown image is used instead.
+  - Each member keeps its own full metadata (title, body, partners, indicators, buttons, iframe) and its own resolved `layout` (computed and preserved for reference, but not used to build a media column — the group's shared image is the only media column). Member indicators always render as the compact **inline** stat strip (see Animated Numeric Indicators below), never the standalone centered variant, since there's no per-member media column to center them in.
+  - `data/report.json` compiles a group as `{ "type": "group", "media_position", "images": [...shared image(s)...], "stories": [...full member story objects...] }`.
+  - Rendering/filtering: see "Shared-Media Story Groups" under Adaptive Media & Interactive Components below.
 
 ### `story.md` Frontmatter
 - Required: `title`, `images` (list of `{ file, show, caption, alt, credit? }`).
@@ -169,6 +189,15 @@ Stories may list `partners` (see Content Schema above). When present, the partne
 
 ### Split & Single-Image Story Containment
 `split`/`split-reverse` stories (0–1 images) always stay fully inside the centered editorial container (`max-width: 1200px`) — they never bleed wide, even with a large source screenshot. The grid is `grid-template-columns: minmax(340px, 5fr) minmax(0, 7fr)` (text column first, or reversed for `split-reverse`) with `gap: 2.5rem` and `align-items: start`, collapsing to one column below `900px`. Both columns get `min-width: 0` so an oversized image can't expand the grid track or crush the text column; images inside the frame are capped at `max-width: 100%; width: 100%; height: auto` and never upscaled beyond their natural size (see Image Dimensions & Quality Checks). Full-width/wide multi-column presentation is reserved for the justified gallery (2+ images) only.
+
+### Shared-Media Story Groups (`group:` in `report.yaml`)
+
+A `group:` storyboard entry (schema above) renders as a `.story-group` wrapper that keeps the `.story` base class (so it gets the same `padding-block: var(--space-story-y)`, `border-bottom`, and `:last-of-type` omission as every other story) and layers on the identical two-column grid used by `split`/`split-reverse` (`minmax(340px, 5fr) minmax(0, 7fr)`, `gap: 2.5rem`, `align-items: start`), flipped via `.story-group--media-left` when `media_position: left`, collapsing to one column below `900px`.
+
+- **Text column (`.story-group__stories`):** each member renders as `<article class="story story--grouped story--{layout}">`, stacked vertically, each given the exact same `padding-block: var(--space-story-y); margin-block: 0; border-bottom: 1px solid #e5e5e5` used between standalone stories — so the gap on either side of the divider between two members is pixel-identical to the gap between two standalone stories. Because the group wrapper itself already supplies that same outer `padding-block`, the first visible member's `padding-top` and the last visible member's `padding-bottom`/`border-bottom` are zeroed back out (`.story-group__stories > .story--grouped:first-child` / `:last-child`, or the dynamic `.story--grouped--first-visible` / `.story--grouped--hide-divider` classes toggled by `applyFilters()` — see below) so the group's own edge padding isn't doubled. A member rendered as `text-only` has its left accent border suppressed (`.story-group .story--text-only`) since that treatment is reserved for standalone stories.
+- **Media column (`.story-group__media`):** renders the group's shared image(s) at full natural aspect ratio via the same `buildMediaFrame(..., 'split')` used by split stories (zero cropping, no upscale beyond natural size, wired into the lightbox), and is `position: sticky; top: 5.5rem;` on desktop (≥900px).
+- **Filtering (`js/app.js`):** `applyFilters()` evaluates keyword/theme/partner filters against each `.story--grouped` member individually via the shared `storyMatchesFilters()` helper; the group is hidden only if zero members match. It moves `.story--grouped--hide-divider` onto whichever visible member ends up last (so a hidden trailing member never leaves a dangling divider) and `.story--grouped--first-visible` onto whichever visible member ends up first (so a hidden leading member doesn't leave a doubled-up top gap). The "Showing X stories." count reflects each visible member individually, not the group as a unit.
+- **Indicators:** grouped members always use `buildIndicatorBlock(indicators, 'inline')` — never `'standalone'` — since a group has no per-member media column to center a standalone indicator in.
 
 ---
 
