@@ -7,6 +7,11 @@ partners:
 indicators:
 - value: 27580
   label: "transfers geocoded"
+- value: 99.2
+  label: "% succesfully geocoded"
+buttons:
+- label: Vermont Property Transfers
+  url: https://geodata.vermont.gov/datasets/91afc67976d54f9c86437c4fe8744e03/about
 ---
 
 # Property Transfers Kept Current

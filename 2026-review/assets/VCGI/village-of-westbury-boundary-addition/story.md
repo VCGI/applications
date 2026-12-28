@@ -1,17 +1,22 @@
 ---
-title: 'Boundaries: New Village Added to Administrative Boundaries Dataset'
+title: 'New Village Added to Administrative Boundaries Dataset'
 images:
-- file: images/VCGI-08-Village-of-Westbury-Boundary-Addition-img-01.png
+- file: images/westbury-parcel-viewer.png
   show: true
   caption: ''
   alt: ''
-- file: images/VCGI-08-Village-of-Westbury-Boundary-Addition-img-02.png
+- file: images/westbury-survey.png
   show: true
   caption: ''
   alt: ''
+indicators:
+- value: 180.7
+  label: acres in Westbury Village
+- value: 250
+  label: "~# of homes in village"
 ---
 
-# Boundaries: New Village Added to Administrative Boundaries Dataset
+# New Village Added to Administrative Boundaries Dataset
 
 VCGI added the Village of Westbury (Colchester) to our administrative boundary dataset in 2026. Westbury was established in September 2023 in accordance with [24 V.S.A. § 1301](https://legislature.vermont.gov/statutes/section/24/039/01301). A village [has not been created in Vermont](https://sos.vermont.gov/vsara/learn/municipalities/incorporated-villages) since the Village of Jericho, which was incorporated under Act 12 of Special Session 1933.
 

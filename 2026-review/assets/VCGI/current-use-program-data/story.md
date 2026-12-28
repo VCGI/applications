@@ -4,6 +4,11 @@ partners:
   - VCGI
   - Tax Department
   - VT Municipalities
+indicators:
+- value: 19821
+  label: "enrolled properties"
+- value: 2.59
+  label: "million enrolled acres"
 images:
 - file: images\Parcel-Viewer-4-1-Overview-3.png
   show: true

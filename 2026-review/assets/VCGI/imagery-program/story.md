@@ -1,5 +1,12 @@
 ---
 title: Imagery Program
+indicators:
+- value: 100
+  label: "% of Vermont collected"
+- value: 3
+  label: "~ days without clouds, snow, or leaves"
+- value: 2.5
+  label: "terabytes of data"
 images:
 - file: images/VCGI-09-Imagery-Program-img-01.png
   show: true
