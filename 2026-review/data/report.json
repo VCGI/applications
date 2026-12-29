@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T21:04:27+00:00",
+  "generated_at": "2026-12-29T21:32:06+00:00",
   "hero": {
     "title": "Vermont GIS Year in Review 2026",
     "subtitle": "Celebrating a year of geospatial work across Vermont state agencies and partners",
@@ -866,7 +866,7 @@
         {
           "agency": "ANR",
           "slug": "anr-lands-management-planning-toolkit",
-          "title": "ANR Lands Management Planning Toolkit",
+          "title": "Lands Management Planning Toolkit Published",
           "body_markdown": "Every long-range management plan the state writes for one of its forests, parks, or wildlife areas depends on up-to-date maps of land boundaries and conservation priorities. This year, the Agency of Natural Resources' Lands Division published a new planning toolkit that gives every team standardized map templates, data layers, and training. The toolkit also ties into the state's protected lands database and Act 59 land conservation reporting, and is now in active use by planners developing management plans across Vermont's public lands.",
           "layout": "split",
           "buttons": [
@@ -1538,53 +1538,66 @@
           "unused_images": []
         },
         {
-          "agency": "AHS",
-          "slug": "groundwater-chemistry-data-quality",
-          "title": "Groundwater Chemistry Data Quality",
-          "body_markdown": "The Health Department improved its internal groundwater chemistry tools, making it easier for analysts to catch and correct errors and keep Vermont's long-term water quality records accurate.",
-          "layout": "text-only",
-          "buttons": [],
-          "iframe": null,
-          "partners": [],
-          "indicators": [],
-          "missing_url_placeholder": false,
-          "images": [],
-          "unused_images": []
-        },
-        {
-          "agency": "AHS",
-          "slug": "accessible-data-across-state-government",
-          "title": "Accessible Data Across State Government",
-          "body_markdown": "Ensuring public data products are accessible to all Vermonters remained a core priority this year. State agencies, including the Department of Health, the Agency of Transportation, and the Department of Disabilities, Aging, and Independent Living, partnered to audit maps and dashboards for accessibility compliance and establish shared best practices for inclusive color and visual design.",
-          "layout": "text-only",
-          "buttons": [],
-          "iframe": null,
-          "partners": [],
-          "indicators": [],
-          "missing_url_placeholder": false,
-          "images": [],
-          "unused_images": []
-        },
-        {
-          "agency": "AHS",
-          "slug": "childcare-provider-data",
-          "title": "Childcare Provider Data",
-          "body_markdown": "The Department for Children and Families moved Vermont's childcare provider data to the state's open data portal, improving public access to current childcare information and furthering the state's initiative of centralizing spatial data in a sustainable and resilient manner.",
-          "layout": "text-only",
-          "buttons": [],
-          "iframe": null,
-          "partners": [],
-          "indicators": [],
-          "missing_url_placeholder": false,
-          "images": [],
-          "unused_images": []
+          "type": "cards",
+          "style": "theme",
+          "stories": [
+            {
+              "agency": "AHS",
+              "slug": "groundwater-chemistry-data-quality",
+              "title": "Groundwater Chemistry Data Quality",
+              "body_markdown": "The Health Department improved its internal groundwater chemistry tools, making it easier for analysts to catch and correct errors and keep Vermont's long-term water quality records accurate.",
+              "layout": "text-only",
+              "buttons": [],
+              "iframe": null,
+              "partners": [
+                "Agency of Human Services"
+              ],
+              "indicators": [],
+              "missing_url_placeholder": false,
+              "images": [],
+              "unused_images": []
+            },
+            {
+              "agency": "AHS",
+              "slug": "accessible-data-across-state-government",
+              "title": "Accessible Data Across State Government",
+              "body_markdown": "Ensuring public data products are accessible to all Vermonters remained a core priority this year. Several state agencies and departments partnered to audit maps and dashboards for accessibility compliance and establish shared best practices for inclusive color and visual design.",
+              "layout": "text-only",
+              "buttons": [],
+              "iframe": null,
+              "partners": [
+                "Agency of Human Services",
+                "Agency of Transportation"
+              ],
+              "indicators": [],
+              "missing_url_placeholder": false,
+              "images": [],
+              "unused_images": []
+            },
+            {
+              "agency": "AHS",
+              "slug": "childcare-provider-data",
+              "title": "Childcare Provider Data",
+              "body_markdown": "The Department for Children and Families moved Vermont's childcare provider data to the state's open data portal, improving public access to current childcare information and furthering the state's initiative of centralizing spatial data in a sustainable and resilient manner.",
+              "layout": "text-only",
+              "buttons": [],
+              "iframe": null,
+              "partners": [
+                "Agency of Human Services"
+              ],
+              "indicators": [],
+              "missing_url_placeholder": false,
+              "images": [],
+              "unused_images": []
+            }
+          ]
         },
         {
           "agency": "AHS",
           "slug": "gis-and-cartographic-support-for-public-health-programs",
           "title": "GIS and Cartographic Support for Public Health Programs",
           "body_markdown": "The Department of Health produced or updated 24 static maps this year for public health programs, from drive-time and population coverage maps prepared for the Division of Substance Use's legislative review to the Department's annual mosquito-borne virus and rabies surveillance maps.",
-          "layout": "split-reverse",
+          "layout": "split",
           "buttons": [],
           "iframe": null,
           "partners": [],
@@ -1624,7 +1637,7 @@
           "slug": "vt-service-members-veterans-families-wellness-map",
           "title": "Vermont Service Members, Veterans, and Families Wellness Map",
           "body_markdown": "Created through a partnership between Mission Connect Vermont (a Governor's Challenge Initiative), the Department of Mental Health, and the Agency of Digital Services, the [new interactive Wellness Map](https://mcv-interactivewellnessmap-vcgi-hub.hub.arcgis.com/) helps Vermont service members, veterans, and their families confidentially locate mental health care and clinical support. Users can filter providers by insurance, specialization, and in-person vs. telehealth availability. To ensure long-term accuracy, the platform also includes self-service functionality allowing providers to submit new listings and securely update their own information.",
-          "layout": "split-reverse",
+          "layout": "split",
           "buttons": [],
           "iframe": null,
           "partners": [],

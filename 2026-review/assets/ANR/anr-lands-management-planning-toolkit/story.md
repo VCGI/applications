@@ -1,5 +1,5 @@
 ---
-title: ANR Lands Management Planning Toolkit
+title: Lands Management Planning Toolkit Published
 partners:
   - Agency of Natural Resources
 images:
@@ -13,6 +13,6 @@ buttons:
   style: primary
 ---
 
-# ANR Lands Management Planning Toolkit
+# Lands Management Planning Toolkit Published
 
 Every long-range management plan the state writes for one of its forests, parks, or wildlife areas depends on up-to-date maps of land boundaries and conservation priorities. This year, the Agency of Natural Resources' Lands Division published a new planning toolkit that gives every team standardized map templates, data layers, and training. The toolkit also ties into the state's protected lands database and Act 59 land conservation reporting, and is now in active use by planners developing management plans across Vermont's public lands.

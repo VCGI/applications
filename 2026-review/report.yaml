@@ -121,12 +121,15 @@ themes:
         slug: age-strong-vt-social-connection-map
       - agency: AHS
         slug: cyanobacteria-tracking-modernization
-      - agency: AHS
-        slug: groundwater-chemistry-data-quality
-      - agency: AHS
-        slug: accessible-data-across-state-government
-      - agency: AHS
-        slug: childcare-provider-data
+      - cards:
+          style: theme
+          stories:
+            - agency: AHS
+              slug: groundwater-chemistry-data-quality
+            - agency: AHS
+              slug: accessible-data-across-state-government
+            - agency: AHS
+              slug: childcare-provider-data
       - agency: AHS
         slug: gis-and-cartographic-support-for-public-health-programs
       - agency: AHS

@@ -474,6 +474,12 @@ def build() -> tuple[list[str], list[str]]:
         stories_out = []
         for ref in theme.get("stories", []):
             if "group" in ref:
+                if not isinstance(ref["group"], dict):
+                    warnings.append(
+                        f"Theme '{theme.get('name')}' has a 'group:' entry that isn't a mapping "
+                        f"(check indentation under 'group:' in report.yaml), skipping: {ref}"
+                    )
+                    continue
                 group, placed_refs = load_story_group(ref["group"], warnings, headings_found)
                 placed.update(placed_refs)
                 if group:
@@ -481,6 +487,12 @@ def build() -> tuple[list[str], list[str]]:
                 continue
 
             if "cards" in ref:
+                if not isinstance(ref["cards"], dict):
+                    warnings.append(
+                        f"Theme '{theme.get('name')}' has a 'cards:' entry that isn't a mapping "
+                        f"(check indentation under 'cards:' in report.yaml), skipping: {ref}"
+                    )
+                    continue
                 cards, placed_refs = load_story_cards(ref["cards"], warnings, headings_found)
                 placed.update(placed_refs)
                 if cards:

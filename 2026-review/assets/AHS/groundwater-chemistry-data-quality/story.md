@@ -1,5 +1,7 @@
 ---
 title: Groundwater Chemistry Data Quality
+partners:
+- Agency of Human Services
 images: []
 ---
 
