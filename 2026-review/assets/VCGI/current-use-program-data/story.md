@@ -3,7 +3,7 @@ title: Current Use Program Data Now Available
 partners:
   - VCGI
   - Tax Department
-  - VT Municipalities
+  - Municipalities
 indicators:
 - value: 19821
   label: "enrolled properties"

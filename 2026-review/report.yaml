@@ -142,7 +142,7 @@ themes:
         slug: school-redistricting-tools
       - agency: VCGI
         slug: after-school-summer-meals-eligibility-mapper
-      - agency: AHS
+      - agency: VCGI
         slug: tax-and-addressing-support
 
   - name: Transportation

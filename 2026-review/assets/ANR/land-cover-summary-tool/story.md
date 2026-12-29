@@ -2,8 +2,17 @@
 title: Vermont Land Cover Summary Tool
 partners:
   - Agency of Natural Resources
+indicators:
+- value: 16
+  label: primary land use types
+- value: 30
+  label: meter pixel size
 images:
 - file: images/ANR-04-Land-Cover-Summary-Tool-img-01.jpg
+  show: true
+  caption: ''
+  alt: ''
+- file: images/nlcd-inset.png
   show: true
   caption: ''
   alt: ''
@@ -12,7 +21,7 @@ images:
   caption: ''
   alt: ''
 buttons:
-- label: View Application
+- label: Land Cover Summary Tool
   url: https://map.vermont.gov/vermont-landcover-summary
   style: primary
 ---

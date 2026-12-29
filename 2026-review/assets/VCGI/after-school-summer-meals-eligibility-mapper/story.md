@@ -1,6 +1,16 @@
 ---
 title: Keeping After School and Summer Meals Eligibility Up to Date
-images: []
+partners:
+- VCGI
+- Agency of Education
+buttons:
+- label: After School and Summer Meals Eligibility Map
+  url: https://vcgi.maps.arcgis.com/apps/instant/lookup/index.html?appid=b96a0deefb1e4b1a8737d213d4ed2885
+images:
+- file: images\after-school-summer-meals-2.png
+  show: true
+  caption: 'This is a caption'
+  alt: ''
 ---
 
 # Keeping After School and Summer Meals Eligibility Up to Date

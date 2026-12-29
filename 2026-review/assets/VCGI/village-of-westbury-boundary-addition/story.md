@@ -1,5 +1,8 @@
 ---
 title: 'New Village Added to Administrative Boundaries Dataset'
+partners:
+- VCGI
+- Secretary of State | State Archives
 images:
 - file: images/westbury-parcel-viewer.png
   show: true

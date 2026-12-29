@@ -3,7 +3,7 @@ title: Updated Parcel Geometry
 partners:
 - VCGI
 - Tax Department
-- VT Municipalities
+- Municipalities
 indicators:
 - value: 136
   label: "towns updated"

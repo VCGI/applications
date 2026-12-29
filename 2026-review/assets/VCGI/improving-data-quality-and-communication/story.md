@@ -3,7 +3,7 @@ title: Improving Data Quality and Communication
 partners:
   - VCGI
   - Tax Department
-  - VT Municipalities
+  - Municipalities
 indicators:
 - value: 212
   label: "towns evaluated"

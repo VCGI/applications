@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T20:59:06+00:00",
+  "generated_at": "2026-12-29T17:11:36+00:00",
   "hero": {
     "title": "Vermont GIS Year in Review 2026",
     "subtitle": "Celebrating a year of geospatial work across Vermont state agencies and partners",
@@ -66,7 +66,7 @@
               "partners": [
                 "VCGI",
                 "Tax Department",
-                "VT Municipalities"
+                "Municipalities"
               ],
               "indicators": [
                 {
@@ -126,7 +126,7 @@
               "partners": [
                 "VCGI",
                 "Tax Department",
-                "VT Municipalities"
+                "Municipalities"
               ],
               "indicators": [
                 {
@@ -171,7 +171,7 @@
           "partners": [
             "VCGI",
             "Tax Department",
-            "VT Municipalities"
+            "Municipalities"
           ],
           "indicators": [
             {
@@ -248,7 +248,7 @@
           "partners": [
             "VCGI",
             "Tax Department",
-            "VT Municipalities"
+            "Municipalities"
           ],
           "indicators": [
             {
@@ -300,7 +300,10 @@
             }
           ],
           "iframe": null,
-          "partners": [],
+          "partners": [
+            "VCGI",
+            "Secretary of State | State Archives"
+          ],
           "indicators": [
             {
               "value": 180.7,
@@ -373,8 +376,8 @@
           "iframe": null,
           "partners": [
             "VCGI",
-            "Vermont Licensed Land Surveyors",
-            "VT Municipalities"
+            "Licensed Land Surveyors",
+            "Municipalities"
           ],
           "indicators": [
             {
@@ -416,11 +419,13 @@
           "agency": "VCGI",
           "slug": "imagery-program",
           "title": "Imagery Program",
-          "body_markdown": "The Sanborn Map Company successfully acquired statewide 15cm 4-band imagery during the spring 2026 acquisition season (April/May). The imagery was collected during leaf-off and partial leaf-out conditions and includes 32,584 image tiles (~2.5 terabytes). The 2026 acquisition aligns with [Vermont's 2025-2030 Imagery Acquisition Plan](https://files.vcgi.vermont.gov/other/plans/VT_Imagery_Acquisition_Plan_2025_2030.pdf), which targets the collection of statewide imagery annually. The Program follows a biennial cycle that alternates between two key collection entities to serve different seasonal needs. In even-numbered years (e.g., 2026, 2028), the State of Vermont leads the acquisition of \"leaf-off\" imagery during the spring. In odd-numbered years (e.g., 2025, 2027), the USDA's National Agriculture Imagery Program (NAIP) leads the collection of \"leaf-on\" imagery during the summer growing season.",
+          "body_markdown": "VCGI oversaw successful acquisition of statewide 15cm 4-band imagery in Spring 2026. Prioritizing full state coverage per [Vermont's 2025-2030 Imagery Acquisition Plan](https://files.vcgi.vermont.gov/other/plans/VT_Imagery_Acquisition_Plan_2025_2030.pdf), the imagery was collected during leaf-off and partial leaf-out conditions when collected in April and May. [The Program](https://vcgi.vermont.gov/data-and-programs/imagery-program) follows a biennial cycle that alternates between two collection types to serve different needs. In even-numbered years (e.g., 2026, 2028), the State of Vermont leads the acquisition of \"leaf-off\" imagery during the spring. In odd-numbered years (e.g., 2025, 2027), the USDA's National Agriculture Imagery Program (NAIP) leads the collection of \"leaf-on\" imagery during the summer growing season.",
           "layout": "gallery",
           "buttons": [],
           "iframe": null,
-          "partners": [],
+          "partners": [
+            "VCGI"
+          ],
           "indicators": [
             {
               "value": 100,
@@ -687,20 +692,31 @@
           "agency": "ANR",
           "slug": "wetlands-inventory-update",
           "title": "Vermont Significant Wetlands Inventory Update",
-          "body_markdown": "Vermont's official map of significant wetlands protects sensitive habitat and shapes development decisions, but parts of it reflected decades-old aerial imagery. This year, the VCGI GIS Team updated the inventory across nine watersheds in Vermont's border regions and interior valleys, including the Hudson-Hoosic and Mettawee valleys near New York, the Lamoille River valley, the St. Francois River area in the Northeast Kingdom, and the Missisquoi Bay region near the Canadian border. A university-based mapping contractor remapped these areas to the latest national wetland standard, replacing older data on the agency's two main map platforms while keeping the previous mapping available for reference. The refreshed map, which also adds other wetland types beyond the federal standard, has gone through public review and the pending changes are now final as of 9/3/2026.",
+          "body_markdown": "Vermont's official map of significant wetlands protects sensitive habitat and shapes development decisions, but parts of it reflected decades-old aerial imagery. This year, the VCGI GIS Team updated the inventory across nine watersheds in Vermont's border regions and interior valleys, including the Hudson-Hoosic and Mettawee valleys near New York, the Lamoille River valley, the St. Francois River area in the Northeast Kingdom, and the Missisquoi Bay region near the Canadian border. A university-based mapping contractor remapped these areas to the latest national wetland standard, replacing older data on the agency's two main map platforms while keeping the previous mapping available for reference. The refreshed map, which also adds other wetland types beyond the federal standard, has gone through public review and the pending changes are now final as of September 3, 2026.",
           "layout": "split",
           "buttons": [
             {
-              "label": "Read News Coverage",
-              "url": "https://www.wcax.com/2022/09/30/vt-dec-hold-public-hearings-updating-state-wetland-maps/",
+              "label": "Significant Wetlands Inventory",
+              "url": "https://geodata.vermont.gov/datasets/070b9b2231294d4090d95e10e6a96e58/explore?location=43.871702%2C-72.459572%2C8",
               "style": "primary"
             }
           ],
           "iframe": null,
           "partners": [
+            "VCGI",
             "Agency of Natural Resources"
           ],
-          "indicators": [],
+          "indicators": [
+            {
+              "value": 252297,
+              "label": "wetland features in the VSWI",
+              "prefix": "",
+              "suffix": "",
+              "format": true,
+              "decimals": 0,
+              "note": ""
+            }
+          ],
           "missing_url_placeholder": false,
           "images": [
             {
@@ -725,7 +741,7 @@
           "layout": "gallery",
           "buttons": [
             {
-              "label": "View Application",
+              "label": "Land Cover Summary Tool",
               "url": "https://map.vermont.gov/vermont-landcover-summary",
               "style": "primary"
             }
@@ -734,7 +750,26 @@
           "partners": [
             "Agency of Natural Resources"
           ],
-          "indicators": [],
+          "indicators": [
+            {
+              "value": 16,
+              "label": "primary land use types",
+              "prefix": "",
+              "suffix": "",
+              "format": true,
+              "decimals": 0,
+              "note": ""
+            },
+            {
+              "value": 30,
+              "label": "meter pixel size",
+              "prefix": "",
+              "suffix": "",
+              "format": true,
+              "decimals": 0,
+              "note": ""
+            }
+          ],
           "missing_url_placeholder": false,
           "images": [
             {
@@ -746,6 +781,17 @@
               "width": 1392,
               "height": 821,
               "aspect_ratio": 1.6955,
+              "low_res": false
+            },
+            {
+              "file": "./assets/ANR/land-cover-summary-tool/images/nlcd-inset.png",
+              "show": true,
+              "caption": "",
+              "alt": "",
+              "credit": "",
+              "width": 1464,
+              "height": 972,
+              "aspect_ratio": 1.5062,
               "low_res": false
             },
             {
@@ -1570,59 +1616,196 @@
         {
           "agency": "VCGI",
           "slug": "voting-and-municipal-info-lookup",
-          "title": "Elections: New Tool for Voting and Municipal Information",
-          "body_markdown": "VCGI developed the [Town Clerk and Voting Info Lookup](https://map.vermont.gov/voting-info-lookup/) tool with the Secretary of State's Election Division in advance of the 2026 general election. The app allows users to enter their address for details on their polling location, ballot drop box location, and municipal clerk contact information and hours. Leading up to the election, pdf voter guides developed by the Elections Office were also included; these guides contained only candidates on each voter's ballot according to the House and Senate districts where they live.\n\nThe app will be updated quarterly with any municipal office changes. Voting information will be updated 30 days before Town Meeting Day, primary elections, and general elections.",
-          "layout": "text-only",
-          "buttons": [],
+          "title": "New Tool for Voting and Municipal Information",
+          "body_markdown": "VCGI developed the [Town Clerk and Voting Info Lookup](https://map.vermont.gov/voting-info-lookup/) tool with the Secretary of State's Election Division in advance of the 2026 general election. The app allows users to enter their address for details on their polling location, ballot drop box location, and municipal clerk contact information and hours. The app will be updated quarterly with any municipal office changes. Voting information will be updated 30 days before Town Meeting Day, primary elections, and general elections.",
+          "layout": "split",
+          "buttons": [
+            {
+              "label": "Vermont Town Clerk & Voting Info Lookup",
+              "url": "https://map.vermont.gov/voting-info-lookup/",
+              "style": "primary"
+            }
+          ],
           "iframe": null,
-          "partners": [],
-          "indicators": [],
+          "partners": [
+            "VCGI",
+            "Secretary of State | Elections Division"
+          ],
+          "indicators": [
+            {
+              "value": 271,
+              "label": "polling places mapped",
+              "prefix": "",
+              "suffix": "",
+              "format": true,
+              "decimals": 0,
+              "note": ""
+            },
+            {
+              "value": 6,
+              "label": "towns with local wards",
+              "prefix": "",
+              "suffix": "",
+              "format": true,
+              "decimals": 0,
+              "note": ""
+            }
+          ],
           "missing_url_placeholder": false,
-          "images": [],
-          "unused_images": []
+          "images": [
+            {
+              "file": "./assets/VCGI/voting-and-municipal-info-lookup/images/voting-info-lookup-animation-looped-opt.gif",
+              "show": true,
+              "caption": "This is a caption",
+              "alt": "",
+              "credit": "",
+              "width": null,
+              "height": null,
+              "aspect_ratio": null,
+              "low_res": false
+            }
+          ],
+          "unused_images": [
+            {
+              "file": "./assets/VCGI/voting-and-municipal-info-lookup/images/voting-info-lookup-animation-opt.gif",
+              "reason": "unlisted"
+            }
+          ]
         },
         {
           "agency": "VCGI",
           "slug": "school-redistricting-tools",
           "title": "Schools: Tools to Support Legislation Still Available",
-          "body_markdown": "Act 170 of 2026 made adjustments to Act 73 of 2025, which established a process for reimagining public education and funding, with a focus on district-led mergers and participation in cooperative educational service areas (CESAs). Districts organized merger committees in Sept-Oct 2026 to evaluate governance options and submit recommendations to the Agency of Education for review in Q4 2027. VCGI maintained tools developed in 2025 for the School Redistricting Task Force to support districts and committees in their decision making. These include the [District Builder](https://map.vermont.gov/education/district-builder/), the [School Explorer](https://map.vermont.gov/education/school-explorer/), and the [School Drive Time Explorer](https://map.vermont.gov/education/drive-time/).",
-          "layout": "text-only",
-          "buttons": [],
+          "body_markdown": "[Act 170 of 2026](https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT170/ACT170%20Act%20Summary.pdf) made adjustments to [Act 73 of 2025](https://legislature.vermont.gov/bill/status/2026/H.454), which established a process for reimagining public education and funding, with a focus on district-led mergers and participation in cooperative educational service areas (CESAs). Districts organized merger committees in Sept-Oct 2026 to evaluate governance options and submit recommendations to the Agency of Education for review in Q4 2027. VCGI maintained tools developed in 2025 for the School Redistricting Task Force to support districts and committees in their decision making. These include the [District Builder](https://map.vermont.gov/education/district-builder/), the [School Explorer](https://map.vermont.gov/education/school-explorer/), and the [School Drive Time Explorer](https://map.vermont.gov/education/drive-time/).",
+          "layout": "split-reverse",
+          "buttons": [
+            {
+              "label": "Schools Mapping & Data Resources",
+              "url": "https://map.vermont.gov/education/",
+              "style": "primary"
+            }
+          ],
           "iframe": null,
-          "partners": [],
-          "indicators": [],
+          "partners": [
+            "VCGI",
+            "Agency of Education",
+            "Joint Fiscal Office"
+          ],
+          "indicators": [
+            {
+              "value": 4,
+              "label": "Map applications available",
+              "prefix": "",
+              "suffix": "",
+              "format": true,
+              "decimals": 0,
+              "note": ""
+            }
+          ],
           "missing_url_placeholder": false,
-          "images": [],
-          "unused_images": []
+          "images": [
+            {
+              "file": "./assets/VCGI/school-redistricting-tools/images/school-drive-time.png",
+              "show": true,
+              "caption": "This is a caption",
+              "alt": "",
+              "credit": "",
+              "width": 1210,
+              "height": 1061,
+              "aspect_ratio": 1.1404,
+              "low_res": false
+            }
+          ],
+          "unused_images": [
+            {
+              "file": "./assets/VCGI/school-redistricting-tools/images/school-app-suite.png",
+              "reason": "unlisted"
+            }
+          ]
         },
         {
           "agency": "VCGI",
           "slug": "after-school-summer-meals-eligibility-mapper",
           "title": "Keeping After School and Summer Meals Eligibility Up to Date",
           "body_markdown": "VCGI assisted the Child Nutrition Programs at the Agency of Education with updating the [After School and Summer Meals Eligibility Mapper](https://vcgi.maps.arcgis.com/apps/instant/lookup/index.html?appid=b96a0deefb1e4b1a8737d213d4ed2885). The mapper displays areas eligible to provide free meals to children through the Child and Adult Care Food Program and the Summer Food Service Program based on school data, rural designation, and / or census tract.",
-          "layout": "text-only",
-          "buttons": [],
+          "layout": "split",
+          "buttons": [
+            {
+              "label": "After School and Summer Meals Eligibility Map",
+              "url": "https://vcgi.maps.arcgis.com/apps/instant/lookup/index.html?appid=b96a0deefb1e4b1a8737d213d4ed2885",
+              "style": "primary"
+            }
+          ],
           "iframe": null,
-          "partners": [],
-          "indicators": [],
-          "missing_url_placeholder": false,
-          "images": [],
-          "unused_images": []
-        },
-        {
-          "agency": "AHS",
-          "slug": "tax-and-addressing-support",
-          "title": "Tax & Addressing Support",
-          "body_markdown": "The Department of Taxes received updated address and boundary data each quarter this year to ensure local option sales taxes were applied correctly, including new sales taxes adopted by nine towns. This year, methodology changes improved the application of local option sales tax to ecommerce transactions based only on Zip+4 values. Additionally, local option taxes on sales, meals, alcohol, and rooms adopted by towns this year were reflected in the [Local Options Tax Finder application](https://tax.vermont.gov/business/local-option-tax).",
-          "layout": "split-reverse",
-          "buttons": [],
-          "iframe": null,
-          "partners": [],
+          "partners": [
+            "VCGI",
+            "Agency of Education"
+          ],
           "indicators": [],
           "missing_url_placeholder": false,
           "images": [
             {
-              "file": "./assets/AHS/tax-and-addressing-support/images/AHS-10-Tax-and-Addressing-Support-img-01.png",
+              "file": "./assets/VCGI/after-school-summer-meals-eligibility-mapper/images/after-school-summer-meals-2.png",
+              "show": true,
+              "caption": "This is a caption",
+              "alt": "",
+              "credit": "",
+              "width": 1102,
+              "height": 1002,
+              "aspect_ratio": 1.0998,
+              "low_res": false
+            }
+          ],
+          "unused_images": [
+            {
+              "file": "./assets/VCGI/after-school-summer-meals-eligibility-mapper/images/after-school-summer-meals.png",
+              "reason": "unlisted"
+            }
+          ]
+        },
+        {
+          "agency": "VCGI",
+          "slug": "tax-and-addressing-support",
+          "title": "Local Tax & Addressing Support",
+          "body_markdown": "The Department of Taxes received updated address and boundary data each quarter this year to ensure local option sales taxes were applied correctly, including new sales taxes adopted by nine towns. This year, methodology changes improved the application of local option sales tax to ecommerce transactions based only on Zip+4 values. VCGI helps with accurate mapping and making these local policies searchable.",
+          "layout": "split-reverse",
+          "buttons": [
+            {
+              "label": "Local Option Tax Finder",
+              "url": "https://tax.vermont.gov/business/local-option-tax",
+              "style": "primary"
+            }
+          ],
+          "iframe": null,
+          "partners": [
+            "VCGI",
+            "Tax Department",
+            "Municipalities"
+          ],
+          "indicators": [
+            {
+              "value": 51,
+              "label": "towns with a local tax",
+              "prefix": "",
+              "suffix": "",
+              "format": true,
+              "decimals": 0,
+              "note": ""
+            },
+            {
+              "value": 9,
+              "label": "towns added in 2026",
+              "prefix": "",
+              "suffix": "",
+              "format": true,
+              "decimals": 0,
+              "note": ""
+            }
+          ],
+          "missing_url_placeholder": false,
+          "images": [
+            {
+              "file": "./assets/VCGI/tax-and-addressing-support/images/Tax-and-Addressing-Support-img-01.png",
               "show": true,
               "caption": "",
               "alt": "",

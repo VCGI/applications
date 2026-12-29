@@ -2,8 +2,8 @@
 title: Land Surveys Updated
 partners:
 - VCGI
-- Vermont Licensed Land Surveyors
-- VT Municipalities
+- Licensed Land Surveyors
+- Municipalities
 images:
 - file: images/2026-surveys.png
   show: true

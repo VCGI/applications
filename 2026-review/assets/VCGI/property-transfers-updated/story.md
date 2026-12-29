@@ -3,7 +3,7 @@ title: Property Transfers Kept Current
 partners:
 - VCGI
 - Tax Department
-- VT Municipalities
+- Municipalities
 indicators:
 - value: 27580
   label: "transfers geocoded"
