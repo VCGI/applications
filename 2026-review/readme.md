@@ -182,6 +182,33 @@ stories:
 
 ---
 
+### Show Several Short Stories as a Row of Cards (`cards:`)
+
+For a batch of short, text-only stories that don't need their own image or full-width space — like several related data-collection updates — you can show them as a row of cards that spans the full width of the page, instead of stacking them one at a time.
+
+In `report.yaml`, replace the individual `- agency: / slug:` entries with one `- cards:` entry:
+
+```yaml
+stories:
+  - cards:
+      style: theme   # optional: "light" (default) or "theme"
+      stories:
+        - agency: ANR
+          slug: forest-inventory-mobile-workflow
+        - agency: ANR
+          slug: land-water-conservation-fund-inspections
+        - agency: ANR
+          slug: anr-lands-mapping
+```
+
+* Each story in the list becomes its own card, shown side by side (up to 3 per row on a wide screen, fewer on a narrow one).
+* `style: light` (the default) gives plain white cards with a colored stripe along the top. `style: theme` fills the whole card with the theme's color and switches the text to white.
+* Each card keeps its own title, body text, partners, stat callouts, and buttons — buttons always line up along the bottom of the row even if one card's text is longer than another's.
+* Cards are meant for short, text-only stories — any images on a story placed in a `cards:` block are simply not shown there.
+* Searching/filtering works the same as anywhere else — if only some cards in the row match, just those show (and the row reflows to fit); if none match, the whole row disappears.
+
+---
+
 ### Add a New Story
 1. Inside `assets/<AGENCY>/`, create a new folder using lowercase letters and hyphens (no spaces, no leading numbers)—for example:
    `assets/AOT/bridge-inspection-lidar/`

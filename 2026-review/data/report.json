@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T20:21:38+00:00",
+  "generated_at": "2026-12-29T21:04:27+00:00",
   "hero": {
     "title": "Vermont GIS Year in Review 2026",
     "subtitle": "Celebrating a year of geospatial work across Vermont state agencies and partners",
@@ -810,59 +810,65 @@
           "unused_images": []
         },
         {
-          "agency": "ANR",
-          "slug": "forest-inventory-mobile-workflow",
-          "title": "Forest Inventory Mobile Data Collection",
-          "body_markdown": "Foresters who track the health and makeup of Vermont's public and private forests have long relied on a cumbersome, paper-heavy process to record tree-by-tree measurements out in the woods. This year, GIS and forestry staff teamed up to build a streamlined mobile data-collection tool that lets a single forester record a complete inventory plot directly from the field on a tablet. The new workflow is already being used by a private-lands forester in Orleans County and by state foresters in the Rutland district, cutting down on paperwork and improving consistency across the state's forest data.",
-          "layout": "text-only",
-          "buttons": [],
-          "iframe": null,
-          "partners": [
-            "Agency of Natural Resources"
-          ],
-          "indicators": [],
-          "missing_url_placeholder": true,
-          "images": [],
-          "unused_images": []
-        },
-        {
-          "agency": "ANR",
-          "slug": "land-water-conservation-fund-inspections",
-          "title": "Land and Water Conservation Fund Mobile Inspections",
-          "body_markdown": "Vermont is required to inspect every outdoor recreation site built with the help of federal Land and Water Conservation funding, to confirm it remains open to the public as promised. This year marked the first full year of a new mobile inspection tool that lets the local parks and partner organizations that manage these sites complete the inspections themselves from a phone or tablet. Of more than 350 required inspections statewide, local partners completed roughly 240 on their own, a major reduction in the travel and staff time state staff previously needed to visit each site in person.",
-          "layout": "text-only",
-          "buttons": [],
-          "iframe": null,
-          "partners": [
-            "Agency of Natural Resources"
-          ],
-          "indicators": [],
-          "missing_url_placeholder": true,
-          "images": [],
-          "unused_images": []
-        },
-        {
-          "agency": "ANR",
-          "slug": "anr-lands-mapping",
-          "title": "ANR Lands Dataset - Mapping the State's Public Lands",
-          "body_markdown": "The GIS team has worked for several years to build a complete, legally accurate map of every parcel of land the Agency of Natural Resources owns, correcting decades of inconsistent paper records. This year that effort reached its final stretch, with fewer than 20,000 acres, less than 5% of the total, left to verify and map. The nearly finished dataset will give the state a single, authoritative record of its public lands, supporting everything from recreation planning to legal defense of the state's land holdings.",
-          "layout": "text-only",
-          "buttons": [],
-          "iframe": null,
-          "partners": [
-            "Agency of Natural Resources"
-          ],
-          "indicators": [],
-          "missing_url_placeholder": true,
-          "images": [],
-          "unused_images": []
+          "type": "cards",
+          "style": "theme",
+          "stories": [
+            {
+              "agency": "ANR",
+              "slug": "forest-inventory-mobile-workflow",
+              "title": "Forest Inventory Mobile Data Collection",
+              "body_markdown": "Foresters who track the health and makeup of Vermont's public and private forests have long relied on a cumbersome, paper-heavy process to record tree-by-tree measurements out in the woods. This year, GIS and forestry staff teamed up to build a streamlined mobile data-collection tool that lets a single forester record a complete inventory plot directly from the field on a tablet. The new workflow is already being used by a private-lands forester in Orleans County and by state foresters in the Rutland district, cutting down on paperwork and improving consistency across the state's forest data.",
+              "layout": "text-only",
+              "buttons": [],
+              "iframe": null,
+              "partners": [
+                "Agency of Natural Resources"
+              ],
+              "indicators": [],
+              "missing_url_placeholder": true,
+              "images": [],
+              "unused_images": []
+            },
+            {
+              "agency": "ANR",
+              "slug": "land-water-conservation-fund-inspections",
+              "title": "Conservation Fund Mobile Inspections",
+              "body_markdown": "Vermont is required to inspect every outdoor recreation site built with the help of federal Land and Water Conservation funding, to confirm it remains open to the public as promised. This year marked the first full year of a new mobile inspection tool that lets the local parks and partner organizations that manage these sites complete the inspections themselves from a phone or tablet. Of more than 350 required inspections statewide, local partners completed roughly 240 on their own, a major reduction in the travel and staff time state staff previously needed to visit each site in person.",
+              "layout": "text-only",
+              "buttons": [],
+              "iframe": null,
+              "partners": [
+                "Agency of Natural Resources"
+              ],
+              "indicators": [],
+              "missing_url_placeholder": false,
+              "images": [],
+              "unused_images": []
+            },
+            {
+              "agency": "ANR",
+              "slug": "anr-lands-mapping",
+              "title": "Mapping the State's Public Lands",
+              "body_markdown": "The GIS team has worked for several years to build a complete, legally accurate map of every parcel of land the Agency of Natural Resources owns, correcting decades of inconsistent paper records. This year that effort reached its final stretch, with fewer than 20,000 acres, less than 5% of the total, left to verify and map. The nearly finished dataset will give the state a single, authoritative record of its public lands, supporting everything from recreation planning to legal defense of the state's land holdings.",
+              "layout": "text-only",
+              "buttons": [],
+              "iframe": null,
+              "partners": [
+                "Agency of Natural Resources"
+              ],
+              "indicators": [],
+              "missing_url_placeholder": false,
+              "images": [],
+              "unused_images": []
+            }
+          ]
         },
         {
           "agency": "ANR",
           "slug": "anr-lands-management-planning-toolkit",
           "title": "ANR Lands Management Planning Toolkit",
           "body_markdown": "Every long-range management plan the state writes for one of its forests, parks, or wildlife areas depends on up-to-date maps of land boundaries and conservation priorities. This year, the Agency of Natural Resources' Lands Division published a new planning toolkit that gives every team standardized map templates, data layers, and training. The toolkit also ties into the state's protected lands database and Act 59 land conservation reporting, and is now in active use by planners developing management plans across Vermont's public lands.",
-          "layout": "split-reverse",
+          "layout": "split",
           "buttons": [
             {
               "label": "BioFinder ACT59",

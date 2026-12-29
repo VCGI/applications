@@ -42,6 +42,7 @@ VALID_LAYOUTS = {"auto", "text-only", "split", "split-reverse", "gallery", "film
 VALID_BUTTON_STYLES = {"primary", "green"}
 VALID_IFRAME_ASPECTS = {"16/9", "4/3"}
 VALID_MEDIA_POSITIONS = {"left", "right"}
+VALID_CARD_STYLES = {"light", "theme"}
 
 # Low-res thresholds (natural pixel width), keyed by resolved layout.
 LOW_RES_THRESHOLD_SPLIT = 600
@@ -398,6 +399,50 @@ def load_story_group(
     return group, placed_refs
 
 
+def load_story_cards(
+    cards_cfg: dict, warnings: list[str], headings_found: list[str]
+) -> tuple[dict | None, list[tuple[str, str]]]:
+    """Load a report.yaml `cards:` entry: a full-width row of text-only
+    story cards (schema above). Returns (cards_or_None, the (agency, slug)
+    pairs of every member ref so the caller can still mark them "placed"
+    even if the cards block itself ends up invalid).
+    """
+    member_refs = cards_cfg.get("stories") or []
+    placed_refs: list[tuple[str, str]] = []
+    members = []
+
+    for ref in member_refs:
+        agency, slug = ref.get("agency"), ref.get("slug")
+        if not agency or not slug:
+            warnings.append(f"Story cards block has a member entry missing agency/slug: {ref}")
+            continue
+        placed_refs.append((agency, slug))
+        story = load_story(agency, slug, warnings, headings_found)
+        if story:
+            members.append(story)
+
+    if not members:
+        warnings.append("Story cards block resolved to 0 valid member stories, skipping")
+        return None, placed_refs
+
+    for story_index, member in enumerate(members):
+        finalize_layout_and_quality(member, story_index, warnings)
+
+    style = cards_cfg.get("style", "light")
+    if style not in VALID_CARD_STYLES:
+        warnings.append(
+            f"Story cards block has invalid style '{style}' (expected {VALID_CARD_STYLES}), defaulting to 'light'"
+        )
+        style = "light"
+
+    cards = {
+        "type": "cards",
+        "style": style,
+        "stories": members,
+    }
+    return cards, placed_refs
+
+
 def discover_all_story_slugs() -> set[tuple[str, str]]:
     found = set()
     if not ASSETS.is_dir():
@@ -435,6 +480,13 @@ def build() -> tuple[list[str], list[str]]:
                     stories_out.append(group)
                 continue
 
+            if "cards" in ref:
+                cards, placed_refs = load_story_cards(ref["cards"], warnings, headings_found)
+                placed.update(placed_refs)
+                if cards:
+                    stories_out.append(cards)
+                continue
+
             agency, slug = ref.get("agency"), ref.get("slug")
             if not agency or not slug:
                 warnings.append(f"Theme '{theme.get('name')}' has a story entry missing agency/slug: {ref}")
@@ -446,8 +498,8 @@ def build() -> tuple[list[str], list[str]]:
 
         story_index = 0
         for item in stories_out:
-            if item.get("type") == "group":
-                continue  # group members are already finalized inside load_story_group
+            if item.get("type") in ("group", "cards"):
+                continue  # members are already finalized inside load_story_group / load_story_cards
             finalize_layout_and_quality(item, story_index, warnings)
             story_index += 1
 

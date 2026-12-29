@@ -853,6 +853,131 @@ html {
   padding-left: 0;
 }
 
+/* --- full-width card rows: 2+ text-only stories presented as a breakout
+   card grid instead of stacked single-column stories ---
+   .story-cards is the direct .editorial-container child (keeps the .story
+   base class for the same padding-block/border-bottom/:last-of-type-
+   omission as every other story) and owns the classic 100vw negative-
+   margin breakout, exactly like .story__gallery-breakout. The nested
+   .story-cards__grid re-applies the 1920px cap + side padding (mirroring
+   .story__media for galleries) and is the actual CSS grid. */
+.story-cards {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+.story-cards__grid {
+  max-width: 1920px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .story-cards__grid[data-visible-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .story-cards__grid[data-visible-count="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .story-cards__grid[data-visible-count="1"] {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 780px;
+  }
+}
+
+@media (max-width: 900px) {
+  .story-cards__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.story-cards .story--card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 2rem;
+  border-radius: 0.25rem;
+  margin-block: 0;
+}
+
+/* Keep buttons aligned to the bottom edge across a row of uneven-length
+   cards, regardless of how much body copy precedes them. */
+.story-cards .story__buttons {
+  margin-top: auto;
+  padding-top: var(--space-body-to-btn);
+}
+
+/* --- style: light (default) --- */
+.story-cards--light .story--card {
+  background: #ffffff;
+  border: 1px solid var(--color-warm-granite);
+  border-top: 4px solid var(--story-accent, var(--color-vt-green));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* --- style: theme (full accent-color fill, WCAG AA white text/controls) --- */
+.story-cards--theme .story--card {
+  background: var(--story-accent, var(--color-vt-dark-green));
+  border: 1px solid transparent;
+  color: #ffffff;
+}
+
+.story-cards--theme .story--card .theme-badge,
+.story-cards--theme .story--card .story__partners {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* The vendored stylesheet's h3 color rule (h3:not(...):not(...):not(...))
+   carries an unusually high specificity from its stacked :not() arguments —
+   higher than a 3-class selector — so .story__title needs !important here
+   to actually win; .story__body/.indicator__value aren't h3s and don't. */
+.story-cards--theme .story--card .story__title {
+  color: #ffffff !important;
+}
+
+.story-cards--theme .story--card .story__body,
+.story-cards--theme .story--card .indicator__value {
+  color: #ffffff;
+}
+
+.story-cards--theme .story--card .indicator__label,
+.story-cards--theme .story--card .indicator__note {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.story-cards--theme .story--card .story__body a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.story-cards--theme .story--card .heading-permalink {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Same vendored h3-specificity issue as .story__title above: the vendored
+   hover rule is scoped through that same h3:not()... chain, so it also
+   needs !important to be beaten here. */
+.story-cards--theme .story--card .heading-permalink:hover,
+.story-cards--theme .story--card .heading-permalink:focus-visible {
+  color: #ffffff !important;
+}
+
+.story-cards--theme .story--card .btn {
+  background: #ffffff;
+  color: var(--story-accent, var(--color-vt-dark-green));
+  border: 2px solid #ffffff;
+  border-radius: 0.25rem;
+}
+
+.story-cards--theme .story--card .btn:hover,
+.story-cards--theme .story--card .btn:focus-visible {
+  background: rgba(255, 255, 255, 0.9);
+}
+
 /* --- manual `layout: stacked`: text above, full-width uncropped image
    below (for an ultra-wide dashboard screenshot where side-by-side split
    feels too tight) --- */

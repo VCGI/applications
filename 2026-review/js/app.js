@@ -255,6 +255,22 @@
             lastVisibleMember.classList.add('story--grouped--hide-divider');
           }
           item.hidden = !anyVisible;
+        } else if (item.classList.contains('story-cards')) {
+          var grid = item.querySelector('.story-cards__grid');
+          var cardEls = item.querySelectorAll('.story-cards__grid > .story--card');
+          var anyCardVisible = false;
+          var visibleCardCount = 0;
+          cardEls.forEach(function (card) {
+            var visible = storyMatchesFilters(card);
+            card.hidden = !visible;
+            if (visible) {
+              anyCardVisible = true;
+              visibleCardCount++;
+              sectionVisible++;
+            }
+          });
+          if (grid) grid.dataset.visibleCount = String(visibleCardCount);
+          item.hidden = !anyCardVisible;
         } else {
           var visible = storyMatchesFilters(item);
           item.hidden = !visible;
@@ -305,6 +321,8 @@
       (theme.stories || []).forEach(function (item, itemIndex) {
         if (item.type === 'group') {
           container.appendChild(renderStoryGroup(item, theme, accent));
+        } else if (item.type === 'cards') {
+          container.appendChild(renderStoryCards(item, theme, accent));
         } else {
           container.appendChild(renderStory(item, theme, accent, itemIndex));
         }
@@ -498,6 +516,82 @@
 
     var article = document.createElement('article');
     article.className = 'story story--grouped story--' + layout;
+    article.dataset.themeSlug = theme.slug;
+    article.dataset.searchText = (story.title + ' ' + story.body_markdown).toLowerCase();
+    article.dataset.partners = (story.partners || []).join('||');
+    article.id = slugify(story.agency + '-' + story.slug);
+    article.style.setProperty('--story-accent', accent);
+
+    var badge = document.createElement('span');
+    badge.className = 'theme-badge';
+    badge.textContent = theme.name;
+
+    var partnersEl = buildPartnersLine(story.partners);
+
+    var meta = document.createElement('div');
+    meta.className = 'story__meta';
+    meta.appendChild(badge);
+    if (partnersEl) meta.appendChild(partnersEl);
+
+    var title = document.createElement('h3');
+    title.className = 'story__title';
+    title.textContent = story.title;
+    addHeadingPermalink(title, article.id, story.title);
+
+    var body = document.createElement('div');
+    body.className = 'story__body';
+    body.innerHTML = renderMarkdown(story.body_markdown || '');
+
+    article.appendChild(meta);
+    article.appendChild(title);
+    article.appendChild(body);
+
+    var indicators = story.indicators || [];
+    if (indicators.length > 0) {
+      article.appendChild(buildIndicatorBlock(indicators, 'inline'));
+    }
+
+    if (story.iframe) {
+      article.appendChild(buildIframe(story.iframe));
+    }
+    var buttonsEl = buildButtons(story.buttons);
+    if (buttonsEl) {
+      article.appendChild(buttonsEl);
+    }
+
+    return article;
+  }
+
+  /* --------------------------------------------------------------------
+     Full-width card rows: a row of 2+ text-only stories presented as a
+     breakout card grid instead of stacked single-column stories.
+     -------------------------------------------------------------------- */
+
+  function renderStoryCards(cardsBlock, theme, accent) {
+    var style = cardsBlock.style === 'theme' ? 'theme' : 'light';
+
+    var wrapper = document.createElement('article');
+    wrapper.className = 'story story-cards story-cards--' + style + ' reveal';
+    wrapper.style.setProperty('--story-accent', accent);
+
+    var grid = document.createElement('div');
+    grid.className = 'story-cards__grid';
+    var cards = (cardsBlock.stories || []).map(function (story) {
+      return renderCardStory(story, theme, accent);
+    });
+    grid.dataset.visibleCount = String(cards.length);
+    cards.forEach(function (card) { grid.appendChild(card); });
+
+    wrapper.appendChild(grid);
+    return wrapper;
+  }
+
+  // A card never gets its own media column — it's a text-only presentation
+  // regardless of what layout the story would otherwise resolve to — so
+  // indicators always render as the compact inline strip, never standalone.
+  function renderCardStory(story, theme, accent) {
+    var article = document.createElement('article');
+    article.className = 'story story--card';
     article.dataset.themeSlug = theme.slug;
     article.dataset.searchText = (story.title + ' ' + story.body_markdown).toLowerCase();
     article.dataset.partners = (story.partners || []).join('||');

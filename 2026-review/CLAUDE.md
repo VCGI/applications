@@ -82,6 +82,26 @@ A static, modern web-magazine publication showcasing 2026 GIS accomplishments ac
   - Each member keeps its own full metadata (title, body, partners, indicators, buttons, iframe) and its own resolved `layout` (computed and preserved for reference, but not used to build a media column — the group's shared image is the only media column). Member indicators always render as the compact **inline** stat strip (see Animated Numeric Indicators below), never the standalone centered variant, since there's no per-member media column to center them in.
   - `data/report.json` compiles a group as `{ "type": "group", "media_position", "images": [...shared image(s)...], "stories": [...full member story objects...] }`.
   - Rendering/filtering: see "Shared-Media Story Groups" under Adaptive Media & Interactive Components below.
+- **Full-width card rows:** a `stories:` entry can be a `cards:` object instead of a plain `{ agency, slug }` ref, letting 2+ text-only stories render as a full-width breakout row of cards instead of stacked single-column stories:
+
+  ```yaml
+  stories:
+    - cards:
+        style: theme   # optional: "light" (default) or "theme"
+        stories:
+          - agency: ANR
+            slug: forest-inventory-mobile-workflow
+          - agency: ANR
+            slug: land-water-conservation-fund-inspections
+          - agency: ANR
+            slug: anr-lands-mapping
+  ```
+
+  - `cards.stories` is a list of `{ agency, slug }` refs (same shape as a top-level story ref, and as `group.stories` above) — 1 or more required; `scripts/build_content.py` drops the whole block (with a warning) only if every listed slug fails to resolve, but still marks every listed slug as "placed" so Draft Mode's unplaced-stories drawer never flags them.
+  - `style` picks the visual treatment: `light` (default, white SoV-styled card with a theme-accent top border) or `theme` (card filled solid with the theme accent color, white text/controls). Invalid values fall back to `light` with a warning.
+  - Each card keeps its own full metadata (title, body, partners, indicators, buttons) but never gets its own media column — cards are a text-only presentation regardless of what layout a member's images would otherwise resolve to, so indicators always render as the compact **inline** stat strip, never the standalone centered variant.
+  - `data/report.json` compiles a cards block as `{ "type": "cards", "style", "stories": [...full member story objects...] }`.
+  - Rendering/filtering: see "Full-Width Card Rows" under Adaptive Media & Interactive Components below.
 
 ### `story.md` Frontmatter
 - Required: `title`, `images` (list of `{ file, show, caption, alt, credit? }`).
@@ -198,6 +218,16 @@ A `group:` storyboard entry (schema above) renders as a `.story-group` wrapper t
 - **Media column (`.story-group__media`):** renders the group's shared image(s) at full natural aspect ratio via the same `buildMediaFrame(..., 'split')` used by split stories (zero cropping, no upscale beyond natural size, wired into the lightbox), and is `position: sticky; top: 5.5rem;` on desktop (≥900px).
 - **Filtering (`js/app.js`):** `applyFilters()` evaluates keyword/theme/partner filters against each `.story--grouped` member individually via the shared `storyMatchesFilters()` helper; the group is hidden only if zero members match. It moves `.story--grouped--hide-divider` onto whichever visible member ends up last (so a hidden trailing member never leaves a dangling divider) and `.story--grouped--first-visible` onto whichever visible member ends up first (so a hidden leading member doesn't leave a doubled-up top gap). The "Showing X stories." count reflects each visible member individually, not the group as a unit.
 - **Indicators:** grouped members always use `buildIndicatorBlock(indicators, 'inline')` — never `'standalone'` — since a group has no per-member media column to center a standalone indicator in.
+
+### Full-Width Card Rows (`cards:` in `report.yaml`)
+
+A `cards:` storyboard entry (schema above) renders as a `<article class="story story-cards story-cards--{style} reveal">`, direct child of `.editorial-container`. It keeps the `.story` base class (same `padding-block: var(--space-story-y)`, `border-bottom`, `:last-of-type` omission as every other story) and additionally owns the classic `width: 100vw; margin-left/right: calc(50% - 50vw)` negative-margin breakout — the same trick used by `.story__gallery-breakout` — so the row escapes the 1200px editorial container and spans the full viewport width regardless of nesting depth. A nested `.story-cards__grid` re-applies a `max-width: 1920px; padding-inline: 1.5rem; margin-inline: auto` cap (mirroring `.story__media` for galleries) and is the actual CSS grid.
+
+- **Grid columns:** `grid-template-columns: repeat(auto-fit, minmax(320px, 1fr))` as the base/tablet behavior, overridden at `≥1024px` by `.story-cards__grid[data-visible-count="N"]` attribute selectors to force exactly `repeat(3, minmax(0, 1fr))`, `repeat(2, minmax(0, 1fr))`, or a single `minmax(0, 1fr)` column capped at `max-width: 780px` and centered when only 1 card is visible. `js/app.js` keeps `data-visible-count` in sync with how many `.story--card` children are actually visible (set at render time, kept current by `applyFilters()` on every filter change) so the grid never leaves an empty column track behind a filtered-out card. Collapses to a single column below `900px`.
+- **Each card** (`<article class="story story--card">`, built by `renderCardStory()`) renders the same meta/title/body/indicators-inline/iframe/buttons content as a grouped member (reusing the same structure as `renderGroupedStory()`), but never gets its own media column — cards are a text-only presentation regardless of what layout a member's images would otherwise resolve to. `.story-cards .story__buttons` gets `margin-top: auto; padding-top: var(--space-body-to-btn);` so buttons align to the same bottom edge across cards of uneven body length in the same row (CSS Grid's default row-stretch already makes every card in a row equal height).
+- **`style: light`** (default): `background: #ffffff; border: 1px solid var(--color-warm-granite); border-top: 4px solid var(--story-accent, ...); box-shadow: 0 2px 8px rgba(0,0,0,0.04);` — standard SoV card styling, theme-colored eyebrow/accent border, dark text, standard `.btn` buttons.
+- **`style: theme`**: `background: var(--story-accent, ...); color: #ffffff;` — the card is filled solid with the theme accent color. Every child element that would otherwise rely on the SoV default dark/accent-colored text is explicitly repainted for WCAG AA legibility against the fill: theme eyebrow/partners at `rgba(255,255,255,0.88)`, title/body/indicator values at `#ffffff`, indicator labels/notes at `rgba(255,255,255,0.9)`, inline body links underlined in `#ffffff`, the heading-permalink icon at `rgba(255,255,255,0.8)` (full white on hover/focus), and `.btn` buttons inverted (`background: #ffffff; color: var(--story-accent, ...); border: 2px solid #ffffff;`, subtle `rgba(255,255,255,0.9)` hover) so buttons never blend into the card.
+- **Filtering (`js/app.js`):** `applyFilters()` evaluates keyword/theme/partner filters against each `.story--card` individually via the shared `storyMatchesFilters()` helper, updates `.story-cards__grid`'s `data-visible-count` to the live count, and hides the entire `.story-cards` row only if zero cards match. The "Showing X stories." count reflects each visible card individually.
 
 ---
 

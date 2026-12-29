@@ -56,12 +56,15 @@ themes:
         slug: wetlands-inventory-update
       - agency: ANR
         slug: land-cover-summary-tool
-      - agency: ANR
-        slug: forest-inventory-mobile-workflow
-      - agency: ANR
-        slug: land-water-conservation-fund-inspections
-      - agency: ANR
-        slug: anr-lands-mapping
+      - cards:
+          style: theme
+          stories:
+            - agency: ANR
+              slug: forest-inventory-mobile-workflow
+            - agency: ANR
+              slug: land-water-conservation-fund-inspections
+            - agency: ANR
+              slug: anr-lands-mapping
       - agency: ANR
         slug: anr-lands-management-planning-toolkit
       - agency: VCGI
