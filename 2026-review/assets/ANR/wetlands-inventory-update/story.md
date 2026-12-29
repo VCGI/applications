@@ -6,6 +6,7 @@ partners:
 indicators:
 - value: 252297
   label: "wetland features in the VSWI"
+  note: "as of December 2026"
 images:
 - file: images/ANR-03-Wetlands-Inventory-Update-img-01.jpg
   show: true

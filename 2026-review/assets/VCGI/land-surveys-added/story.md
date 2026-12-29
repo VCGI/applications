@@ -14,6 +14,7 @@ indicators:
   label: "surveys published 2026"
 - value: 4566
   label: "surveys in library"
+  note: "as of December 2026"
 buttons:
 - label: Vermont Land Survey Library
   url: https://geodata.vermont.gov/datasets/91afc67976d54f9c86437c4fe8744e03/about

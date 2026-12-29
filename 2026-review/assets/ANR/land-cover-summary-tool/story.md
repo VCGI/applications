@@ -1,6 +1,7 @@
 ---
 title: Vermont Land Cover Summary Tool
 partners:
+  - VCGI
   - Agency of Natural Resources
 indicators:
 - value: 16

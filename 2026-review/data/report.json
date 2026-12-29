@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T17:11:36+00:00",
+  "generated_at": "2026-12-29T20:21:38+00:00",
   "hero": {
     "title": "Vermont GIS Year in Review 2026",
     "subtitle": "Celebrating a year of geospatial work across Vermont state agencies and partners",
@@ -396,7 +396,7 @@
               "suffix": "",
               "format": true,
               "decimals": 0,
-              "note": ""
+              "note": "as of December 2026"
             }
           ],
           "missing_url_placeholder": false,
@@ -714,7 +714,7 @@
               "suffix": "",
               "format": true,
               "decimals": 0,
-              "note": ""
+              "note": "as of December 2026"
             }
           ],
           "missing_url_placeholder": false,
@@ -748,6 +748,7 @@
           ],
           "iframe": null,
           "partners": [
+            "VCGI",
             "Agency of Natural Resources"
           ],
           "indicators": [
@@ -860,14 +861,9 @@
           "agency": "ANR",
           "slug": "anr-lands-management-planning-toolkit",
           "title": "ANR Lands Management Planning Toolkit",
-          "body_markdown": "Every long-range management plan the state writes for one of its forests, parks, or wildlife areas depends on consistent, up-to-date maps of land boundaries and conservation priorities. This year, the Agency of Natural Resources' Lands Division rolled out a new planning toolkit that gives every resource-area team standardized map templates, data layers, and training. The toolkit also ties into the state's conserved-lands database and Act 59 land conservation reporting, and is now in active use by planners developing management plans across Vermont's public lands.",
-          "layout": "gallery",
+          "body_markdown": "Every long-range management plan the state writes for one of its forests, parks, or wildlife areas depends on up-to-date maps of land boundaries and conservation priorities. This year, the Agency of Natural Resources' Lands Division published a new planning toolkit that gives every team standardized map templates, data layers, and training. The toolkit also ties into the state's protected lands database and Act 59 land conservation reporting, and is now in active use by planners developing management plans across Vermont's public lands.",
+          "layout": "split-reverse",
           "buttons": [
-            {
-              "label": "Vermont Public Lands Database",
-              "url": "https://experience.arcgis.com/experience/3e0eba14535146caabaf4e6ed64afcc7",
-              "style": "primary"
-            },
             {
               "label": "BioFinder ACT59",
               "url": "https://experience.arcgis.com/experience/6144ab6ba91b492285a719029169874c/page/Page?views=Act-59",
@@ -891,9 +887,64 @@
               "height": 907,
               "aspect_ratio": 2.1147,
               "low_res": false
+            }
+          ],
+          "unused_images": []
+        },
+        {
+          "agency": "VCGI",
+          "slug": "protected-lands-database-updates",
+          "title": "Regular Updates and Data Quality Improvements to Protected Lands Database",
+          "body_markdown": "The [Vermont Protected Lands Database](https://geodata.vermont.gov/datasets/vt-data-vermont-protected-lands-database) (VPLD) was refreshed quarterly, following the update cycle established in 2025 with revisions to the VPLD [standard](https://files.vcgi.vermont.gov/other/standards-guidelines/vpld/vpldstandard.html) and workflow. The VPLD is a general reference of which lands are conserved where, by whom, and by which means throughout the state. The database also depicts the status of protected areas relative to [Vermont Act 59 of 2023](https://legislature.vermont.gov/bill/status/2024/H.126). Primary contributors to the dataset are the Vermont Land Trust, VT Agency of Natural Resources, The Nature Conservancy, Upper Valley Land Trust, VT Housing and Conservation Board, Green Mountain Club, and the Protected Areas Database of the United States.\n\nEfforts to improve the database in 2026 included steps to reduce overlapping / duplicate records and a review of protected areas missing a steward by the Agency of Natural Resources.",
+          "layout": "gallery",
+          "buttons": [
+            {
+              "label": "VPLD Non-Stewarded Records Review",
+              "url": "https://experience.arcgis.com/experience/3e0eba14535146caabaf4e6ed64afcc7",
+              "style": "primary"
+            }
+          ],
+          "iframe": null,
+          "partners": [
+            "VCGI",
+            "Agency of Natural Resources",
+            "Land Conservation Organizations"
+          ],
+          "indicators": [
+            {
+              "value": 1.66,
+              "label": "million acres in VPLD",
+              "prefix": "",
+              "suffix": "",
+              "format": true,
+              "decimals": 2,
+              "note": "as of December 2026"
             },
             {
-              "file": "./assets/ANR/anr-lands-management-planning-toolkit/images/ANR-11-ANR-Lands-Management-Planning-Toolkit-img-02.png",
+              "value": 51,
+              "label": "records without steward added",
+              "prefix": "",
+              "suffix": "",
+              "format": true,
+              "decimals": 0,
+              "note": ""
+            }
+          ],
+          "missing_url_placeholder": false,
+          "images": [
+            {
+              "file": "./assets/VCGI/protected-lands-database-updates/images/protected-lands-database.png",
+              "show": true,
+              "caption": "",
+              "alt": "",
+              "credit": "",
+              "width": 1144,
+              "height": 636,
+              "aspect_ratio": 1.7987,
+              "low_res": false
+            },
+            {
+              "file": "./assets/VCGI/protected-lands-database-updates/images/protected-lands-no-steward.png",
               "show": true,
               "caption": "",
               "alt": "",
@@ -904,20 +955,6 @@
               "low_res": false
             }
           ],
-          "unused_images": []
-        },
-        {
-          "agency": "VCGI",
-          "slug": "protected-lands-database-updates",
-          "title": "Protected Lands: Regular Updates and Data Quality Improvements",
-          "body_markdown": "The [Vermont Protected Lands Database](https://geodata.vermont.gov/datasets/vt-data-vermont-protected-lands-database) (VPLD) was refreshed quarterly, following the update cycle established in 2025 with revisions to the VPLD [standard](https://files.vcgi.vermont.gov/other/standards-guidelines/vpld/vpldstandard.html) and workflow. The VPLD is a general reference of which lands are conserved where, by whom, and by which means throughout the state. The database also depicts the status of protected areas relative to [Vermont Act 59 of 2023](https://legislature.vermont.gov/bill/status/2024/H.126). Primary contributors to the dataset are the Vermont Land Trust, VT Agency of Natural Resources, The Nature Conservancy, Upper Valley Land Trust, VT Housing and Conservation Board, Green Mountain Club, and the Protected Areas Database of the United States.\n\nEfforts to improve the database in 2026 included steps to reduce overlapping / duplicate records and a review of protected areas missing a steward by the Agency of Natural Resources.",
-          "layout": "text-only",
-          "buttons": [],
-          "iframe": null,
-          "partners": [],
-          "indicators": [],
-          "missing_url_placeholder": false,
-          "images": [],
           "unused_images": []
         }
       ]
